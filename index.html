@@ -31,16 +31,8 @@ tailwind.config = {
 .accent { color: var(--accent); }
 .line { border-color: var(--line); }
 .panel { background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; transition: background-color .6s ease; }
 body { font-family: 'Sora', system-ui, sans-serif; color: var(--ink); }
-/* Floating equations, numbers and labels */
-.bf { position: absolute; left: 0; animation-name: fly; animation-timing-function: linear; animation-iteration-count: infinite; }
-@keyframes fly { 0% { transform: translateX(-200px); opacity: 0; } 8%, 92% { opacity: 1; } 100% { transform: translateX(calc(100vw + 200px)); opacity: 0; } }
-.bf-bob { animation: bob 2.4s ease-in-out infinite; }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
-.bf-tex { display: inline-block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: calc(14px * var(--s, 1)); white-space: nowrap; color: var(--c, var(--accent)); opacity: .8; text-shadow: 0 0 1px rgba(255,255,255,.7), 0 2px 6px rgba(11,37,69,.2); }
-.bf-tex.serif { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: calc(22px * var(--s, 1)); }
-@media (prefers-reduced-motion: reduce) { #flutter { display: none; } .bf, .bf-bob { animation: none; } }
 /* Button feel */
 .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; will-change: transform; cursor: pointer; }
 .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -10px rgba(11, 37, 69, 0.45); }
@@ -177,16 +169,47 @@ html, body { max-width: 100%; overflow-x: clip; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
-/* Testimonial card (matches the Everest alumni design) */
-.testimonial { background: #1B3A5C; color: #fff; }
-.testimonial .t-avatar { width: 84px; height: 84px; object-fit: cover; border-radius: 14px; border: 3px solid #E8A33D; flex-shrink: 0; }
-.testimonial .t-quote { color: rgba(255,255,255,.88); }
+/* Dark / White mode */
+html[data-mode="dark"] {
+  --ink: #ffffff;
+  --muted: rgba(255,255,255,0.72);
+  --line: rgba(255,255,255,0.16);
+  --panel: rgba(255,255,255,0.07);
+  --accent: #87CEEB;
+}
+html[data-mode="dark"] #bg-layer { background-color: #0B2545 !important; }
+html[data-mode="dark"] body { background: #0B2545; }
+html[data-mode="dark"] header { background: rgba(11,37,69,0.85) !important; border-color: rgba(255,255,255,0.1) !important; }
+html[data-mode="dark"] header .text-navy { color: #ffffff !important; }
+html[data-mode="dark"] header .text-navy\/70 { color: rgba(255,255,255,0.75) !important; }
+html[data-mode="dark"] .bg-white,
+html[data-mode="dark"] .bg-white\/50,
+html[data-mode="dark"] .bg-white\/60,
+html[data-mode="dark"] .bg-white\/75 { background-color: rgba(255,255,255,0.06) !important; }
+html[data-mode="dark"] input,
+html[data-mode="dark"] textarea,
+html[data-mode="dark"] select { color: #ffffff !important; }
+html[data-mode="dark"] input::placeholder,
+html[data-mode="dark"] textarea::placeholder { color: rgba(255,255,255,0.45) !important; }
+html[data-mode="dark"] select option { background: #0B2545; color: #fff; }
+html[data-mode="dark"] .btn.border-navy\/30,
+html[data-mode="dark"] .btn.border-navy\/15 { border-color: rgba(255,255,255,0.3) !important; }
+html[data-mode="dark"] .btn.bg-navy { background-color: #87CEEB !important; color: #0B2545 !important; }
+html[data-mode="dark"] .btn.bg-navy:hover { background-color: #ffffff !important; }
+html[data-mode="dark"] .btn.border-navy\/30:hover { background-color: rgba(255,255,255,0.08) !important; }
+html[data-mode="dark"] #cv-modal .panel { background: #0B2545; }
+html[data-mode="dark"] #bubbles { opacity: .6; }
+
+/* Theme toggle button */
+#theme-btn { min-width: 44px; }
+
+/* Header action group */
+.header-actions { display: flex; align-items: center; gap: 0.5rem; }
 </style>
 </head>
 <body>
 
 <div id="bg-layer" class="fixed inset-0 -z-10 transition-colors duration-[1200ms] ease-in-out" style="background-color:#87CEEB" aria-hidden="true"></div>
-<div id="flutter" class="pointer-events-none fixed inset-0 z-40 overflow-hidden" aria-hidden="true"></div>
 
 <!-- Profile banner (front of page) -->
 <div class="mx-auto max-w-6xl px-4 pt-6 text-center sm:px-6">
@@ -206,7 +229,10 @@ html, body { max-width: 100%; overflow-x: clip; }
 <header class="sticky top-0 z-50 border-b border-navy/10 bg-white/75 backdrop-blur-xl">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
     <a href="#hero" id="brand" aria-label="Sadik Bhattarai, Researcher from Nepal" class="flex flex-col whitespace-nowrap"><span class="font-serif text-xl font-semibold leading-tight text-navy sm:text-2xl"><span id="brand-text"></span><span class="brand-cursor text-ocean">|</span></span><span class="font-mono text-[10px] uppercase tracking-widest text-ocean">Researcher from Nepal</span></a>
-    <button id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" class="btn rounded-full border border-navy/15 bg-white/60 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-navy md:hidden">Menu</button>
+    <div class="header-actions">
+      <button id="theme-btn" type="button" aria-label="Switch to dark mode" class="btn rounded-full border border-navy/15 bg-white/60 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-navy">🌙 Dark</button>
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" class="btn rounded-full border border-navy/15 bg-white/60 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-navy md:hidden">Menu</button>
+    </div>
     <nav id="site-nav" aria-label="Main navigation" class="hidden w-full md:block md:w-auto">
       <ul id="nav-links" class="flex flex-col gap-4 py-4 font-mono text-xs uppercase tracking-[0.14em] text-navy/70 md:flex-row md:gap-x-5 md:py-0 md:text-[11px]">
         <li><a class="transition hover:text-ocean" href="#about">About</a></li>
@@ -225,7 +251,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 <main>
   <section id="hero" data-theme="sky" class="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-24 pt-16 sm:px-6 md:grid-cols-[1fr_auto] md:pt-24"></section>
 
-  <!-- Attachments: business card, Erasmus+ certificate, and testimonial -->
+  <!-- Attachments: business card, Erasmus+ certificate, and Everest testimonial image -->
   <section id="attachments" data-theme="sky" class="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
     <div class="grid gap-6 md:grid-cols-3">
       <figure class="panel rounded-3xl p-4 shadow-xl">
@@ -236,21 +262,9 @@ html, body { max-width: 100%; overflow-x: clip; }
         <img class="attach-img delay" src="erasmus_certificate.jpg" alt="Erasmus+ Youth Mental Health Ambassadors certificate">
         <figcaption class="mt-3 px-1 font-mono text-[11px] uppercase tracking-widest muted">Erasmus+ Certificate</figcaption>
       </figure>
-      <figure class="testimonial rounded-3xl p-6 shadow-xl flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-4">
-            <img class="t-avatar" src="profile.jpeg" alt="Dr. Sadik Bhattarai">
-            <div class="min-w-0">
-              <p class="font-serif text-2xl font-semibold leading-tight">Dr. Sadik Bhattarai</p>
-              <p class="mt-1 text-xs leading-snug text-white/75">PhD from Jeonbuk National University, South Korea</p>
-              <p class="mt-1 font-mono text-[11px] uppercase tracking-widest text-[#E8A33D]">Batch 2014</p>
-            </div>
-          </div>
-          <p class="t-quote mt-6 text-sm leading-relaxed">
-            <span class="font-serif text-3xl leading-none text-[#E8A33D]">“</span>Everest Engineering College provided the strong academic foundation, innovative mindset, and mentorship that shaped my journey from a Computer Engineering student to a Bioinformatics Scientist in South Korea. The college's commitment to excellence, research, and lifelong learning empowered me to work at the intersection of AI, Computational Biology, and Next-Generation Therapeutics. I remain proud to be an alumnus of Everest and grateful for the guidance that continues to inspire my professional and research pursuits.<span class="font-serif text-3xl leading-none text-[#E8A33D]">”</span>
-          </p>
-        </div>
-        <figcaption class="mt-5 font-mono text-[11px] uppercase tracking-widest text-white/60">Everest Alumni Testimonial</figcaption>
+      <figure class="panel rounded-3xl p-4 shadow-xl">
+        <img class="attach-img delay" src="EEC_Advisor.jpg" alt="Everest Engineering College alumni testimonial by Dr. Sadik Bhattarai">
+        <figcaption class="mt-3 px-1 font-mono text-[11px] uppercase tracking-widest muted">Everest Alumni Testimonial</figcaption>
       </figure>
     </div>
   </section>
@@ -909,27 +923,6 @@ const bgObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll("[data-theme]").forEach((el) => bgObserver.observe(el));
 
 /* ============================================================
-   FLOATING EQUATIONS, NUMBERS & LABELS drifting across the screen
-   ============================================================ */
-const FLOATERS = [
-  { text: "Artificial Intelligence", y: "14vh", dur: "26s", delay: "0s", s: 1, serif: true },
-  { text: "E = mc²", y: "34vh", dur: "31s", delay: "-9s", s: 0.9 },
-  { text: "∇L(θ) = 0", y: "58vh", dur: "24s", delay: "-14s", s: 1 },
-  { text: "2036", y: "22vh", dur: "29s", delay: "-19s", s: 1.2 },
-  { text: "Docking", y: "74vh", dur: "27s", delay: "-6s", s: 0.9, serif: true },
-  { text: "P(A|B) = P(B|A)P(A) / P(B)", y: "46vh", dur: "34s", delay: "-22s", s: 0.8 },
-  { text: "Open Science Research", y: "86vh", dur: "30s", delay: "-11s", s: 0.9, serif: true },
-  { text: "y = softmax(Wx + b)", y: "66vh", dur: "25s", delay: "-3s", s: 0.85 },
-  { text: "ΔG = ΔH − TΔS", y: "8vh", dur: "33s", delay: "-16s", s: 0.9 },
-  { text: "0 1 1 0 1 0 0 1", y: "92vh", dur: "28s", delay: "-25s", s: 0.8 },
-  { text: "π ≈ 3.14159", y: "28vh", dur: "36s", delay: "-27s", s: 0.9 },
-  { text: "Σ αᵢ = 1", y: "52vh", dur: "23s", delay: "-30s", s: 0.9 }
-];
-const FLOAT_COLORS = ["#E0592A", "#7C3AED", "#059669", "#C026D3", "#B7860B", "#1D6FB8", "#DB2777", "#0D9488"];
-$("#flutter").innerHTML = FLOATERS.map((f, i) =>
-  `<div class="bf" style="top:${f.y};animation-duration:${f.dur};animation-delay:${f.delay};--s:${f.s};--c:${FLOAT_COLORS[i % FLOAT_COLORS.length]}"><div class="bf-bob"><span class="bf-tex${f.serif ? " serif" : ""}">${esc(f.text)}</span></div></div>`).join("");
-
-/* ============================================================
    INTERACTIONS
    ============================================================ */
 $("#pub-search").addEventListener("input", (e) => { pubState.q = e.target.value; renderPublications(); });
@@ -1265,6 +1258,36 @@ document.addEventListener("pointerdown", (e) => {
       input.value = "";
       input.focus();
     }
+  });
+})();
+</script>
+
+<!-- Dark / White mode toggle, remembered between visits -->
+<script>
+(function () {
+  const btn = document.getElementById("theme-btn");
+  const root = document.documentElement;
+
+  function apply(mode) {
+    if (mode === "dark") {
+      root.setAttribute("data-mode", "dark");
+      btn.textContent = "☀️ White";
+      btn.setAttribute("aria-label", "Switch to white mode");
+    } else {
+      root.removeAttribute("data-mode");
+      btn.textContent = "🌙 Dark";
+      btn.setAttribute("aria-label", "Switch to dark mode");
+    }
+  }
+
+  let saved = null;
+  try { saved = localStorage.getItem("site-mode"); } catch (e) {}
+  apply(saved === "dark" ? "dark" : "light");
+
+  btn.addEventListener("click", () => {
+    const next = root.getAttribute("data-mode") === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem("site-mode", next); } catch (e) {}
   });
 })();
 </script>
