@@ -235,10 +235,10 @@ html[data-mode="dark"] #bubbles { opacity: .6; }
     </div>
     <nav id="site-nav" aria-label="Main navigation" class="hidden w-full md:block md:w-auto">
       <ul id="nav-links" class="flex flex-col gap-4 py-4 font-mono text-xs uppercase tracking-[0.14em] text-navy/70 md:flex-row md:gap-x-5 md:py-0 md:text-[11px]">
+        <li id="nav-trending" hidden><a class="transition hover:text-ocean" href="#trending">Trending Tweets</a></li>
         <li><a class="transition hover:text-ocean" href="#about">About</a></li>
         <li><a class="transition hover:text-ocean" href="#academic">Academic</a></li>
         <li><a class="transition hover:text-ocean" href="#publications">Publications</a></li>
-        <li id="nav-writing" hidden><a class="transition hover:text-ocean" href="#writing">Writing</a></li>
         <li><a class="transition hover:text-ocean" href="#experience">Experience</a></li>
         <li><a class="transition hover:text-ocean" href="#influencer">Influencer</a></li>
         <li><a class="transition hover:text-ocean" href="#roles">Roles</a></li>
@@ -267,6 +267,17 @@ html[data-mode="dark"] #bubbles { opacity: .6; }
         <img class="attach-img delay" src="EEC_Advisor.jpg" alt="Everest Engineering College alumni testimonial by Dr. Sadik Bhattarai">
         <figcaption class="mt-3 px-1 font-mono text-[11px] uppercase tracking-widest muted">Everest Alumni Testimonial</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- Trending Tweets: hidden until posts/posts.js lists at least one post -->
+  <section id="trending" data-theme="mist" class="scroll-mt-24 py-16 md:py-20" hidden>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Trending Tweets</p>
+      <h2 class="mt-3 font-serif text-4xl font-light ink md:text-6xl">Trending <em class="accent">Tweets</em></h2>
+      <p class="mt-4 mb-12 max-w-2xl text-sm leading-relaxed muted">Quick, plain-language takes on trending papers and ideas in AI and bioinformatics.</p>
+      <div id="trending-list" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="trending-all" class="mt-10" hidden><a class="btn inline-flex w-fit rounded-full border border-navy/30 px-6 py-3 text-sm font-medium ink hover:bg-white/50" href="posts/index.html">All posts <span class="arrow">→</span></a></div>
     </div>
   </section>
 
@@ -322,17 +333,6 @@ html[data-mode="dark"] #bubbles { opacity: .6; }
         <h2 class="mt-3 mb-12 font-serif text-4xl font-light ink md:text-6xl">Talks &amp; <em class="accent">Keynotes</em></h2>
         <div id="presentations"></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Writing: hidden until posts/posts.js lists at least one post -->
-  <section id="writing" data-theme="mist" class="scroll-mt-24 py-16 md:py-24" hidden>
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Writing</p>
-      <h2 class="mt-3 font-serif text-4xl font-light ink md:text-6xl">Notes on <em class="accent">Research</em></h2>
-      <p class="mt-4 mb-12 max-w-2xl text-sm leading-relaxed muted">Short, plain-language notes on papers and ideas in AI and bioinformatics that caught my attention.</p>
-      <div id="writing-list" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
-      <div id="writing-all" class="mt-10" hidden><a class="btn inline-flex w-fit rounded-full border border-navy/30 px-6 py-3 text-sm font-medium ink hover:bg-white/50" href="posts/index.html">All posts <span class="arrow">→</span></a></div>
     </div>
   </section>
 
@@ -800,19 +800,19 @@ function renderPublications() {
     : `<p class="py-6 text-sm italic muted">No publications match this search.</p>`;
 }
 
-/* Writing: posts come from posts/posts.js (window.POSTS), newest first */
-const WRITING_LIMIT = 6;
+/* Trending Tweets: posts come from posts/posts.js (window.POSTS), newest first */
+const TRENDING_LIMIT = 6;
 function postDate(d) {
   const t = new Date(d + "T00:00:00");
   return isNaN(t) ? d : t.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 }
-function renderWriting() {
+function renderTrending() {
   const posts = (window.POSTS || []).filter((p) => p && p.slug && p.title).sort((a, b) => String(b.date).localeCompare(String(a.date)));
   if (!posts.length) return;
-  $("#writing").hidden = false;
-  $("#nav-writing").hidden = false;
-  $("#writing-all").hidden = posts.length <= WRITING_LIMIT;
-  $("#writing-list").innerHTML = posts.slice(0, WRITING_LIMIT).map((p) => {
+  $("#trending").hidden = false;
+  $("#nav-trending").hidden = false;
+  $("#trending-all").hidden = posts.length <= TRENDING_LIMIT;
+  $("#trending-list").innerHTML = posts.slice(0, TRENDING_LIMIT).map((p) => {
     const href = "posts/" + encodeURIComponent(p.slug) + ".html";
     return `<article class="panel flex flex-col rounded-3xl p-7">
       <div class="font-mono text-[11px] uppercase tracking-widest accent">${esc(postDate(p.date))}</div>
@@ -1080,7 +1080,7 @@ renderAboutPhoto();
 renderAcademic();
 renderPublications();
 renderPresentations();
-renderWriting();
+renderTrending();
 renderExperience();
 renderInfluencer();
 renderRoles();
