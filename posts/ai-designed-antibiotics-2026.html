@@ -26,12 +26,53 @@
     <p class="lede">Three 2026 studies, one small molecule and two peptide families, show AI-designed antibiotics beating drug-resistant bacteria in animal infections. Here is what worked and what is still missing.</p>
     <div class="body">
       <p>Antibiotic resistance is one of the slowest-moving emergencies in medicine. New antibiotics are rare, and bacteria keep adapting to the ones we have. This year, three teams showed that AI can do more than suggest candidates on a screen: their designs cleared drug-resistant infections in mice.</p>
+      <div class="viz">
+        <p class="viz-title">At a glance</p>
+        <div class="flow">
+          <div><b>Problem</b><p>Bacteria resist the antibiotics we have, and new ones are rare and slow to find.</p></div>
+          <div><b>AI approach</b><p>Generate or edit molecules, then filter hard for activity, safety and ease of making.</p></div>
+          <div><b>Result</b><p>Three 2026 designs cleared drug-resistant infections in mice.</p></div>
+          <div><b>Still needed</b><p>Human trials, safety, dosing and manufacturing.</p></div>
+        </div>
+      </div>
+      <div class="viz">
+        <p class="viz-title">Mind map</p>
+        <span class="mm-root">AI vs antibiotic resistance, 2026</span>
+        <div class="mm">
+          <div class="mm-branch"><strong>Small molecule</strong><ul><li>SyntheMol-RL, McMaster and Stanford</li><li>Builds only easy-to-make molecules</li><li>Lead: synthecin</li><li>Mice: drug-resistant <em>S. aureus</em> wound controlled</li></ul></div>
+          <div class="mm-branch"><strong>Peptides, edited</strong><ul><li>ApexGO, University of Pennsylvania</li><li>Improves existing peptides</li><li>85% active in the lab</li><li>Mice: <em>A. baumannii</em>, on par with polymyxin B</li></ul></div>
+          <div class="mm-branch"><strong>Peptides, from scratch</strong><ul><li>Diffusion model, UC Davis</li><li>1 million designs, 8 of 10 made were active</li><li>Lead: Arcinin, gentle on human cells</li><li>Mice: <em>S. aureus</em> and <em>E. coli</em> wounds cleared, faster healing</li></ul></div>
+          <div class="mm-branch gap"><strong>Open gaps</strong><ul><li>No human data yet</li><li>Long-term safety</li><li>Stability and dosing</li><li>Manufacturing cost</li></ul></div>
+        </div>
+      </div>
       <h2>A small molecule built for the lab bench</h2>
       <p>At McMaster University, with collaborators at Stanford, Jon Stokes's team built SyntheMol-RL, a model that assembles new molecules from about 150,000 chemical building blocks and 50 known reactions, so every design is easy to make. From 79 compounds the model proposed against <em>Staphylococcus aureus</em>, they focused on one, named synthecin. As a topical cream, it controlled a drug-resistant wound infection in mice. How it kills bacteria is still unknown. The work appeared in <em>Molecular Systems Biology</em> on April 23, 2026.</p>
       <h2>Peptides improved by AI editing</h2>
       <p>At the University of Pennsylvania, César de la Fuente's lab took a different route. Their tool, ApexGO, starts from existing antimicrobial peptides and edits them step by step. According to the team, 85% of the AI-edited peptides stopped bacterial growth in lab tests, and 72% beat the peptides they started from. In mice infected with multidrug-resistant <em>Acinetobacter baumannii</em>, two of them cut bacterial counts about as well as polymyxin B, a last-resort antibiotic. The paper was published in <em>Nature Machine Intelligence</em> in May 2026.</p>
       <h2>Peptides generated from scratch</h2>
       <p>At UC Davis, Ilias Tagkopoulos's group used a diffusion model, the same family of AI behind many image generators, to write one million new peptide sequences. After filtering, they made 10, and 8 were active against bacteria. Their lead peptide, Arcinin, barely harmed human red blood cells. In infected mouse wounds, it reduced <em>S. aureus</em> and <em>E. coli</em> by more than 4 log units, roughly a 10,000-fold drop, and the wounds healed faster. That study appeared in <em>Nature Communications</em> in July 2026.</p>
+      <div class="viz">
+        <p class="viz-title">Exploded view: from a million designs to one lead</p>
+        <div class="funnel">
+          <div><span class="bar" style="width:100%"></span><span class="lab">1,000,000 generated</span></div>
+          <div><span class="bar" style="width:31%"></span><span class="lab">76 passed filters</span></div>
+          <div><span class="bar" style="width:17%"></span><span class="lab">10 made in the lab</span></div>
+          <div><span class="bar" style="width:15%"></span><span class="lab">8 active</span></div>
+          <div><span class="bar" style="width:6%"></span><span class="lab">1 lead: Arcinin</span></div>
+        </div>
+        <p class="viz-note">Bar lengths use a log scale, so each step down is a big cut. Numbers from the UC Davis team.</p>
+      </div>
+      <div class="viz">
+        <p class="viz-title">Side by side</p>
+        <div class="scroll"><table class="cmp">
+          <thead><tr><th>Study</th><th>What AI made</th><th>Lab result</th><th>Mouse result</th></tr></thead>
+          <tbody>
+            <tr><td>SyntheMol-RL</td><td>Small molecule (synthecin)</td><td>Several hits from 79 proposals</td><td>Controlled drug-resistant <em>S. aureus</em> wound</td></tr>
+            <tr><td>ApexGO</td><td>Edited peptides</td><td>85% active, 72% better than start</td><td><em>A. baumannii</em> counts cut like polymyxin B</td></tr>
+            <tr><td>ARCADIAMP</td><td>New peptides (Arcinin)</td><td>8 of 10 active, low red cell damage</td><td>Over 4 log drop in wound bacteria</td></tr>
+          </tbody>
+        </table></div>
+      </div>
       <h2>What is still missing</h2>
       <p>All three results are preclinical. None of these molecules has been tested in people yet, and the hard steps of safety, stability, dosing and manufacturing are still ahead. Mouse wound and infection models are a strong start, not proof that a drug will work in a hospital.</p>
       <h2>My take</h2>

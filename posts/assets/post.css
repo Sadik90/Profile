@@ -35,3 +35,34 @@ h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-s
 .card h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 footer { padding: 2.5rem 1.25rem; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* Visuals for posts: flow, mind map, funnel, comparison table */
+.viz { margin: 2rem 0; padding: 1.4rem; border: 1px solid var(--line); border-radius: 1.5rem; background: var(--panel); }
+.viz-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin: 0 0 1rem; }
+.viz-note { font-size: 0.8rem; color: var(--muted); margin: 0.9rem 0 0; }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+.flow > div { position: relative; padding: 0.9rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--bg); }
+.flow > div:not(:last-child)::after { content: "→"; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 600; }
+.flow b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 0.35rem; }
+.flow p { margin: 0; font-size: 0.88rem; line-height: 1.5; }
+.mm-root { display: block; width: fit-content; max-width: 100%; margin: 0 auto 1.2rem; padding: 0.6rem 1.2rem; border-radius: 9999px; background: var(--accent); color: var(--bg); font-weight: 600; text-align: center; }
+.mm { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.mm-branch { border-top: 3px solid var(--accent); padding-top: 0.7rem; }
+.mm-branch > strong { display: block; font-size: 0.92rem; margin-bottom: 0.5rem; }
+.mm-branch ul { list-style: none; margin: 0; padding: 0 0 0 0.9rem; border-left: 2px solid var(--line); }
+.mm-branch li { position: relative; font-size: 0.84rem; line-height: 1.45; margin: 0 0 0.5rem; color: var(--muted); }
+.mm-branch li::before { content: ""; position: absolute; left: -0.9rem; top: 0.7em; width: 0.65rem; border-top: 2px solid var(--line); }
+.mm-branch.gap { border-top-color: var(--muted); }
+.funnel { display: grid; gap: 0.5rem; }
+.funnel div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.8rem; }
+.funnel span.bar { display: block; height: 1.6rem; border-radius: 0.5rem; background: var(--accent); min-width: 0.5rem; }
+.funnel span.lab { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.scroll { overflow-x: auto; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 34rem; }
+table.cmp th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); padding: 0.5rem; border-bottom: 1px solid var(--line); }
+table.cmp td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.cmp td:first-child { font-weight: 600; }
+@media (max-width: 720px) {
+  .flow, .mm { grid-template-columns: minmax(0, 1fr); }
+  .flow > div:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -1.3rem; transform: translateX(-50%); }
+}
