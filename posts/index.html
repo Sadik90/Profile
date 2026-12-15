@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing · Sadik Bhattarai</title>
+<meta name="description" content="Short, plain-language notes on papers and ideas in AI and bioinformatics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/post.css">
+<script src="assets/post.js"></script>
+<script src="posts.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">Sadik Bhattarai</a>
+  <nav><a href="../#writing">Home</a><button id="mode-btn" class="mode-btn" type="button">🌙 Dark</button></nav>
+</header>
+<main class="wrap">
+  <p class="kicker">Writing</p>
+  <h1>Notes on Research</h1>
+  <p class="lede">Short, plain-language notes on papers and ideas in AI and bioinformatics that caught my attention.</p>
+  <div id="list" class="list"></div>
+  <a class="back" href="../">← Back to homepage</a>
+</main>
+<footer>© <span id="year"></span> Sadik Bhattarai</footer>
+<script>
+(function () {
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function date(d) { var t = new Date(d + "T00:00:00"); return isNaN(t) ? d : t.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }); }
+  var posts = (window.POSTS || []).filter(function (p) { return p && p.slug && p.title; })
+    .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  document.getElementById("list").innerHTML = posts.length ? posts.map(function (p) {
+    var href = encodeURIComponent(p.slug) + ".html";
+    return '<article class="card"><p class="kicker">' + esc(date(p.date)) + '</p><h2><a href="' + href + '">' + esc(p.title) + '</a></h2><p>' + esc(p.summary) + '</p></article>';
+  }).join("") : '<p class="lede">No posts yet.</p>';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Shared styles for posts/ pages. Colors match the homepage. */
+:root { --ink: #0B2545; --muted: rgba(11,37,69,0.72); --line: rgba(11,37,69,0.14); --panel: rgba(255,255,255,0.7); --accent: #0B5C94; --bg: #E6F5FC; }
+html[data-mode="dark"] { --ink: #ffffff; --muted: rgba(255,255,255,0.72); --line: rgba(255,255,255,0.16); --panel: rgba(255,255,255,0.06); --accent: #87CEEB; --bg: #0B2545; }
+* { box-sizing: border-box; }
+html { background: var(--bg); transition: background-color .4s ease; }
+body { margin: 0; font-family: 'Sora', system-ui, sans-serif; color: var(--ink); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.25rem; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; align-items: center; gap: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--accent); }
+.mode-btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 9999px; padding: 0.35rem 0.8rem; font: inherit; cursor: pointer; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+.kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin: 0; }
+h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0.6rem 0 1rem; }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0 0 2.5rem; }
+.body h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 1.8rem; line-height: 1.2; margin: 2.5rem 0 0.75rem; }
+.body p, .body li { font-size: 1rem; }
+.body ul, .body ol { padding-left: 1.3rem; }
+.body blockquote { margin: 1.5rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }
+.body img { max-width: 100%; border-radius: 1rem; }
+.source { margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 1.5rem; background: var(--panel); }
+.source .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin: 0 0 0.4rem; }
+.source .src-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; line-height: 1.3; margin: 0; }
+.source .src-meta { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+.tags span { border: 1px solid var(--line); border-radius: 9999px; padding: 0.2rem 0.7rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.back { display: inline-block; margin-top: 3rem; padding: 0.7rem 1.4rem; border: 1px solid var(--line); border-radius: 9999px; color: var(--ink); text-decoration: none; font-size: 0.9rem; }
+.back:hover { border-color: var(--accent); color: var(--accent); }
+.list { display: grid; gap: 1.25rem; margin-top: 2rem; }
+.card { padding: 1.6rem; border: 1px solid var(--line); border-radius: 1.5rem; background: var(--panel); }
+.card h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 1.6rem; line-height: 1.2; margin: 0.4rem 0 0.5rem; }
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+footer { padding: 2.5rem 1.25rem; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); }

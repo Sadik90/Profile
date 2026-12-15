@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--
+  Template for a new post. Copy to posts/<slug>.html, replace every {{...}},
+  then add a matching entry to posts/posts.js. This file itself is not linked anywhere.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{TITLE}} · Sadik Bhattarai</title>
+<meta name="description" content="{{SUMMARY}}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{SUMMARY}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/post.css">
+<script src="assets/post.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">Sadik Bhattarai</a>
+  <nav><a href="./">All posts</a><button id="mode-btn" class="mode-btn" type="button">🌙 Dark</button></nav>
+</header>
+<main class="wrap">
+  <article>
+    <p class="kicker"><time datetime="{{YYYY-MM-DD}}">{{DATE, e.g. Dec 15, 2026}}</time></p>
+    <h1>{{TITLE}}</h1>
+    <p class="lede">{{SUMMARY}}</p>
+    <div class="body">
+      <p>{{BODY: paragraphs, with optional h2 subheadings}}</p>
+    </div>
+    <aside class="source">
+      <p class="label">Source</p>
+      <p class="src-title"><a href="{{PAPER URL}}" target="_blank" rel="noopener">{{PAPER TITLE}}</a></p>
+      <p class="src-meta">{{AUTHORS}} · {{VENUE}} · {{YEAR}}</p>
+    </aside>
+    <div class="tags"><span>{{TAG}}</span></div>
+  </article>
+  <a class="back" href="../#writing">← Back to homepage</a>
+</main>
+<footer>© <span id="year"></span> Sadik Bhattarai</footer>
+</body>
+</html>
