@@ -116,6 +116,18 @@ html[data-mode=dark] .btn-primary:hover{color:#07182e}
 .post-card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 .post-card p{flex:1}
 .post-card .btn{margin-top:20px;align-self:flex-start}
+.post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.post-cat{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--soft);border-radius:999px;padding:7px 10px;border:0;cursor:pointer}
+.post-cat:hover{text-decoration:underline;text-underline-offset:3px}
+.trend-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 24px}
+.trend-tools label{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.select-wrap{position:relative;display:inline-block}
+.select-wrap::after{content:"\25BE";position:absolute;right:18px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--accent);font-size:14px}
+.trend-tools select{-webkit-appearance:none;appearance:none;min-height:46px;min-width:240px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 44px 0 18px;font:inherit;font-weight:600;cursor:pointer}
+.trend-tools select:focus{border-color:var(--accent);outline:3px solid color-mix(in srgb,var(--accent) 25%,transparent);outline-offset:0}
+.trend-count{color:var(--muted);font-size:.92rem}
+.trend-empty{color:var(--muted);margin-top:8px}
+@media (max-width:560px){.trend-tools .select-wrap,.trend-tools select{width:100%;min-width:0}}
 /* services */
 .svc-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--soft);font-size:22px;margin-bottom:18px}
 .svc ul{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:.94rem}
@@ -314,7 +326,19 @@ dialog::backdrop{background:rgba(4,16,34,.86)}
       <h2>Trending Tweets</h2>
       <p>Quick, plain-language takes on trending papers and ideas in AI and bioinformatics.</p>
     </div>
+    <div class="trend-tools">
+      <label for="trending-cat">Category</label>
+      <span class="select-wrap"><select id="trending-cat" aria-controls="trending-list">
+        <option value="All">All categories</option>
+        <option value="Tech">Tech</option>
+        <option value="Bioinformatics">Bioinformatics</option>
+        <option value="Recent Discovery">Recent Discovery</option>
+        <option value="Creator News">Creator News</option>
+      </select></span>
+      <span class="trend-count" id="trending-count" aria-live="polite"></span>
+    </div>
     <div class="grid g3" id="trending-list"></div>
+    <p class="trend-empty" id="trending-empty" hidden>No posts in this category yet. New ones are added every week.</p>
     <p id="trending-all" hidden style="margin-top:28px"><a class="btn btn-ghost" href="posts/index.html">All posts <span class="arrow" aria-hidden="true">→</span></a></p>
   </div>
 </section>
@@ -535,26 +559,61 @@ dialog::backdrop{background:rgba(4,16,34,.86)}
     if (e.target.closest("a")) { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.textContent = "☰"; }
   });
 
-  /* Trending Tweets: posts come from posts/posts.js (window.POSTS), newest first */
+  /* Trending Tweets: posts come from posts/posts.js (window.POSTS), newest first,
+     filtered by the category dropdown (categories from window.POST_CATEGORIES) */
   var TRENDING_LIMIT = 6;
+  var CAT_KEY = "trending-cat";
   function postDate(d) {
     var t = new Date(d + "T00:00:00");
     return isNaN(t) ? d : t.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
   }
+  var allPosts = (window.POSTS || []).filter(function (p) { return p && p.slug && p.title; })
+    .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  var cats = window.POST_CATEGORIES || ["Tech", "Bioinformatics", "Recent Discovery", "Creator News"];
+  var catSel = $("#trending-cat");
+  function savedCat() {
+    var q = new URLSearchParams(location.search).get("cat");
+    var c = q;
+    if (!c) { try { c = localStorage.getItem(CAT_KEY); } catch (e) { c = null; } }
+    return c && cats.indexOf(c) !== -1 ? c : "All";
+  }
   function renderTrending() {
-    var posts = (window.POSTS || []).filter(function (p) { return p && p.slug && p.title; })
-      .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-    if (!posts.length) return;
+    if (!allPosts.length) return;
     $("#trending").hidden = false;
     $("#nav-trending").hidden = false;
-    $("#trending-all").hidden = posts.length <= TRENDING_LIMIT;
+    var cat = catSel ? catSel.value : "All";
+    var posts = cat === "All" ? allPosts : allPosts.filter(function (p) { return p.category === cat; });
+    $("#trending-all").hidden = allPosts.length <= TRENDING_LIMIT && cat === "All";
+    $("#trending-all a").href = "posts/index.html" + (cat === "All" ? "" : "?cat=" + encodeURIComponent(cat));
+    $("#trending-count").textContent = posts.length + (posts.length === 1 ? " post" : " posts");
+    $("#trending-empty").hidden = posts.length > 0;
     $("#trending-list").innerHTML = posts.slice(0, TRENDING_LIMIT).map(function (p) {
       var href = "posts/" + encodeURIComponent(p.slug) + ".html";
-      return '<article class="card post-card"><time datetime="' + esc(p.date) + '">' + esc(postDate(p.date)) + '</time>' +
+      return '<article class="card post-card"><div class="post-meta">' +
+        (p.category ? '<button type="button" class="post-cat" data-cat="' + esc(p.category) + '">' + esc(p.category) + '</button>' : '') +
+        '<time datetime="' + esc(p.date) + '">' + esc(postDate(p.date)) + '</time></div>' +
         '<h3><a href="' + href + '">' + esc(p.title) + '</a></h3><p>' + esc(p.summary) + '</p>' +
         '<ul class="tags">' + (p.tags || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>' +
         '<a class="btn btn-ghost btn-sm" href="' + href + '">Read <span class="arrow" aria-hidden="true">→</span></a></article>';
     }).join("");
+  }
+  if (catSel) {
+    catSel.innerHTML = '<option value="All">All categories (' + allPosts.length + ')</option>' + cats.map(function (c) {
+      var n = allPosts.filter(function (p) { return p.category === c; }).length;
+      return '<option value="' + esc(c) + '">' + esc(c) + ' (' + n + ')</option>';
+    }).join("");
+    catSel.value = savedCat();
+    catSel.addEventListener("change", function () {
+      try { localStorage.setItem(CAT_KEY, catSel.value); } catch (e) {}
+      renderTrending();
+    });
+    $("#trending-list").addEventListener("click", function (e) {
+      var b = e.target.closest(".post-cat");
+      if (!b) return;
+      catSel.value = b.getAttribute("data-cat");
+      catSel.dispatchEvent(new Event("change"));
+      catSel.focus();
+    });
   }
   renderTrending();
 

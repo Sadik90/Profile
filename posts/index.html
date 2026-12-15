@@ -18,6 +18,16 @@
   <p class="kicker">Trending Tweets</p>
   <h1>Trending Tweets</h1>
   <p class="lede">Quick, plain-language takes on trending papers and ideas in AI and bioinformatics.</p>
+  <div class="cat-tools">
+    <label for="cat">Category</label>
+    <select id="cat" aria-controls="list">
+      <option value="All">All categories</option>
+      <option value="Tech">Tech</option>
+      <option value="Bioinformatics">Bioinformatics</option>
+      <option value="Recent Discovery">Recent Discovery</option>
+      <option value="Creator News">Creator News</option>
+    </select>
+  </div>
   <div id="list" class="list"></div>
   <a class="back" href="../index.html">← Back to homepage</a>
 </main>
@@ -26,12 +36,26 @@
 (function () {
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function date(d) { var t = new Date(d + "T00:00:00"); return isNaN(t) ? d : t.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }); }
-  var posts = (window.POSTS || []).filter(function (p) { return p && p.slug && p.title; })
+  var all = (window.POSTS || []).filter(function (p) { return p && p.slug && p.title; })
     .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-  document.getElementById("list").innerHTML = posts.length ? posts.map(function (p) {
-    var href = encodeURIComponent(p.slug) + ".html";
-    return '<article class="card"><p class="kicker">' + esc(date(p.date)) + '</p><h2><a href="' + href + '">' + esc(p.title) + '</a></h2><p>' + esc(p.summary) + '</p></article>';
-  }).join("") : '<p class="lede">No posts yet.</p>';
+  var cats = window.POST_CATEGORIES || ["Tech", "Bioinformatics", "Recent Discovery", "Creator News"];
+  var sel = document.getElementById("cat");
+  sel.innerHTML = '<option value="All">All categories (' + all.length + ')</option>' + cats.map(function (c) {
+    return '<option value="' + esc(c) + '">' + esc(c) + ' (' + all.filter(function (p) { return p.category === c; }).length + ')</option>';
+  }).join("");
+  var start = new URLSearchParams(location.search).get("cat");
+  if (!start) { try { start = localStorage.getItem("trending-cat"); } catch (e) {} }
+  sel.value = start && cats.indexOf(start) !== -1 ? start : "All";
+  function render() {
+    var cat = sel.value;
+    var posts = cat === "All" ? all : all.filter(function (p) { return p.category === cat; });
+    document.getElementById("list").innerHTML = posts.length ? posts.map(function (p) {
+      var href = encodeURIComponent(p.slug) + ".html";
+      return '<article class="card"><p class="kicker">' + (p.category ? esc(p.category) + ' · ' : '') + esc(date(p.date)) + '</p><h2><a href="' + href + '">' + esc(p.title) + '</a></h2><p>' + esc(p.summary) + '</p></article>';
+    }).join("") : '<p class="lede">No posts in this category yet. New ones are added every week.</p>';
+  }
+  sel.addEventListener("change", function () { try { localStorage.setItem("trending-cat", sel.value); } catch (e) {} render(); });
+  render();
 })();
 </script>
 </body>
