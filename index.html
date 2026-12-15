@@ -3,1370 +3,660 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>Dr. Sadik Bhattarai Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['Sora', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-        serif: ['Cormorant Garamond', 'Georgia', 'serif']
-      },
-      colors: { sky: '#87CEEB', mist: '#E6F5FC', ocean: '#0B5C94', navy: '#0B2545' }
-    }
-  }
-};
-</script>
+<title>Dr. Sadik Bhattarai · AI &amp; Bioinformatics for Drug and Peptide Discovery</title>
+<meta name="description" content="Dr. Sadik Bhattarai, Senior Researcher at JUYOUNG BIO: AI, bioinformatics and molecular dynamics for peptide and drug discovery. Open to research collaborations, projects and talks.">
+<link rel="canonical" href="https://sadik90.github.io/Profile/">
+<meta name="theme-color" content="#0b2545">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dr. Sadik Bhattarai · AI &amp; Bioinformatics">
+<meta property="og:description" content="Dr. Sadik Bhattarai, Senior Researcher at JUYOUNG BIO: AI, bioinformatics and molecular dynamics for peptide and drug discovery. Open to research collaborations, projects and talks.">
+<meta property="og:url" content="https://sadik90.github.io/Profile/">
+<meta property="og:image" content="https://sadik90.github.io/Profile/assets/img/profile-share.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2545'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='%2387ceeb' text-anchor='middle'%3ESB%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/img/profile-720.webp" fetchpriority="high">
+<script>try{if(localStorage.getItem("site-mode")==="dark")document.documentElement.setAttribute("data-mode","dark")}catch(e){}</script>
 <style>
-:root { --ink: #0B2545; --muted: rgba(11,37,69,0.72); --line: rgba(11,37,69,0.14); --panel: rgba(255,255,255,0.7); --accent: #0B5C94; }
-[data-theme="navy"] { --ink: #ffffff; --muted: rgba(255,255,255,0.72); --line: rgba(255,255,255,0.16); --panel: rgba(255,255,255,0.07); --accent: #87CEEB; }
-.ink { color: var(--ink); }
-.muted { color: var(--muted); }
-.accent { color: var(--accent); }
-.line { border-color: var(--line); }
-.panel { background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); }
-html { scroll-behavior: smooth; transition: background-color .6s ease; }
-body { font-family: 'Sora', system-ui, sans-serif; color: var(--ink); }
-/* Button feel */
-.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; will-change: transform; cursor: pointer; }
-.btn:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -10px rgba(11, 37, 69, 0.45); }
-.btn:active { transform: translateY(0) scale(0.96); transition-duration: 0.1s; }
-.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%); transform: translateX(-120%); pointer-events: none; }
-.btn:hover::after { transform: translateX(120%); transition: transform 0.8s ease; }
-.btn .arrow { display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.btn:hover .arrow { transform: translateX(5px); }
-.ripple { position: absolute; border-radius: 9999px; background: rgba(255,255,255,0.6); transform: scale(0); animation: ripple 0.6s ease-out forwards; pointer-events: none; }
-.btn.pop { animation: pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-@keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(0.92); } 70% { transform: scale(1.06); } 100% { transform: scale(1); } }
-@keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
-/* Responsive & webview */
-html, body { max-width: 100%; overflow-x: clip; }
-/* Eye blink on section headings */
-.eye { display: inline-block; width: 0.95em; height: 0.6em; margin-left: 0.5em; vertical-align: middle; color: var(--accent); }
-.eye svg { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: 50% 50%; }
-.eye.blink svg { animation: blink 0.6s ease-in-out; }
-@keyframes blink { 0%, 100% { transform: scaleY(1); } 45%, 55% { transform: scaleY(0.08); } }
-/* Lab stage scenes */
-.scene { opacity: 0; transition: opacity 0.7s ease; pointer-events: none; }
-.scene.on { opacity: 1; }
-.caret { animation: caret-blink 1s steps(2) infinite; }
-@keyframes caret-blink { to { visibility: hidden; } }
-.on .wave { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 2.4s ease forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.f { opacity: 0; }
-.on .f { animation: rise-in 0.6s ease forwards; }
-.on .f1 { animation-delay: 0.3s; } .on .f2 { animation-delay: 0.9s; } .on .f3 { animation-delay: 1.5s; }
-@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.on .nd { animation: pulse 1.4s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-.ligand { transform: translate(-110px, -60px); }
-.on .ligand { animation: dock 3s ease-in forwards; }
-@keyframes dock { to { transform: translate(0, 0); } }
-.liq { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); }
-.on .liq { animation: fill 2s ease forwards; }
-@keyframes fill { to { transform: scaleY(1); } }
-.on .bub { animation: rise-bubble 2.4s ease-in infinite; }
-@keyframes rise-bubble { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 0.9; } 100% { transform: translateY(-70px); opacity: 0; } }
-.on .drop { animation: drip 2s ease-in infinite; }
-@keyframes drip { 0% { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } 70% { transform: translateY(30px); opacity: 0; } 100% { opacity: 0; } }
-/* Researcher observing the stage */
-.pupil { animation: look 6s ease-in-out infinite; }
-@keyframes look { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(1.5px); } 50% { transform: translateX(-1.5px); } 75% { transform: translateX(0.5px); } }
-.lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); animation: lid-blink 5s infinite; }
-@keyframes lid-blink { 0%, 90%, 100% { transform: scaleY(0); } 94% { transform: scaleY(1); } }
-/* Fixed image sizes */
-.fit-cert { width: 320px; height: 220px; max-width: 100%; object-fit: contain; display: block; }
-.fit-profile { width: 320px; height: 400px; max-width: 100%; object-fit: cover; display: block; margin: 0 auto; }
-.fit-exprive { width: 340px; height: 260px; max-width: 100%; object-fit: cover; display: block; }
-/* Scans saved sideways: rotated upright inside the same frame */
-.fit-cert.rot90 { width: 220px; height: 320px; margin: -50px auto; }
-/* Zoom on click */
-.fit-cert, .fit-profile, .fit-exprive, #about-photo img { cursor: zoom-in; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-.fit-cert:hover, .fit-profile:hover, .fit-exprive:hover, #about-photo img:hover { transform: scale(1.02); }
-#zoom-modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(11,37,69,0.85); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-#zoom-modal.open { opacity: 1; pointer-events: auto; }
-#zoom-modal img { max-width: 92vw; max-height: 88vh; object-fit: contain; border-radius: 16px; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6); transform: scale(0.4); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-#zoom-modal.open img { transform: scale(1); }
-#zoom-close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.12); color: #fff; font-size: 22px; cursor: pointer; }
-#zoom-close:hover { background: rgba(255,255,255,0.25); }
-#zoom-img.zswap { max-width: 88vh; max-height: 92vw; }
-#zoom-modal.open #zoom-img { transform: rotate(var(--zrot, 0deg)) scale(1); }
-#zoom-rotate { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.12); color: #fff; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
-#zoom-rotate:hover { background: rgba(255,255,255,0.25); }
-#zoom-rotate[hidden] { display: none; }
-#zoom-angle-wrap { position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%); width: min(360px, 88vw); display: flex; align-items: center; gap: 12px; color: #fff; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
-#zoom-angle-wrap[hidden] { display: none; }
-#zoom-angle { flex: 1; accent-color: #87CEEB; }
-#zoom-angle-val { width: 3.5em; text-align: right; }
-.rot-wrap { position: relative; height: 260px; overflow: hidden; border-radius: 1rem; }
-.rot-range { accent-color: #0B5C94; }
-.rot-btn { position: absolute; top: 10px; right: 10px; z-index: 2; min-height: 36px; padding: 0 12px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.35); background: rgba(11,37,69,0.85); color: #fff; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 14px -8px rgba(11,37,69,0.6); transition: background-color 0.2s ease; }
-.rot-btn:hover, .rot-btn:focus-visible { background: var(--accent); }
-/* Certificate rotation (after the hover rules so it wins) */
-.fit-cert[data-rot] { transform: rotate(var(--rot, 0deg)); }
-.fit-cert[data-rot]:hover { transform: rotate(var(--rot, 0deg)) scale(1.02); }
-/* Confidential manuscripts: blurred, not selectable */
-.blur-conf { filter: blur(7px); user-select: none; -webkit-user-select: none; }
-.brand-cursor { animation: caret-blink 1s steps(2) infinite; }
-/* VS Code-style code pop */
-.vs-line { display: block; white-space: pre; transform-origin: left center; opacity: 0; }
-.on .vs-line { animation: code-pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--i) * 0.5s); }
-@keyframes code-pop { 0% { opacity: 0; transform: scale(2.6); } 60% { opacity: 1; transform: scale(0.96); } 100% { opacity: 1; transform: scale(1); } }
-.kw { color: #569cd6; } .op { color: #d4d4d4; } .num { color: #b5cea8; } .str { color: #ce9178; }
-/* Research animation above the name */
-.ra-flow { stroke-dasharray: 6 6; animation: ra-flow 1.2s linear infinite; }
-@keyframes ra-flow { to { stroke-dashoffset: -24; } }
-.ra-rung { animation: ra-rung 2s ease-in-out infinite; }
-@keyframes ra-rung { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
-.ra-dot { animation: ra-dot 3s linear infinite; }
-@keyframes ra-dot { 0% { transform: translateX(0); } 100% { transform: translateX(160px); } }
-@media (prefers-reduced-motion: reduce) { .ra-flow, .ra-rung, .ra-dot { animation: none; } }
-
-/* Side-by-side attachments with a pop animation every 10s */
-.attach-img { width: 100%; height: 18rem; object-fit: contain; display: block; border-radius: 1rem; cursor: zoom-in; transform-origin: center; animation: attach-pop 10s ease-in-out infinite; transition: box-shadow 0.3s ease; }
-.attach-img:hover { box-shadow: 0 20px 40px -18px rgba(11,37,69,0.45); }
-.attach-img.delay { animation-delay: 0.3s; }
-@keyframes attach-pop {
-  0%   { transform: scale(1); }
-  3%   { transform: scale(0.9); }
-  6%   { transform: scale(1.12); }
-  9%   { transform: scale(1); }
-  100% { transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) { .attach-img { animation: none; } }
-
-/* Rising bubbles in the background (every 10 seconds, added by script) */
-#bubbles { position: fixed; inset: 0; z-index: -5; pointer-events: none; overflow: hidden; }
-.bubble {
-  position: absolute; bottom: -120px; border-radius: 50%;
-  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.95), rgba(135,206,235,.35) 45%, rgba(11,92,148,.22) 75%, rgba(255,255,255,.08));
-  border: 1px solid rgba(255,255,255,.6);
-  box-shadow: inset 0 0 12px rgba(255,255,255,.5), 0 8px 20px -10px rgba(11,37,69,.35);
-  animation-name: bubble-rise; animation-timing-function: ease-in-out; animation-fill-mode: forwards;
-  will-change: transform, opacity;
-}
-.bubble::after { /* shine highlight */
-  content: ""; position: absolute; top: 14%; left: 20%; width: 26%; height: 18%;
-  border-radius: 50%; background: rgba(255,255,255,.85); transform: rotate(-30deg);
-}
-@keyframes bubble-rise {
-  0%   { transform: translate3d(0,0,0) scale(.3); opacity: 0; }
-  8%   { opacity: .9; }
-  35%  { transform: translate3d(22px,-35vh,0) scale(1); }
-  70%  { transform: translate3d(-16px,-72vh,0) scale(1); }
-  90%  { transform: translate3d(6px,-92vh,0) scale(1.08); opacity: .9; }
-  100% { transform: translate3d(0,-98vh,0) scale(1.45); opacity: 0; }
-}
-
-/* Scroll reveal: sections glide in smoothly */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-
-/* Dark / White mode */
-html[data-mode="dark"] {
-  --ink: #ffffff;
-  --muted: rgba(255,255,255,0.72);
-  --line: rgba(255,255,255,0.16);
-  --panel: rgba(255,255,255,0.07);
-  --accent: #87CEEB;
-}
-html[data-mode="dark"] #bg-layer { background-color: #0B2545 !important; }
-html[data-mode="dark"] body { background: #0B2545; }
-html[data-mode="dark"] header { background: rgba(11,37,69,0.85) !important; border-color: rgba(255,255,255,0.1) !important; }
-html[data-mode="dark"] header .text-navy { color: #ffffff !important; }
-html[data-mode="dark"] header .text-navy\/70 { color: rgba(255,255,255,0.75) !important; }
-html[data-mode="dark"] .bg-white,
-html[data-mode="dark"] .bg-white\/50,
-html[data-mode="dark"] .bg-white\/60,
-html[data-mode="dark"] .bg-white\/75 { background-color: rgba(255,255,255,0.06) !important; }
-html[data-mode="dark"] input,
-html[data-mode="dark"] textarea,
-html[data-mode="dark"] select { color: #ffffff !important; }
-html[data-mode="dark"] input::placeholder,
-html[data-mode="dark"] textarea::placeholder { color: rgba(255,255,255,0.45) !important; }
-html[data-mode="dark"] select option { background: #0B2545; color: #fff; }
-html[data-mode="dark"] .btn.border-navy\/30,
-html[data-mode="dark"] .btn.border-navy\/15 { border-color: rgba(255,255,255,0.3) !important; }
-html[data-mode="dark"] .btn.bg-navy { background-color: #87CEEB !important; color: #0B2545 !important; }
-html[data-mode="dark"] .btn.bg-navy:hover { background-color: #ffffff !important; }
-html[data-mode="dark"] .btn.border-navy\/30:hover { background-color: rgba(255,255,255,0.08) !important; }
-html[data-mode="dark"] #cv-modal .panel { background: #0B2545; }
-html[data-mode="dark"] #bubbles { opacity: .6; }
-
-/* Theme toggle button */
-#theme-btn { min-width: 44px; }
-
-/* Header action group */
-.header-actions { display: flex; align-items: center; gap: 0.5rem; }
+:root{--bg:#f6f9fc;--surface:#fff;--ink:#0b2545;--muted:#4a5d75;--line:#dbe4ee;--accent:#0b5c94;--accent-2:#1f8fd1;--soft:#e8f3fb;--navy:#0b2545;--sky:#87ceeb;--radius:18px;--shadow:0 1px 2px rgba(11,37,69,.06),0 12px 32px -16px rgba(11,37,69,.22);--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html[data-mode=dark]{--bg:#07182e;--surface:#0d2240;--ink:#eef4fb;--muted:#a9bbd0;--line:#1d3558;--accent:#87ceeb;--accent-2:#5cb8e6;--soft:#10294a;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.6)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+h1,h2,h3,h4{line-height:1.15;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.125rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.section{padding:88px 0;scroll-margin-top:72px}
+.section.alt{background:var(--surface);border-block:1px solid var(--line)}
+.section.dark{background:var(--navy);color:#eef4fb;--muted:#a9bbd0;--line:#21406a;--accent:#87ceeb;--surface:#0f2b4f;--soft:#13335c}
+html[data-mode=dark] .section.dark{background:#041022}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;margin-top:10px}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:1.05rem}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.section.alt .card{background:var(--bg)}
+.card h3{font-size:1.25rem;font-weight:700}
+.card p{color:var(--muted);margin-top:10px;font-size:.96rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.tags li,.chip{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px/1 var(--font);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s ease,background-color .15s ease,border-color .15s ease,color .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{background:var(--accent);color:#fff}
+html[data-mode=dark] .btn-primary:hover{color:#07182e}
+.section.dark .btn-primary{background:#87ceeb;color:#0b2545}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{min-height:38px;padding:0 16px;font-size:14px}
+.arrow{transition:transform .15s ease}.btn:hover .arrow{transform:translateX(3px)}
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--bg);font:800 15px/1 var(--font);letter-spacing:-.02em}
+.brand b{display:block;font-size:16px;line-height:1.1}
+.brand small{display:block;font:600 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500}
+.nav-links a:hover,.nav-links a[aria-current=true]{color:var(--ink)}
+.icon-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:17px}
+.icon-btn:hover{border-color:var(--accent)}
+.menu-btn{display:none}
+@media (max-width:1020px){.nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 18px}.nav-links.open{display:flex}.nav-links a{display:block;padding:12px 0;font-size:16px}.menu-btn{display:grid}.nav .cta{display:none}}
+/* hero */
+.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 45%,transparent),transparent);pointer-events:none;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.6rem);font-weight:800;letter-spacing:-.035em;margin:18px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{max-width:640px}
+.hero .lead strong{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.badges li{font-size:13px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.profile-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:var(--shadow)}
+.profile-card img{border-radius:18px;width:100%;aspect-ratio:1/1;object-fit:cover}
+.profile-card .pc-body{padding:16px 8px 6px}
+.profile-card h2{font-size:1.25rem;font-weight:700}
+.profile-card p{color:var(--muted);font-size:.92rem;margin-top:4px}
+.avail{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:var(--ink)}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fb67c;box-shadow:0 0 0 4px color-mix(in srgb,#2fb67c 25%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:56px}
+.stats div{background:var(--surface);padding:24px}
+.stats b{display:block;font-size:2.1rem;font-weight:800;letter-spacing:-.03em}
+.stats span{color:var(--muted);font-size:.9rem}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:40px;color:var(--muted);font-size:14px}
+.trust strong{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.trust span{font-weight:600;color:var(--ink);opacity:.8}
+/* figures / highlights */
+.shot{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
+.shot a{display:block;border-radius:12px;overflow:hidden;background:var(--soft)}
+.shot img{width:100%;height:260px;object-fit:contain;transition:transform .3s ease}
+.shot a:hover img{transform:scale(1.03)}
+.shot figcaption{padding:12px 4px 2px;font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* trending */
+.post-card{display:flex;flex-direction:column}
+.post-card time{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.post-card h3{margin-top:12px;font-size:1.3rem}
+.post-card h3 a{color:var(--ink);text-decoration:none}
+.post-card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.post-card p{flex:1}
+.post-card .btn{margin-top:20px;align-self:flex-start}
+/* services */
+.svc-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--soft);font-size:22px;margin-bottom:18px}
+.svc ul{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:.94rem}
+.svc li{margin:4px 0}
+/* process */
+.steps{counter-reset:s;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:2px solid var(--accent);padding-top:18px}
+.steps li::before{content:"0" counter(s);font:700 13px/1 var(--mono);color:var(--accent)}
+.steps h3{font-size:1.15rem;margin-top:10px}
+.steps p{color:var(--muted);margin-top:8px;font-size:.95rem}
+/* publications */
+.pub-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+.pub-tools input{flex:1 1 260px;min-width:0;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 18px;font:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pub{display:flex;gap:20px;justify-content:space-between;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--line)}
+.pub h3{font-size:1.12rem;font-weight:650;line-height:1.4}
+.pub h3 a{color:var(--ink);text-decoration:none}
+.pub h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.pub p{color:var(--muted);font-size:.92rem;margin-top:6px}
+.pub .viz-link{display:inline-flex;margin-top:12px;font-weight:600;font-size:.92rem;text-decoration:none}
+.pub .viz-link:hover{text-decoration:underline}
+.type{flex:none;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--soft);border-radius:999px;padding:8px 11px}
+.blur{filter:blur(6px);user-select:none;-webkit-user-select:none}
+.count{font:12px/1 var(--mono);color:var(--muted);margin:14px 0 0}
+/* about */
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 26px}
+.timeline li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.section.alt .timeline li::before{box-shadow:0 0 0 4px var(--surface)}
+.timeline .yr{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.timeline h4{font-size:1.05rem;margin-top:6px}
+.timeline p{color:var(--muted);font-size:.92rem;margin-top:3px}
+.sub{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+.list li b{color:var(--ink);font-weight:600}
+details.more summary{cursor:pointer;font-weight:600;color:var(--accent);margin-top:4px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" +"}
+details.more[open] summary::after{content:" −"}
+details.more[open] summary{margin-bottom:22px}
+.skills h3{font-size:1rem;color:var(--accent)}
+.skills ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+/* media */
+.media-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+@media (max-width:860px){.media-grid{grid-template-columns:1fr}}
+.media-grid p{color:var(--muted);margin-top:16px}
+.media-grid p strong{color:#fff}
+.pill{display:inline-block;font:600 12px/1.3 var(--mono);color:#ffcf99;border:1px solid rgba(255,186,120,.45);background:rgba(255,186,120,.1);border-radius:999px;padding:8px 14px}
+.social a{display:block;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s ease}
+.social a:hover{transform:translateY(-3px);border-color:var(--accent)}
+.social .plat{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.social h3{margin-top:14px}
+.social .go{display:block;margin-top:16px;font-weight:600;color:var(--accent);font-size:.92rem}
+/* roles */
+.role .meta{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.role .org{font-size:.85rem;color:var(--muted);margin-top:2px}
+.role h3{margin-top:14px}
+/* awards */
+.awards{columns:3 260px;column-gap:20px}
+.awards .shot{break-inside:avoid;margin-bottom:20px}
+.awards .shot img{height:auto}
+.feature{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center;margin-bottom:28px}
+.feature .shot img{height:auto;max-height:520px}
+@media (max-width:760px){.feature{grid-template-columns:1fr}}
+.feature h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-top:10px}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+.contact-lines{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.contact-lines li{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.95rem}
+.contact-lines a{color:var(--ink);text-decoration:none}
+.contact-lines a:hover{color:var(--accent)}
+.contact-lines i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--soft);font-style:normal;color:var(--accent);font-weight:700;font-size:14px}
+.contact-lines .grow{flex:1;min-width:0;word-break:break-all}
+.form{display:grid;gap:18px}
+.form .row{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+@media (max-width:600px){.form .row{grid-template-columns:1fr}}
+.field{display:grid;gap:6px}
+.field label{font-size:.88rem;font-weight:600}
+.field label span{color:var(--muted);font-weight:400}
+.field input,.field select,.field textarea{width:100%;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.field textarea{resize:vertical;min-height:120px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:3px solid color-mix(in srgb,var(--accent) 25%,transparent);outline-offset:0}
+.field [aria-invalid=true]{border-color:#d64545}
+.err{min-height:1em;font-size:.82rem;color:#d64545}
+.sent{display:none;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.sent.show{display:block}
+.sent h3{font-size:1.1rem}
+.sent p{color:var(--muted);margin-top:6px;font-size:.95rem}
+.sent .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:.85rem;color:var(--muted)}
+/* footer */
+.site-footer{background:var(--navy);color:#cfdbea;padding:56px 0 40px}
+html[data-mode=dark] .site-footer{background:#041022}
+.foot{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+.foot b{color:#fff;font-size:1.3rem}
+.foot p{font-size:.92rem;margin-top:6px;max-width:360px;color:#a9bbd0}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}
+.foot a{color:#cfdbea;text-decoration:none}
+.foot a:hover{color:#fff}
+.foot-base{margin-top:40px;padding-top:22px;border-top:1px solid #21406a;font:12px/1.5 var(--mono);color:#8ea3bd}
+/* dialogs */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(4,16,34,.86)}
+#zoom img{max-width:94vw;max-height:88vh;width:auto;border-radius:12px}
+#zoom form{position:fixed;top:14px;right:14px}
+#zoom button,.close-x{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+#cv .card{width:min(92vw,380px)}
+#cv input{width:100%;margin-top:18px;font:600 18px var(--mono);letter-spacing:.4em;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#cv .acts{display:flex;gap:10px;margin-top:16px}
+#cv .acts .btn{flex:1}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sadik Bhattarai","honorificPrefix":"Dr.","jobTitle":"Senior Researcher","worksFor":{"@type":"Organization","name":"JUYOUNG BIO Corp."},"alumniOf":"Jeonbuk National University","url":"https://sadik90.github.io/Profile/","image":"https://sadik90.github.io/Profile/assets/img/profile-share.jpg","sameAs":["https://github.com/Sadik90","https://www.linkedin.com/in/sadikbhattarai","https://www.youtube.com/@peace4735","https://www.instagram.com/protein_engineer/"],"knowsAbout":["Artificial intelligence","Bioinformatics","Molecular dynamics simulation","Peptide design"]}</script>
 </head>
 <body>
-
-<div id="bg-layer" class="fixed inset-0 -z-10 transition-colors duration-[1200ms] ease-in-out" style="background-color:#87CEEB" aria-hidden="true"></div>
-
-<!-- Profile banner (front of page) -->
-<div class="mx-auto max-w-6xl px-4 pt-6 text-center sm:px-6">
-  <img class="mx-auto w-full max-w-4xl rounded-2xl" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:1a1f35,100:0f3460&height=200&section=header&text=Sadik%20Bhattarai&fontSize=52&fontColor=58a6ff&fontAlignY=38&desc=Computational%20Bioinformatics%20%7C%20AI%20Engineer%20%7C%20PhD%20Scholar&descSize=16&descAlignY=60&descColor=8b949e&animation=fadeIn" alt="Sadik Bhattarai banner">
-  <a href="https://git.io/typing-svg" class="mt-4 inline-block">
-    <img class="mx-auto" src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=58A6FF&center=true&vCenter=true&width=600&lines=Cancer+%26+Anticancer+Peptide+Researcher;Neural+Network+Architect;Bioinformatics+AI+Engineer;Lifelong+Learner+%26+Explorer" alt="Typing SVG">
-  </a>
-  <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-    <img src="https://komarev.com/ghpvc/?username=Sadik90&color=58a6ff&style=flat-square&label=Profile+Views" alt="Profile Views">
-    <a href="https://www.linkedin.com/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-    <a href="https://www.instagram.com/protein_engineer/"><img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
-    <a href="https://podcasters.spotify.com/pod/show/sadik-bhattarai/"><img src="https://img.shields.io/badge/Podcast-1DB954?style=flat-square&logo=spotify&logoColor=white" alt="Spotify Podcast"></a>
-    <a href="https://www.youtube.com/@peace4735/videos/"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
-  </div>
-</div>
-
-<header class="sticky top-0 z-50 border-b border-navy/10 bg-white/75 backdrop-blur-xl">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-    <a href="#hero" id="brand" aria-label="Sadik Bhattarai, Researcher from Nepal" class="flex flex-col whitespace-nowrap"><span class="font-serif text-xl font-semibold leading-tight text-navy sm:text-2xl"><span id="brand-text"></span><span class="brand-cursor text-ocean">|</span></span><span class="font-mono text-[10px] uppercase tracking-widest text-ocean">Researcher from Nepal</span></a>
-    <div class="header-actions">
-      <button id="theme-btn" type="button" aria-label="Switch to dark mode" class="btn rounded-full border border-navy/15 bg-white/60 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-navy">🌙 Dark</button>
-      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" class="btn rounded-full border border-navy/15 bg-white/60 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-navy md:hidden">Menu</button>
-    </div>
-    <nav id="site-nav" aria-label="Main navigation" class="hidden w-full md:block md:w-auto">
-      <ul id="nav-links" class="flex flex-col gap-4 py-4 font-mono text-xs uppercase tracking-[0.14em] text-navy/70 md:flex-row md:gap-x-5 md:py-0 md:text-[11px]">
-        <li id="nav-trending" hidden><a class="transition hover:text-ocean" href="#trending">Trending Tweets</a></li>
-        <li><a class="transition hover:text-ocean" href="#about">About</a></li>
-        <li><a class="transition hover:text-ocean" href="#academic">Academic</a></li>
-        <li><a class="transition hover:text-ocean" href="#publications">Publications</a></li>
-        <li><a class="transition hover:text-ocean" href="#experience">Experience</a></li>
-        <li><a class="transition hover:text-ocean" href="#influencer">Influencer</a></li>
-        <li><a class="transition hover:text-ocean" href="#roles">Roles</a></li>
-        <li><a class="transition hover:text-ocean" href="#awards">Awards</a></li>
-        <li><a class="transition hover:text-ocean" href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Sadik Bhattarai, home"><span class="logo" aria-hidden="true">SB</span><span><b>Sadik Bhattarai</b><small>AI · Bioinformatics · Research</small></span></a>
+    <ul class="nav-links" id="nav-links">
+      <li id="nav-trending" hidden><a href="#trending">Trending Tweets</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Research</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#awards">Recognition</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">🌙</button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+    <a class="btn btn-primary btn-sm cta" href="#contact">Collaborate</a>
   </div>
 </header>
 
-<main>
-  <section id="hero" data-theme="sky" class="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-24 pt-16 sm:px-6 md:grid-cols-[1fr_auto] md:pt-24"></section>
-
-  <!-- Attachments: business card, Erasmus+ certificate, and Everest testimonial image -->
-  <section id="attachments" data-theme="sky" class="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
-    <div class="grid gap-6 md:grid-cols-3">
-      <figure class="panel rounded-3xl p-4 shadow-xl">
-        <img class="attach-img" src="business_card.jpg" alt="Sadik Bhattarai business card">
-        <figcaption class="mt-3 px-1 font-mono text-[11px] uppercase tracking-widest muted">Business Card</figcaption>
-      </figure>
-      <figure class="panel rounded-3xl p-4 shadow-xl">
-        <img class="attach-img delay" src="erasmus_certificate.jpg" alt="Erasmus+ Youth Mental Health Ambassadors certificate">
-        <figcaption class="mt-3 px-1 font-mono text-[11px] uppercase tracking-widest muted">Erasmus+ Certificate</figcaption>
-      </figure>
-      <figure class="panel rounded-3xl p-4 shadow-xl">
-        <img class="attach-img delay" src="EEC_Advisor.jpg" alt="Everest Engineering College alumni testimonial by Dr. Sadik Bhattarai">
-        <figcaption class="mt-3 px-1 font-mono text-[11px] uppercase tracking-widest muted">Everest Alumni Testimonial</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Trending Tweets: hidden until posts/posts.js lists at least one post -->
-  <section id="trending" data-theme="mist" class="scroll-mt-24 py-16 md:py-20" hidden>
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Trending Tweets</p>
-      <h2 class="mt-3 font-serif text-4xl font-light ink md:text-6xl">Trending <em class="accent">Tweets</em></h2>
-      <p class="mt-4 mb-12 max-w-2xl text-sm leading-relaxed muted">Quick, plain-language takes on trending papers and ideas in AI and bioinformatics.</p>
-      <div id="trending-list" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
-      <div id="trending-all" class="mt-10" hidden><a class="btn inline-flex w-fit rounded-full border border-navy/30 px-6 py-3 text-sm font-medium ink hover:bg-white/50" href="posts/index.html">All posts <span class="arrow">→</span></a></div>
-    </div>
-  </section>
-
-  <section id="about" data-theme="white" class="scroll-mt-24 py-16">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-[1fr_auto]">
-      <div id="stats" class="grid grid-cols-2 gap-5"></div>
-      <figure id="about-photo" class="mx-auto w-64 md:w-72"></figure>
-    </div>
-    <div class="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
-      <div class="panel flex flex-wrap items-center justify-between gap-6 rounded-3xl p-6">
-        <div class="flex items-center gap-4">
-          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ocean/10 text-xl">🎓</span>
-          <div>
-            <p class="font-mono text-[11px] uppercase tracking-widest accent">Foreign Student Leader</p>
-            <p class="font-serif text-2xl ink">JBCIA, Jeonju, South Korea</p>
-          </div>
-        </div>
-        <p class="font-mono text-xs muted">Social Media Content Planning and Support Leader · 2026 – Present</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="academic" data-theme="mist" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Academic Profile</p>
-      <h2 class="mt-3 mb-14 font-serif text-4xl font-light ink md:text-6xl">Education &amp; <em class="accent">Skills</em></h2>
-      <div class="grid gap-14 md:grid-cols-2">
-        <div id="education"></div>
-        <div id="skills"></div>
-      </div>
-
-      <div class="mt-16 md:mt-24">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Focus Areas</p>
-        <h2 class="mt-3 mb-12 font-serif text-4xl font-light ink md:text-6xl">Research <em class="accent">Domains</em></h2>
-        <div id="domains" class="grid gap-5 md:grid-cols-3"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="publications" data-theme="white" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Publications</p>
-      <h2 class="mt-3 mb-12 font-serif text-4xl font-light ink md:text-6xl">Journals, Preprints &amp; <em class="accent">Manuscripts</em></h2>
-      <div class="mb-4 flex flex-wrap items-center gap-4">
-        <input id="pub-search" type="search" placeholder="Search title, venue, author or year" aria-label="Search publications" class="min-w-0 flex-1 basis-64 rounded-full border line bg-white px-5 py-3 text-sm ink placeholder:text-navy/40 focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/30">
-        <div id="pub-filters" role="group" aria-label="Filter by type" class="flex flex-wrap gap-2"></div>
-      </div>
-      <p id="pub-count" aria-live="polite" class="mb-2 font-mono text-xs muted"></p>
-      <div id="pub-list"></div>
-
-      <div class="mt-16 md:mt-24">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Presentations</p>
-        <h2 class="mt-3 mb-12 font-serif text-4xl font-light ink md:text-6xl">Talks &amp; <em class="accent">Keynotes</em></h2>
-        <div id="presentations"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience" data-theme="sky" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Career</p>
-      <h2 class="mt-3 mb-14 font-serif text-4xl font-light ink md:text-6xl">Experience &amp; <em class="accent">Service</em></h2>
-      <div class="grid gap-14 md:grid-cols-2">
-        <div>
-          <p class="mb-6 font-mono text-xs uppercase tracking-widest muted">Research &amp; Work</p>
-          <div id="experience-list"></div>
-        </div>
-        <div>
-          <p class="mb-4 font-mono text-xs uppercase tracking-widest muted">Advisory &amp; Collaboration</p>
-          <ul id="advisory" class="mb-12"></ul>
-          <p class="mb-4 font-mono text-xs uppercase tracking-widest muted">Professional Service</p>
-          <ul id="service" class="mb-12"></ul>
-          <p class="mb-4 font-mono text-xs uppercase tracking-widest muted">Languages</p>
-          <div id="languages"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="influencer" data-theme="navy" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Influencer Profile</p>
-      <h2 class="mt-3 mb-14 font-serif text-4xl font-light ink md:text-6xl">Cultural <em class="accent">Bridge</em></h2>
-      <div id="influencer-body" class="grid items-center gap-14 md:grid-cols-[1.2fr_.8fr]"></div>
-
-      <div class="mt-16 md:mt-24">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Reach</p>
-        <h2 class="mt-3 mb-12 font-serif text-4xl font-light ink md:text-6xl">Social <em class="accent">Presence</em></h2>
-        <div id="social" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
-      </div>
-
-      <div class="mt-16 md:mt-24">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Content</p>
-        <h2 class="mt-3 mb-12 font-serif text-4xl font-light ink md:text-6xl">What I <em class="accent">Create</em></h2>
-        <div id="content-types" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="roles" data-theme="white" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Community Leadership</p>
-      <h2 class="mt-3 mb-12 font-serif text-4xl font-light ink md:text-6xl">Roles &amp; <em class="accent">Ambassadorships</em></h2>
-      <div id="roles-cards" class="grid gap-6 md:grid-cols-2"></div>
-    </div>
-  </section>
-
-  <section id="awards" data-theme="sky" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Recognition</p>
-      <h2 class="mt-3 mb-12 font-serif text-4xl font-light ink md:text-6xl">Awards &amp; <em class="accent">Certificates</em></h2>
-      <div id="awards-grid" class="grid gap-6 md:grid-cols-3"></div>
-    </div>
-  </section>
-
-  <section id="contact" data-theme="mist" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 md:grid-cols-2">
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
       <div>
-        <p class="font-mono text-xs uppercase tracking-[0.2em] accent">Get in Touch</p>
-        <h2 class="mt-3 font-serif text-4xl font-light ink md:text-6xl">Let's <em class="accent">Connect</em></h2>
-        <div id="contact-info" class="mt-6"></div>
+        <p class="eyebrow">Senior Researcher · PhD, Jeonbuk National University</p>
+        <h1>AI and bioinformatics for <em>real-world biomedical discovery</em></h1>
+        <p class="lead">Senior Researcher at <strong>JUYOUNG BIO Corp.</strong>, working in <strong>AI</strong>, <strong>bioinformatics</strong>, and <strong>molecular dynamics simulation</strong>. Focused on AI-driven scientific discovery, anticancer and antimicrobial peptide design, and open science platforms for real-world biomedical challenges.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Start a collaboration <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#work">View research</a>
+          <button class="btn btn-ghost" type="button" id="cv-btn">View CV</button>
+        </div>
+        <ul class="badges">
+          <li>🏅 Jeonbuk Presidential Research Excellence Award</li>
+          <li>AI · Bioinformatics</li>
+          <li>K-Influencer 2025</li>
+          <li>Mental Health Ambassador</li>
+        </ul>
       </div>
-      <form id="contact-form" novalidate class="grid gap-5">
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div class="grid gap-1.5">
-            <label for="cf-name" class="font-mono text-[11px] uppercase tracking-widest muted">Name</label>
-            <input id="cf-name" type="text" placeholder="Your name" autocomplete="name" class="w-full min-w-0 rounded-xl border line bg-white px-4 py-3 text-sm ink placeholder:text-navy/40 focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/30 aria-[invalid=true]:border-red-500">
-            <p id="err-cf-name" class="min-h-4 text-xs text-red-600"></p>
-          </div>
-          <div class="grid gap-1.5">
-            <label for="cf-email" class="font-mono text-[11px] uppercase tracking-widest muted">Email</label>
-            <input id="cf-email" type="email" placeholder="you@example.com" autocomplete="email" class="w-full min-w-0 rounded-xl border line bg-white px-4 py-3 text-sm ink placeholder:text-navy/40 focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/30 aria-[invalid=true]:border-red-500">
-            <p id="err-cf-email" class="min-h-4 text-xs text-red-600"></p>
-          </div>
+      <aside class="profile-card" aria-label="Profile">
+        <img src="assets/img/profile-720.webp" width="720" height="720" alt="Sadik Bhattarai, Senior Researcher and K-Influencer" fetchpriority="high" decoding="async">
+        <div class="pc-body">
+          <h2>Dr. Sadik Bhattarai</h2>
+          <p>Researcher from Nepal · Jeonju, South Korea</p>
+          <p class="avail">Open to research collaboration</p>
+          <p>Seeking a Post-Doc position in AI, globally.</p>
+          <p><em>Looking ahead: what will be the role of AI in 2036?</em></p>
         </div>
-        <div class="grid gap-1.5">
-          <label for="cf-type" class="font-mono text-[11px] uppercase tracking-widest muted">Request type</label>
-          <select id="cf-type" class="w-full rounded-xl border line bg-white px-4 py-3 text-sm ink focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/30"></select>
+      </aside>
+    </div>
+    <div class="stats" role="list">
+      <div role="listitem"><b id="stat-years">5+</b><span>Years of research</span></div>
+      <div role="listitem"><b>5</b><span>Publications &amp; preprints</span></div>
+      <div role="listitem"><b>10</b><span>Ambassadorial roles</span></div>
+      <div role="listitem"><b>15K+</b><span>Social followers</span></div>
+    </div>
+    <p class="trust"><strong>Affiliations</strong><span>JUYOUNG BIO Corp.</span><span>Jeonbuk National University</span><span>Kasetsart University EEC AI Innovation Lab</span><span>PRONI Center (Erasmus+)</span><span>K-Influencer Academy</span><span>Fair Action Nepal</span></p>
+  </div>
+</section>
+
+<section class="section alt" id="highlights" aria-label="Highlights">
+  <div class="wrap">
+    <div class="grid g3">
+      <figure class="shot"><a href="assets/img/business-card-1600.webp" data-zoom><img src="assets/img/business-card-720.webp" width="720" height="384" alt="Sadik Bhattarai business card" loading="lazy" decoding="async"></a><figcaption>Business card</figcaption></figure>
+      <figure class="shot"><a href="assets/img/erasmus-certificate-1600.webp" data-zoom><img src="assets/img/erasmus-certificate-720.webp" width="720" height="998" alt="Erasmus+ Youth Mental Health Ambassadors certificate" loading="lazy" decoding="async"></a><figcaption>Erasmus+ certificate</figcaption></figure>
+      <figure class="shot"><a href="assets/img/eec-advisor-1600.webp" data-zoom><img src="assets/img/eec-advisor-720.webp" width="720" height="748" alt="Everest Engineering College alumni testimonial by Dr. Sadik Bhattarai" loading="lazy" decoding="async"></a><figcaption>Everest alumni testimonial</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Trending Tweets: hidden until posts/posts.js lists at least one post -->
+<section class="section" id="trending" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Trending Tweets</p>
+      <h2>Trending Tweets</h2>
+      <p>Quick, plain-language takes on trending papers and ideas in AI and bioinformatics.</p>
+    </div>
+    <div class="grid g3" id="trending-list"></div>
+    <p id="trending-all" hidden style="margin-top:28px"><a class="btn btn-ghost" href="posts/index.html">All posts <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="section alt" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Services</p>
+      <h2>How I can help your team</h2>
+      <p>Research collaboration, content partnerships and speaking, built on the same work behind the publications below.</p>
+    </div>
+    <div class="grid g4">
+      <article class="card svc"><div class="svc-icon" aria-hidden="true">🧬</div><h3>AI for peptide and drug discovery</h3><p>Deep learning and generative models that predict and design therapeutic peptides.</p><ul><li>Anticancer, antimicrobial and antiviral peptide prediction</li><li>GANs, transformers, BiLSTM and ensemble models</li><li>Data augmentation for small, imbalanced datasets</li></ul></article>
+      <article class="card svc"><div class="svc-icon" aria-hidden="true">🧪</div><h3>Bioinformatics and molecular simulation</h3><p>From sequence to structure to stability, with validation built in.</p><ul><li>Molecular docking and dynamics (AutoDock, HADDOCK, NAMD)</li><li>Peptide sequence analysis and motif identification</li><li>Target identification and peptide–protein interaction modeling</li></ul></article>
+      <article class="card svc"><div class="svc-icon" aria-hidden="true">🧭</div><h3>Research advisory and peer review</h3><p>An experienced reviewer and advisory board member for AI and bioinformatics work.</p><ul><li>Reviewer for Nature Communications, PLOS Computational Biology, ACS, Elsevier, MDPI and Briefings in Bioinformatics</li><li>Advisory boards in AI innovation</li></ul></article>
+      <article class="card svc"><div class="svc-icon" aria-hidden="true">🎙️</div><h3>Science communication and talks</h3><p>Making AI and bioinformatics clear for every audience.</p><ul><li>Keynotes and conference talks</li><li>DAI KO PODCAST host</li><li>K-Influencer content partnerships</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="expertise">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Focus areas</p><h2>Research domains</h2></div>
+    <div class="grid g3">
+      <article class="card"><div class="svc-icon" aria-hidden="true">🧬</div><h3>Therapeutic Peptide Prediction</h3><p>Designing and training deep learning models to predict anti-cancer, antimicrobial, and antiviral peptides from sequence data, bridging AI and drug discovery.</p><ul class="tags"><li>BiLSTM</li><li>Transformers</li><li>Drug Discovery</li></ul></article><article class="card"><div class="svc-icon" aria-hidden="true">🤖</div><h3>Computational Bioinformatics</h3><p>Applying machine learning and statistical models to genome-scale datasets: protein structure, sequence alignment, and functional annotation pipelines.</p><ul class="tags"><li>Genomics</li><li>Sequence Analysis</li><li>ML Models</li></ul></article><article class="card"><div class="svc-icon" aria-hidden="true">⚡</div><h3>Deep Learning Architecture</h3><p>Researching neural network designs such as attention mechanisms, graph neural networks, and multi-modal fusion for biomedical data.</p><ul class="tags"><li>GNN</li><li>Attention</li><li>Multi-modal</li></ul></article><article class="card"><div class="svc-icon" aria-hidden="true">👁️</div><h3>Computer Vision</h3><p>Building deep learning models that recognize, detect, and analyze visual data, including biomedical images.</p><ul class="tags"><li>Deep Learning</li><li>Image Analysis</li></ul></article><article class="card"><div class="svc-icon" aria-hidden="true">🧠</div><h3>Neuromarketing</h3><p>Studying how people respond to products and content, combining AI-based analysis with consumer behavior research.</p><ul class="tags"><li>Consumer Neuroscience</li><li>AI Analysis</li></ul></article><article class="card"><div class="svc-icon" aria-hidden="true">🧴</div><h3>Cosmetic Peptide Design for Skin Infection</h3><p>Designing peptides that target human neutrophil elastase, cathepsin G, and the catalytic domains of MMP-1 and MMP-3, plus a major protease of Cutibacterium acnes. Acne vulgaris is a chronic inflammatory disorder of the pilosebaceous unit and one of the most prevalent dermatological conditions worldwide, affecting nearly 85% of adolescents and young adults.</p><ul class="tags"><li>Cutibacterium acnes</li><li>MMP-1 / MMP-3</li><li>Neutrophil elastase</li><li>Cathepsin G</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Research</p>
+      <h2>Journals, preprints &amp; manuscripts</h2>
+      <p>Each published paper has its own page with an exploded view and a mind map of the problem, the method and the results.</p>
+    </div>
+    <div class="pub-tools">
+      <input id="pub-search" type="search" placeholder="Search title, venue, author or year" aria-label="Search publications">
+      <div class="filters" id="pub-filters" role="group" aria-label="Filter by type"><button type="button" data-type="All" aria-pressed="true">All</button><button type="button" data-type="Journal" aria-pressed="false">Journal</button><button type="button" data-type="Preprint" aria-pressed="false">Preprint</button><button type="button" data-type="Conference" aria-pressed="false">Conference</button><button type="button" data-type="Manuscript" aria-pressed="false">Manuscript</button></div>
+    </div>
+    <p class="count" id="pub-count" aria-live="polite">Showing 10 of 10</p>
+    <div id="pub-list"><article class="pub" data-type="Journal" data-q="gan-ml: advancing anticancer peptide prediction through innovative deep convolution generative adversarial network data augmentation technique bhattarai, s., chong, k. t., &amp; tayara, h. chemometrics and intelligent laboratory systems, 262, 105390 2025"><div><h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0169743925000759" target="_blank" rel="noopener">GAN-ML: Advancing anticancer peptide prediction through innovative Deep Convolution Generative Adversarial Network data augmentation technique</a></h3><p>Bhattarai, S., Chong, K. T., &amp; Tayara, H. · Chemometrics and Intelligent Laboratory Systems, 262, 105390 · 2025</p><a class="viz-link" href="research/gan-ml.html">Exploded view &amp; mind map <span class="arrow" aria-hidden="true">→</span></a></div><span class="type">Journal</span></article><article class="pub" data-type="Journal" data-q="advancing peptide-based cancer therapy with ai: in-depth analysis of state-of-the-art ai models bhattarai, s., tayara, h., &amp; chong, k. t. journal of chemical information and modeling, 64(13), 4941–4957 2024"><div><h3><a href="https://pubs.acs.org/doi/abs/10.1021/acs.jcim.4c00295" target="_blank" rel="noopener">Advancing peptide-based cancer therapy with AI: in-depth analysis of state-of-the-art AI models</a></h3><p>Bhattarai, S., Tayara, H., &amp; Chong, K. T. · Journal of Chemical Information and Modeling, 64(13), 4941–4957 · 2024</p><a class="viz-link" href="research/acp-ai-review.html">Exploded view &amp; mind map <span class="arrow" aria-hidden="true">→</span></a></div><span class="type">Journal</span></article><article class="pub" data-type="Journal" data-q="acp-ada: a boosting method with data augmentation for improved prediction of anticancer peptides bhattarai, s., et al. international journal of molecular sciences, 23(20), 12194 2022"><div><h3><a href="https://www.mdpi.com/1422-0067/23/20/12194" target="_blank" rel="noopener">ACP-ADA: a boosting method with data augmentation for improved prediction of anticancer peptides</a></h3><p>Bhattarai, S., et al. · International Journal of Molecular Sciences, 23(20), 12194 · 2022</p><a class="viz-link" href="research/acp-ada.html">Exploded view &amp; mind map <span class="arrow" aria-hidden="true">→</span></a></div><span class="type">Journal</span></article><article class="pub" data-type="Preprint" data-q="anticps-compml: a comprehensive fast track ml method to predict anti-corona peptides bist, p. s., bhattarai, s., et al. biorxiv (preprint, under review) 2024"><div><h3><a href="https://www.biorxiv.org/content/biorxiv/early/2024/06/29/2024.06.27.601090.full.pdf" target="_blank" rel="noopener">AntiCPs-CompML: a comprehensive fast track ML method to predict anti-corona peptides</a></h3><p>Bist, P. S., Bhattarai, S., et al. · bioRxiv (preprint, under review) · 2024</p><a class="viz-link" href="research/anticps-compml.html">Exploded view &amp; mind map <span class="arrow" aria-hidden="true">→</span></a></div><span class="type">Preprint</span></article><article class="pub" data-type="Conference" data-q="in silico computational method for acp classification and peptide class validation server in bioinformatics bhattarai, s., et al. 과학논집 (dbpia), 48, 31–43 2023"><div><h3><a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE11436933" target="_blank" rel="noopener">In Silico Computational Method for ACP Classification and Peptide Class Validation Server in Bioinformatics</a></h3><p>Bhattarai, S., et al. · 과학논집 (Dbpia), 48, 31–43 · 2023</p><a class="viz-link" href="research/acp-classification-server.html">Exploded view &amp; mind map <span class="arrow" aria-hidden="true">→</span></a></div><span class="type">Conference</span></article><article class="pub" data-type="Manuscript" data-q="submitted (2026) 2026"><div><h3><span class="blur" aria-hidden="true">Confidential manuscript title withheld until publication</span><span class="sr">Title withheld: confidential manuscript</span></h3><p>Bhattarai, S., et al. · Submitted (2026)</p></div><span class="type">Manuscript</span></article><article class="pub" data-type="Manuscript" data-q="submitted (2026) 2026"><div><h3><span class="blur" aria-hidden="true">Confidential manuscript title withheld until publication</span><span class="sr">Title withheld: confidential manuscript</span></h3><p>Bhattarai, S., et al. · Submitted (2026)</p></div><span class="type">Manuscript</span></article><article class="pub" data-type="Manuscript" data-q="work in progress (2026) 2026"><div><h3><span class="blur" aria-hidden="true">Confidential manuscript title withheld until publication</span><span class="sr">Title withheld: confidential manuscript</span></h3><p>Bhattarai, S., et al. · Work in progress (2026)</p></div><span class="type">Manuscript</span></article><article class="pub" data-type="Manuscript" data-q="work in progress (2026) 2026"><div><h3><span class="blur" aria-hidden="true">Confidential manuscript title withheld until publication</span><span class="sr">Title withheld: confidential manuscript</span></h3><p>Bhattarai, S., et al. · Work in progress (2026)</p></div><span class="type">Manuscript</span></article><article class="pub" data-type="Manuscript" data-q="work in progress (2026) 2026"><div><h3><span class="blur" aria-hidden="true">Confidential manuscript title withheld until publication</span><span class="sr">Title withheld: confidential manuscript</span></h3><p>Bhattarai, S., et al. · Work in progress (2026)</p></div><span class="type">Manuscript</span></article></div>
+    <p id="pub-empty" class="muted" hidden style="padding:24px 0">No publications match this search.</p>
+
+    <div class="sec-head" style="margin-top:72px"><p class="eyebrow">Presentations</p><h2>Talks &amp; keynotes</h2></div>
+    <div><article class="pub"><div><h3>DCGAN-Based Generative Framework for TNBC-Targeting Peptides with Docking and Stability Validation</h3><p>ICROS Annual Conference / ICROS-KROS Honam-Jeju Grand Joint Academic Conference · 2025</p></div><span class="type">Talk</span></article><article class="pub"><div><h3>Advancing Anticancer Peptide Prediction Leveraging DCGAN Network and Motif-Based Authentication</h3><p>BK21-JIANT WEEK, Jeonbuk National University · 2024</p></div><span class="type">Talk</span></article><article class="pub"><div><h3>ACP-ADA: A Boosting Method with Data Augmentation for Improved Prediction of Anticancer Peptides (Keynote)</h3><p>Physical Health Conference, Dubai (remote) · 2023</p></div><span class="type">Talk</span></article><article class="pub"><div><h3>In Silico Computational Method for ACP Classification and Peptide Class Validation</h3><p>SONSIK Annual Academic Conference, Jeonbuk National University · 2023</p></div><span class="type">Talk</span></article></div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Process</p><h2>How a collaboration works</h2></div>
+    <ol class="steps">
+      <li><h3>Share your idea</h3><p>Answer a few questions in the collaboration form. It takes about two minutes.</p></li>
+      <li><h3>Talk it through</h3><p>We agree on goals, data, roles and what success looks like.</p></li>
+      <li><h3>Plan the work</h3><p>A clear scope with milestones, deliverables and credit agreed up front.</p></li>
+      <li><h3>Build and share</h3><p>Models, analyses or content delivered, documented and ready to publish.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section alt" id="about">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">About</p><h2>Education, skills &amp; experience</h2></div>
+    <div class="grid g2">
+      <div>
+        <p class="sub">Education</p>
+        <ol class="timeline"><li><p class="yr">2021 – 2026</p><h4>Integrated Master–PhD in Electronics and Information Engineering</h4><p>Jeonbuk National University, Jeonju, South Korea</p><p>Grade 4.43 / 4.5 · Advisor: Prof. Jin-Gyun Chung</p><p>Dissertation: AI-Driven Strategies for Prediction and Design of Anti-Cancer Peptides Targeting HIF-Signaling Pathway</p></li><li><p class="yr">2014 – 2018</p><h4>Bachelor of Engineering in Computer Engineering</h4><p>Everest Engineering and Management College, Pokhara University, Nepal</p><p>Grade 3.5 / 4 · Advisor: Er. Nabin Thapa</p><p>Thesis: Sign Language Translator using OpenCV + MediaPipe</p></li></ol>
+        <p class="sub" style="margin-top:24px">Experience</p>
+        <ol class="timeline"><li><p class="yr">2026 – Present</p><h4><a href="https://www.juyoungbio.com/" target="_blank" rel="noopener">Senior Researcher</a></h4><p>JUYOUNG BIO Corp., Jeonju, South Korea</p></li><li><p class="yr">2021 – 2026</p><h4>PhD Researcher, Computational Drug Engineering</h4><p>NSCL Bioinformatics Lab, Jeonbuk National University</p></li><li><p class="yr">2026 – Present</p><h4>Foreign Student Leader, Social Media Content Planning</h4><p>JBCIA, Jeonju, South Korea</p></li><li><p class="yr">2025 – Present</p><h4>Mental Health Ambassador</h4><p>PRONI Center for Youth Development (Erasmus+)</p><p>Social media planning and launch, Warsaw, Poland</p></li><li><p class="yr">2025 – Present</p><h4>K-Content Creator</h4><p>K-Influencer Academy, South Korea</p><p>Promotional content creation</p></li></ol>
+        <details class="more"><summary>Show full experience</summary><ol class="timeline"><li><p class="yr">2024</p><h4>Student Ambassador</h4><p>Jeonbuk National University</p></li><li><p class="yr">2022 – 2024</p><h4>Promotional Content Creator</h4><p>JBNU × Idea Creative</p></li><li><p class="yr">2023</p><h4>Content Creator, Jeonju Special Mission</h4><p>Jeonju Travel Academy</p></li><li><p class="yr">2023</p><h4>Ambassador, Red Ginseng Festival</h4><p>Jinan County, South Korea</p><p>Festival promotion</p></li><li><p class="yr">2021 – Present</p><h4>Advisor</h4><p>Fair Action Nepal (FAN), Kathmandu, Nepal</p></li><li><p class="yr">2021</p><h4>Earthquake Relief Support</h4><p>Foundazion Un Raggio Di Luce Onlus (FRL / Sarbodaya Nepal), Lalitpur, Nepal</p></li><li><p class="yr">2020 – 2021</p><h4>Graphic Designer</h4><p>National Youth Council, Nepal</p></li><li><p class="yr">2018 – 2021</p><h4>IT Support Manager</h4><p>Fair Action Nepal</p></li></ol></details>
+      </div>
+      <div>
+        <p class="sub">Technical skills</p>
+        <div class="grid skills"><div class="card"><h3>Machine Learning &amp; Deep Learning</h3><ul><li>Supervised, unsupervised, reinforcement, and transfer learning</li><li>Ensemble and active learning, agentic AI</li><li>CNNs, RNNs, LSTMs, GANs, capsule networks, transformers</li><li>Grid, random, and Bayesian hyperparameter optimization</li><li>Explainability with LIME, SHAP, and Dalex; pruning and quantization</li></ul></div><div class="card"><h3>Bioinformatics &amp; Computational Biology</h3><ul><li>Generative model qualitative and quantitative assessment</li><li>Molecular docking and molecular dynamics (AutoDock, HADDOCK, NAMD)</li><li>Peptide sequence analysis, motif identification, peptide–protein interaction modeling</li><li>Target identification</li></ul></div><div class="card"><h3>AI Frameworks &amp; Libraries</h3><ul><li>TensorFlow, Keras, PyTorch, scikit-learn, XGBoost, LightGBM</li><li>Hugging Face Transformers, OpenCV, spaCy, NLTK</li><li>Pandas, NumPy, Matplotlib, Seaborn, Plotly</li></ul></div><div class="card"><h3>Programming &amp; Development</h3><ul><li>Python, R, MATLAB, C/C++, Java, SQL, Bash, LaTeX</li><li>Jupyter, VS Code, PyCharm, Docker, Git/GitHub, Linux/Ubuntu</li><li>Conda, venv, uv, pytest, TensorBoard</li><li>Flask and FastAPI deployment; AI coding tools (Codex, Claude Code)</li></ul></div></div>
+        <p class="sub" style="margin-top:36px">Advisory &amp; collaboration</p>
+        <ul class="list"><li><b>Advisory Board</b> · Vision &amp; Indochina Intelligence Lab</li><li><b>Advisory Board</b> · THE EEC AI Innovation Lab, Faculty of Science at Sriracha, Kasetsart University, Sriracha Campus · June 2026 – Present</li></ul>
+        <p class="sub" style="margin-top:36px">Professional service</p>
+        <ul class="list"><li>Peer reviewer: MDPI journals</li><li>Peer reviewer: Elsevier journals</li><li>Peer reviewer: Briefings in Bioinformatics (Oxford Academic)</li><li>Peer reviewer: ACS Publications</li><li>Peer reviewer: Nature Communications</li><li>Peer reviewer: PLOS Computational Biology</li></ul>
+        <p class="sub" style="margin-top:36px">Languages</p>
+        <ul class="list"><li><b>Nepali</b> · Native</li><li><b>English</b> · Professional working proficiency (advanced reading and writing)</li><li><b>Korean</b> · Intermediate (Level 3)</li><li><b>Hindi</b> · Intermediate</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="media">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Influencer profile</p><h2>Cultural bridge</h2></div>
+    <div class="media-grid">
+      <div>
+        <span class="pill">K-Influencer 2025 · Ministry of Culture, South Korea</span>
+        <p>Beyond the lab, Sadik is a recognised K-Influencer, one of the official foreign content creators selected by South Korea's Ministry of Culture to represent Korean culture to the world. With 4+ years as a content creator and cultural ambassador, he bridges Nepali and Korean culture through authentic storytelling, podcasts, and community service.</p>
+        <p>Host of <strong>DAI KO PODCAST</strong>, a Nepali-language podcast with real talks, tech tips, food chats, expert interviews, and travel tales. Available on <strong>YouTube, Spotify &amp; Apple Podcasts</strong>. From the university campus to the hidden alleys of Jeonju, every video is a chapter in a life lived across borders.</p>
+        <p style="margin-top:24px"><a class="btn btn-ghost" href="https://www.exprive.com/@bhattarai.sadik2009" target="_blank" rel="noopener">Registered Exprive Influencer in South Korea ↗</a></p>
+      </div>
+      <figure class="shot"><a href="assets/img/honorary-ambassador-1600.webp" data-zoom><img src="assets/img/honorary-ambassador-720.webp" width="720" height="540" alt="Honorary Ambassador of Sunchang appointment ceremony" loading="lazy" decoding="async"></a><figcaption>Honorary Ambassador</figcaption></figure>
+    </div>
+    <div class="grid g4 social" style="margin-top:56px"><a class="card" href="https://www.youtube.com/@peace4735" target="_blank" rel="noopener"><span class="plat">YouTube · @peace4735</span><h3><span aria-hidden="true">▶️</span> Talk with Sadik</h3><p>DAI KO PODCAST · Tech · Travel · Nepali</p><span class="go">Visit channel ↗</span></a><a class="card" href="https://podcasters.spotify.com/pod/show/sadik-bhattarai/" target="_blank" rel="noopener"><span class="plat">Spotify &amp; Apple Podcasts</span><h3><span aria-hidden="true">🎧</span> DAI KO PODCAST</h3><p>Real talks · Expert interviews · Stories</p><span class="go">Listen ↗</span></a><a class="card" href="https://www.instagram.com/protein_engineer/" target="_blank" rel="noopener"><span class="plat">Instagram</span><h3><span aria-hidden="true">📸</span> Growing</h3><p>Visual stories from Korea &amp; Nepal</p><span class="go">Follow ↗</span></a><a class="card" href="https://github.com/Sadik90" target="_blank" rel="noopener"><span class="plat">GitHub · Sadik90</span><h3><span aria-hidden="true">&lt;/&gt;</span> Open Source</h3><p>AI · Bioinformatics · LLM Models</p><span class="go">View projects ↗</span></a></div>
+    <div class="grid g4" style="margin-top:20px"><div class="card"><h3><span aria-hidden="true">🎙️</span> DAI KO PODCAST</h3><p>Real talks, tech insights, expert hands-on, and travel tales in Nepali, English and Korean.</p></div><div class="card"><h3><span aria-hidden="true">🇰🇷</span> Korean Culture &amp; Life</h3><p>Traditions, street food, festivals, and student life through the lens of a South Asian in Jeonju.</p></div><div class="card"><h3><span aria-hidden="true">🎓</span> Study in Korea</h3><p>Scholarship tips, university survival, visa guides, and honest advice for international students.</p></div><div class="card"><h3><span aria-hidden="true">🔬</span> AI &amp; Science Talks</h3><p>Making bioinformatics and deep learning accessible for curious, everyday audiences.</p></div></div>
+  </div>
+</section>
+
+<section class="section" id="roles">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Community leadership</p><h2>Roles &amp; ambassadorships</h2></div>
+    <div class="grid g3"><article class="card role"><p class="meta"><span aria-hidden="true">🏆</span> 2025</p><p class="org">Ministry of Culture, South Korea</p><h3>K-Influencer</h3><p>Officially recognised by South Korea&#x27;s Ministry of Culture as a K-Influencer, representing Korean culture to international audiences through digital storytelling.</p><ul class="tags"><li>K-Influencer Academy</li><li>Jeonbuk Province</li></ul></article><article class="card role"><p class="meta"><span aria-hidden="true">🎓</span> Active</p><p class="org">Jeonbuk National University</p><h3>Student Ambassador</h3><p>Representing international students, facilitating cross-cultural exchange, and supporting incoming students from Nepal and beyond.</p><ul class="tags"><li>International Affairs</li><li>JBNU</li></ul></article><article class="card role"><p class="meta"><span aria-hidden="true">🎬</span> Active</p><p class="org">Jeonju City, South Korea</p><h3>Content Creator</h3><p><b>Jeonju Friends</b></p><p>Creating content that showcases the culture, heritage, food, and tourism of Jeonju for foreign visitors and global audiences.</p><ul class="tags"><li>Cultural Content</li><li>City Promotion</li></ul></article><article class="card role"><p class="meta"><span aria-hidden="true">🌱</span> Active</p><p class="org">Proni Center, South Korea</p><h3>Mental Health Ambassador</h3><p><b>Proni Center</b></p><p>Advocating for mental wellness among international students and communities in South Korea through open conversations and resource sharing.</p><ul class="tags"><li>Mental Wellness</li><li>Community Care</li></ul></article><article class="card role"><p class="meta"><span aria-hidden="true">🧭</span> 2026 – Present</p><p class="org">JBCIA, Jeonju, South Korea</p><h3>Foreign Student Leader</h3><p>Leading social media content planning and support for foreign students.</p><ul class="tags"><li>Social Media</li><li>Student Leadership</li></ul></article><article class="card role"><p class="meta"><span aria-hidden="true">🎥</span> 2025 – Present</p><p class="org">K-Influencer Academy, South Korea</p><h3>K-Content Creator</h3><p>Creating promotional content about Korean culture and life.</p><ul class="tags"><li>K-Content</li><li>Promotional Content</li></ul></article><article class="card role"><p class="meta"><span aria-hidden="true">🌿</span> 2023</p><p class="org">Jinan County, South Korea</p><h3>Red Ginseng Festival Ambassador</h3><p>Promoting the Red Ginseng Festival in Jinan County.</p><ul class="tags"><li>Festival Promotion</li></ul></article><article class="card role"><p class="meta"><span aria-hidden="true">🌿</span> 2022</p><p class="org">Red Ginseng Festival, South Korea</p><h3>Prime Ambassador</h3><p>Ambassador role for the Red Ginseng Festival.</p><ul class="tags"><li>Festival Promotion</li></ul></article><article class="card role"><p class="meta"><span aria-hidden="true">🎬</span> 2022 – 2024</p><p class="org">JBNU × Idea Creative</p><h3>Promotional Content Creator</h3><p>Producing promotional content for Jeonbuk National University.</p><ul class="tags"><li>Promotional Content</li><li>JBNU</li></ul></article><article class="card role"><p class="meta"><span aria-hidden="true">🗺️</span> 2023</p><p class="org">Jeonju Travel Academy, South Korea</p><h3>Content Creator</h3><p><b>Jeonju Special Mission</b></p><p>Creating travel content for the Jeonju Special Mission.</p><ul class="tags"><li>Travel Content</li><li>Jeonju</li></ul></article></div>
+  </div>
+</section>
+
+<section class="section alt" id="awards">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Recognition</p><h2>Awards &amp; certificates</h2></div>
+    <div class="feature">
+      <figure class="shot"><a href="assets/img/research-excellence-1600.webp" data-zoom><img src="assets/img/research-excellence-720.webp" width="720" height="942" alt="Jeonbuk Presidential Research Excellence Award certificate" loading="lazy" decoding="async"></a><figcaption>Featured award</figcaption></figure>
+      <div><p class="eyebrow">2026</p><h3>Jeonbuk Presidential Research Excellence Award</h3><p class="muted" style="margin-top:10px">Jeonbuk National University, Jeonju, South Korea</p></div>
+    </div>
+    <div class="awards"><figure class="shot"><a href="assets/img/honorary-ambassador-1600.webp" data-zoom><img src="assets/img/honorary-ambassador-720.webp" width="720" height="540" alt="Honorary Ambassador certificate" loading="lazy" decoding="async"></a><figcaption>Honorary Ambassador</figcaption></figure><figure class="shot"><a href="assets/img/jeonju-friends-1600.webp" data-zoom><img src="assets/img/jeonju-friends-720.webp" width="720" height="1025" alt="Jeonju Friends Content Creator certificate" loading="lazy" decoding="async"></a><figcaption>Jeonju Friends Content Creator</figcaption></figure><figure class="shot"><a href="assets/img/k-influencer-1600.webp" data-zoom><img src="assets/img/k-influencer-720.webp" width="720" height="1006" alt="K-Influencer certificate" loading="lazy" decoding="async"></a><figcaption>K-Influencer</figcaption></figure><figure class="shot"><a href="assets/img/jinan-ambassador-1600.webp" data-zoom><img src="assets/img/jinan-ambassador-720.webp" width="720" height="540" alt="Jinan Ambassador certificate" loading="lazy" decoding="async"></a><figcaption>Jinan Ambassador</figcaption></figure><figure class="shot"><a href="assets/img/jeonju-olympic-1600.webp" data-zoom><img src="assets/img/jeonju-olympic-720.webp" width="720" height="1016" alt="Jeonju Olympic certificate" loading="lazy" decoding="async"></a><figcaption>Jeonju Olympic</figcaption></figure><figure class="shot"><a href="assets/img/jbcia-1600.webp" data-zoom><img src="assets/img/jbcia-720.webp" width="720" height="1040" alt="JBCIA Foreign Student Leader certificate" loading="lazy" decoding="async"></a><figcaption>JBCIA Foreign Student Leader</figcaption></figure><figure class="shot"><a href="assets/img/jeonbuk-state-1600.webp" data-zoom><img src="assets/img/jeonbuk-state-720.webp" width="720" height="1010" alt="Jeonbuk State University Ambassador certificate" loading="lazy" decoding="async"></a><figcaption>Jeonbuk State University Ambassador</figcaption></figure><figure class="shot"><a href="assets/img/jeonbuk-university-1600.webp" data-zoom><img src="assets/img/jeonbuk-university-720.webp" width="720" height="960" alt="Jeonbuk National University certificate" loading="lazy" decoding="async"></a><figcaption>Jeonbuk National University</figcaption></figure><figure class="shot"><a href="assets/img/korez-1600.webp" data-zoom><img src="assets/img/korez-720.webp" width="720" height="960" alt="KOREZ certificate" loading="lazy" decoding="async"></a><figcaption>KOREZ</figcaption></figure><figure class="shot"><a href="assets/img/miscelenous-1600.webp" data-zoom><img src="assets/img/miscelenous-720.webp" width="720" height="989" alt="Miscellaneous Certificate certificate" loading="lazy" decoding="async"></a><figcaption>Miscellaneous Certificate</figcaption></figure><figure class="shot"><a href="assets/img/oral-presenter-1600.webp" data-zoom><img src="assets/img/oral-presenter-720.webp" width="720" height="960" alt="Oral Presenter Certificate certificate" loading="lazy" decoding="async"></a><figcaption>Oral Presenter Certificate</figcaption></figure><figure class="shot"><a href="assets/img/oral-presenter02-1600.webp" data-zoom><img src="assets/img/oral-presenter02-720.webp" width="720" height="1032" alt="Oral Presenter Certificate certificate" loading="lazy" decoding="async"></a><figcaption>Oral Presenter Certificate</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Collaborate</p>
+      <h2 style="font-size:clamp(2rem,4.2vw,3rem);font-weight:800;margin-top:10px">Let's work together</h2>
+      <p class="lead" style="margin-top:14px">Whether you're interested in research collaboration, content partnerships, speaking invitations, or just want to say hello, my inbox is open.</p>
+      <ul class="contact-lines">
+        <li><i aria-hidden="true">@</i><span class="grow" id="email-text">feedbackabc3 [at] gmail [dot] com</span><button class="btn btn-ghost btn-sm" type="button" id="copy-email">Copy</button></li>
+        <li><i aria-hidden="true">GH</i><a class="grow" href="https://github.com/Sadik90" target="_blank" rel="noopener">github.com/Sadik90</a></li>
+        <li><i aria-hidden="true">in</i><a class="grow" href="https://www.linkedin.com/in/sadikbhattarai" target="_blank" rel="noopener">linkedin.com/in/sadikbhattarai</a></li>
+        <li><i aria-hidden="true">📍</i><span class="grow">Jeonju, South Korea</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="font-size:1.35rem">Collaboration questions</h3>
+      <p class="note" style="margin:6px 0 20px">Answer what you can. When you press Send, your email app opens with your answers ready to send.</p>
+      <form class="form" id="collab-form" novalidate>
+        <div class="row">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="Name" autocomplete="name" required><p class="err" id="err-f-name"></p></div>
+          <div class="field"><label for="f-email">Your email</label><input id="f-email" name="Email" type="email" autocomplete="email" required><p class="err" id="err-f-email"></p></div>
         </div>
-        <div class="grid gap-1.5">
-          <label for="cf-subject" class="font-mono text-[11px] uppercase tracking-widest muted">Subject</label>
-          <input id="cf-subject" type="text" placeholder="Research collaboration, partnership, talk…" class="w-full min-w-0 rounded-xl border line bg-white px-4 py-3 text-sm ink placeholder:text-navy/40 focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/30">
+        <div class="row">
+          <div class="field"><label for="f-org">Organization <span>(optional)</span></label><input id="f-org" name="Organization" autocomplete="organization"></div>
+          <div class="field"><label for="f-type">Type of collaboration</label><select id="f-type" name="Type of collaboration"><option>Research collaboration</option><option>AI or bioinformatics project</option><option>Content or speaking invitation</option><option>Partnership</option><option>Mentorship</option><option>Other</option></select></div>
         </div>
-        <div class="grid gap-1.5">
-          <label for="cf-msg" class="font-mono text-[11px] uppercase tracking-widest muted">Message</label>
-          <textarea id="cf-msg" rows="6" placeholder="Your message (at least 10 characters)" class="w-full min-w-0 resize-y rounded-xl border line bg-white px-4 py-3 text-sm ink placeholder:text-navy/40 focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/30 aria-[invalid=true]:border-red-500"></textarea>
-          <p id="err-cf-msg" class="min-h-4 text-xs text-red-600"></p>
+        <div class="field"><label for="f-idea">What is your project or idea?</label><textarea id="f-idea" name="Project or idea" required placeholder="A few sentences about the problem, the data you have, and the goal."></textarea><p class="err" id="err-f-idea"></p></div>
+        <div class="field"><label for="f-need">What would you like from me? <span>(optional)</span></label><input id="f-need" name="What they need" placeholder="For example: model development, data analysis, co-authorship, a talk"></div>
+        <div class="row">
+          <div class="field"><label for="f-time">Timeline</label><select id="f-time" name="Timeline"><option>Flexible</option><option>As soon as possible</option><option>Within 1 to 3 months</option><option>Within 3 to 6 months</option></select></div>
+          <div class="field"><label for="f-fund">Funding</label><select id="f-fund" name="Funding"><option>Not sure yet</option><option>Funded project</option><option>Seeking funding</option><option>Not applicable</option></select></div>
         </div>
-        <div class="flex flex-wrap items-center gap-4">
-          <button type="submit" class="btn rounded-full bg-navy px-7 py-3 text-sm font-medium text-white hover:bg-ocean">Send Message <span class="arrow">→</span></button>
-          <p id="form-ok" role="status" hidden class="font-mono text-xs text-ocean">✓ Thank you! Your message is ready to send.</p>
+        <div class="field"><label for="f-src">How did you find me? <span>(optional)</span></label><input id="f-src" name="How they found me"></div>
+        <div><button class="btn btn-primary" type="submit">Send <span class="arrow" aria-hidden="true">→</span></button></div>
+        <div class="sent" id="sent" role="status">
+          <h3>Your message is ready</h3>
+          <p>If your email app didn't open, use one of these instead.</p>
+          <div class="acts"><a class="btn btn-primary btn-sm" id="send-mailto" href="#">Open email app</a><a class="btn btn-ghost btn-sm" id="send-gmail" href="#" target="_blank" rel="noopener">Open in Gmail</a><button class="btn btn-ghost btn-sm" type="button" id="send-copy">Copy message</button></div>
         </div>
       </form>
+      <noscript><p class="note" style="margin-top:12px">Email: feedbackabc3 [at] gmail [dot] com</p></noscript>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
-<footer data-theme="navy" class="py-14">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
-    <div class="font-serif text-2xl ink">Sadik <span class="accent">Bhattarai</span></div>
-    <div id="footer-copy" class="font-mono text-xs muted"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div><b>Sadik Bhattarai</b><p>AI, bioinformatics and molecular simulation for peptide and drug discovery. Based in Jeonju, South Korea.</p></div>
+      <ul><li><a href="#services">Services</a></li><li><a href="#work">Research</a></li><li><a href="posts/index.html">Trending Tweets</a></li><li><a href="#contact">Collaborate</a></li></ul>
+      <ul><li><a href="https://github.com/Sadik90" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/sadikbhattarai" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/@peace4735" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/protein_engineer/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://podcasters.spotify.com/pod/show/sadik-bhattarai/" target="_blank" rel="noopener">Podcast</a></li></ul>
+    </div>
+    <p class="foot-base">© <span id="year">2026</span> Sadik Bhattarai · AI &amp; Bioinformatics · South Korea</p>
   </div>
 </footer>
 
-<!-- CV PIN dialog -->
-<div id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-title" class="fixed inset-0 z-[90] hidden items-center justify-center bg-navy/85 p-4">
-  <form id="cv-form" class="panel w-full max-w-sm rounded-3xl bg-white p-7 shadow-2xl" novalidate>
-    <p class="font-mono text-[11px] uppercase tracking-[0.2em] accent">Restricted</p>
-    <h3 id="cv-title" class="mt-3 font-serif text-3xl font-light ink">Enter PIN to view CV</h3>
-    <label for="cv-pin" class="sr-only">PIN</label>
-    <input id="cv-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN" class="mt-6 w-full rounded-xl border line bg-white px-4 py-3 text-center font-mono text-lg tracking-[0.4em] ink focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/30">
-    <p id="cv-error" role="alert" class="mt-3 min-h-5 font-mono text-xs text-red-600"></p>
-    <div class="mt-5 flex gap-3">
-      <button type="submit" class="btn flex-1 rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-white hover:bg-ocean">Unlock</button>
-      <button type="button" id="cv-cancel" class="btn flex-1 rounded-full border border-navy/30 px-5 py-2.5 text-sm font-medium ink hover:bg-white/50">Cancel</button>
-    </div>
-  </form>
-</div>
+<dialog id="zoom" aria-label="Image preview"><form method="dialog"><button aria-label="Close preview">×</button></form><img alt=""></dialog>
+<dialog id="cv" aria-labelledby="cv-title"><form class="card" id="cv-form" novalidate><p class="eyebrow">Restricted</p><h3 id="cv-title" style="margin-top:8px">Enter PIN to view CV</h3><label class="sr" for="cv-pin">PIN</label><input id="cv-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN"><p class="err" id="cv-error" role="alert" style="margin-top:8px"></p><div class="acts"><button class="btn btn-primary btn-sm" type="submit">Unlock</button><button class="btn btn-ghost btn-sm" type="button" id="cv-cancel">Cancel</button></div></form></dialog>
 
 <script src="posts/posts.js"></script>
 <script>
-const DATA = {
-  firstName: "Sadik",
-  lastName: "Bhattarai",
-  photo: "profile.jpeg",
-  photoAlt: "Sadik Bhattarai, Senior Researcher and K-Influencer",
-  researchStartYear: 2021,
-  followersK: 15,
-
-  hero: {
-    eyebrow: "Senior Researcher · PhD, Jeonbuk National University",
-    tagline: "Senior Researcher at <strong>JUYOUNG BIO Corp.</strong>, working in <strong>AI</strong>, <strong>bioinformatics</strong>, and <strong>molecular dynamics simulation</strong>. Focused on AI-driven scientific discovery, anticancer and antimicrobial peptide design, and open science platforms for real-world biomedical challenges.",
-    badges: [
-      { text: "Jeonbuk Presidential Research Excellence Award", tone: "gold" },
-      { text: "AI · Bioinformatics", tone: "cyan" },
-      { text: "K-Influencer 2025", tone: "orange" },
-      { text: "Mental Health Ambassador", tone: "cyan" }
-    ]
-  },
-
-  education: [
-    { years: "2021 – 2026", title: "Integrated Master–PhD in Electronics and Information Engineering", org: "Jeonbuk National University, Jeonju, South Korea", meta: "Grade 4.43 / 4.5 · Advisor: Prof. Jin-Gyun Chung", desc: "Dissertation: AI-Driven Strategies for Prediction and Design of Anti-Cancer Peptides Targeting HIF-Signaling Pathway" },
-    { years: "2014 – 2018", title: "Bachelor of Engineering in Computer Engineering", org: "Everest Engineering and Management College, Pokhara University, Nepal", meta: "Grade 3.5 / 4 · Advisor: Er. Nabin Thapa", desc: "Thesis: Sign Language Translator using OpenCV + MediaPipe" }
-  ],
-
-  skillGroups: [
-    { group: "Machine Learning & Deep Learning", items: [
-      "Supervised, unsupervised, reinforcement, and transfer learning",
-      "Ensemble and active learning, agentic AI",
-      "CNNs, RNNs, LSTMs, GANs, capsule networks, transformers",
-      "Grid, random, and Bayesian hyperparameter optimization",
-      "Explainability with LIME, SHAP, and Dalex; pruning and quantization"
-    ] },
-    { group: "Bioinformatics & Computational Biology", items: [
-      "Generative model qualitative and quantitative assessment",
-      "Molecular docking and molecular dynamics (AutoDock, HADDOCK, NAMD)",
-      "Peptide sequence analysis, motif identification, peptide–protein interaction modeling",
-      "Target identification"
-    ] },
-    { group: "AI Frameworks & Libraries", items: [
-      "TensorFlow, Keras, PyTorch, scikit-learn, XGBoost, LightGBM",
-      "Hugging Face Transformers, OpenCV, spaCy, NLTK",
-      "Pandas, NumPy, Matplotlib, Seaborn, Plotly"
-    ] },
-    { group: "Programming & Development", items: [
-      "Python, R, MATLAB, C/C++, Java, SQL, Bash, LaTeX",
-      "Jupyter, VS Code, PyCharm, Docker, Git/GitHub, Linux/Ubuntu",
-      "Conda, venv, uv, pytest, TensorBoard",
-      "Flask and FastAPI deployment; AI coding tools (Codex, Claude Code)"
-    ] }
-  ],
-
-  domains: [
-    { icon: "🧬", title: "Therapeutic Peptide Prediction", text: "Designing and training deep learning models to predict anti-cancer, antimicrobial, and antiviral peptides from sequence data, bridging AI and drug discovery.", tags: ["BiLSTM", "Transformers", "Drug Discovery"] },
-    { icon: "🤖", title: "Computational Bioinformatics", text: "Applying machine learning and statistical models to genome-scale datasets: protein structure, sequence alignment, and functional annotation pipelines.", tags: ["Genomics", "Sequence Analysis", "ML Models"] },
-    { icon: "⚡", title: "Deep Learning Architecture", text: "Researching neural network designs such as attention mechanisms, graph neural networks, and multi-modal fusion for biomedical data.", tags: ["GNN", "Attention", "Multi-modal"] },
-    { icon: "👁️", title: "Computer Vision", text: "Building deep learning models that recognize, detect, and analyze visual data, including biomedical images.", tags: ["Deep Learning", "Image Analysis"] },
-    { icon: "🧠", title: "Neuromarketing", text: "Studying how people respond to products and content, combining AI-based analysis with consumer behavior research.", tags: ["Consumer Neuroscience", "AI Analysis"] },
-    { icon: "🧴", title: "Cosmetic Peptide Design for Skin Infection", text: "Designing peptides that target human neutrophil elastase, cathepsin G, and the catalytic domains of MMP-1 and MMP-3, plus a major protease of Cutibacterium acnes. Acne vulgaris is a chronic inflammatory disorder of the pilosebaceous unit and one of the most prevalent dermatological conditions worldwide, affecting nearly 85% of adolescents and young adults.", tags: ["Cutibacterium acnes", "MMP-1 / MMP-3", "Neutrophil elastase", "Cathepsin G"] }
-  ],
-
-  // type: Journal, Conference, Preprint, or Manuscript. Add link (https URL) to make a title clickable.
-  publications: [
-    { title: "GAN-ML: Advancing anticancer peptide prediction through innovative Deep Convolution Generative Adversarial Network data augmentation technique", authors: "Bhattarai, S., Chong, K. T., & Tayara, H.", venue: "Chemometrics and Intelligent Laboratory Systems, 262, 105390", year: 2025, type: "Journal" },
-    { title: "Advancing peptide-based cancer therapy with AI: in-depth analysis of state-of-the-art AI models", authors: "Bhattarai, S., Tayara, H., & Chong, K. T.", venue: "Journal of Chemical Information and Modeling, 64(13), 4941–4957", year: 2024, type: "Journal", link: "https://pubs.acs.org/doi/abs/10.1021/acs.jcim.4c00295" },
-    { title: "ACP-ADA: a boosting method with data augmentation for improved prediction of anticancer peptides", authors: "Bhattarai, S., et al.", venue: "International Journal of Molecular Sciences, 23(20), 12194", year: 2022, type: "Journal", link: "https://www.mdpi.com/1422-0067/23/20/12194" },
-    { title: "AntiCPs-CompML: a comprehensive fast track ML method to predict anti-corona peptides", authors: "Bist, P. S., Bhattarai, S., et al.", venue: "bioRxiv (preprint, under review)", year: 2024, type: "Preprint", link: "https://www.biorxiv.org/content/biorxiv/early/2024/06/29/2024.06.27.601090.full.pdf" },
-    { title: "In Silico Computational Method for ACP Classification and Peptide Class Validation Server in Bioinformatics", authors: "Bhattarai, S., et al.", venue: "과학논집 (Dbpia), 48, 31–43", year: 2023, type: "Conference" },
-    { title: "De Novo Design of Pharmacokinetically Optimized Cell Penetrating Anticancer Peptides Targeting the CITED2–p300 Regulatory Interface in Hypoxia-Associated Cancer", authors: "Bhattarai, S., et al.", venue: "Submitted (2026)", year: 2026, type: "Manuscript", confidential: true },
-    { title: "Semi-Supervised Generative Design of Antimicrobial Peptides for Combating Multidrug-Resistant Pathogens", authors: "Bhattarai, S., et al.", venue: "Submitted (2026)", year: 2026, type: "Manuscript", confidential: true },
-    { title: "Semi-Supervised Generative Design of Protease Resistant Anti-Acne Peptides for Combating Cutibacterium acnes in Acne Vulgaris", authors: "Bhattarai, S., et al.", venue: "Work in progress (2026)", year: 2026, type: "Manuscript", confidential: true },
-    { title: "Design of Multi-Functional Cell Penetrating Anticancer Peptides Using an ESM-2 Feedback Based Model", authors: "Bhattarai, S., et al.", venue: "Work in progress (2026)", year: 2026, type: "Manuscript", confidential: true },
-    { title: "Design of Antimicrobial Peptides against Gram-Positive, Gram-Negative and Anti-Fungal Strains Leveraging a Semi-Supervised Probabilistic Model and Strain-Similarity Screening", authors: "Bhattarai, S., et al.", venue: "Work in progress (2026)", year: 2026, type: "Manuscript", confidential: true }
-  ],
-
-  presentations: [
-    { title: "DCGAN-Based Generative Framework for TNBC-Targeting Peptides with Docking and Stability Validation", venue: "ICROS Annual Conference / ICROS-KROS Honam-Jeju Grand Joint Academic Conference", year: 2025 },
-    { title: "Advancing Anticancer Peptide Prediction Leveraging DCGAN Network and Motif-Based Authentication", venue: "BK21-JIANT WEEK, Jeonbuk National University", year: 2024 },
-    { title: "ACP-ADA: A Boosting Method with Data Augmentation for Improved Prediction of Anticancer Peptides (Keynote)", venue: "Physical Health Conference, Dubai (remote)", year: 2023 },
-    { title: "In Silico Computational Method for ACP Classification and Peptide Class Validation", venue: "SONSIK Annual Academic Conference, Jeonbuk National University", year: 2023 }
-  ],
-
-  experience: [
-    { years: "2026 – Present", title: "Senior Researcher", org: "JUYOUNG BIO Corp., Jeonju, South Korea", link: "https://www.juyoungbio.com/" },
-    { years: "2021 – 2026", title: "PhD Researcher, Computational Drug Engineering", org: "NSCL Bioinformatics Lab, Jeonbuk National University" },
-    { years: "2026 – Present", title: "Foreign Student Leader, Social Media Content Planning", org: "JBCIA, Jeonju, South Korea" },
-    { years: "2025 – Present", title: "Mental Health Ambassador", org: "PRONI Center for Youth Development (Erasmus+)", desc: "Social media planning and launch, Warsaw, Poland" },
-    { years: "2025 – Present", title: "K-Content Creator", org: "K-Influencer Academy, South Korea", desc: "Promotional content creation" },
-    { years: "2024", title: "Student Ambassador", org: "Jeonbuk National University" },
-    { years: "2022 – 2024", title: "Promotional Content Creator", org: "JBNU × Idea Creative" },
-    { years: "2023", title: "Content Creator, Jeonju Special Mission", org: "Jeonju Travel Academy" },
-    { years: "2023", title: "Ambassador, Red Ginseng Festival", org: "Jinan County, South Korea", desc: "Festival promotion" },
-    { years: "2021 – Present", title: "Advisor", org: "Fair Action Nepal (FAN), Kathmandu, Nepal" },
-    { years: "2021", title: "Earthquake Relief Support", org: "Foundazion Un Raggio Di Luce Onlus (FRL / Sarbodaya Nepal), Lalitpur, Nepal" },
-    { years: "2020 – 2021", title: "Graphic Designer", org: "National Youth Council, Nepal" },
-    { years: "2018 – 2021", title: "IT Support Manager", org: "Fair Action Nepal" }
-  ],
-
-  advisory: [
-    { title: "Advisory Board", org: "Vision & Indochina Intelligence Lab" },
-    { title: "Advisory Board", org: "THE EEC AI Innovation Lab, Faculty of Science at Sriracha, Kasetsart University, Sriracha Campus", years: "June 2026 – Present" }
-  ],
-
-  service: ["Peer reviewer: MDPI journals", "Peer reviewer: Elsevier journals", "Peer reviewer: Briefings in Bioinformatics (Oxford Academic)", "Peer reviewer: ACS Publications", "Peer reviewer: Nature Communications", "Peer reviewer: PLOS Computational Biology"],
-
-  languages: [
-    { name: "Nepali", level: "Native" },
-    { name: "English", level: "Professional working proficiency (advanced reading and writing)" },
-    { name: "Korean", level: "Intermediate (Level 3)" },
-    { name: "Hindi", level: "Intermediate" }
-  ],
-
-  influencer: {
-    badge: "K-Influencer 2025 · Ministry of Culture, South Korea",
-    paragraphs: [
-      "Beyond the lab, Sadik is a recognised K-Influencer, one of the official foreign content creators selected by South Korea's Ministry of Culture to represent Korean culture to the world. With 4+ years as a content creator and cultural ambassador, he bridges Nepali and Korean culture through authentic storytelling, podcasts, and community service.",
-      "Host of <strong>DAI KO PODCAST</strong>, a Nepali-language podcast with real talks, tech tips, food chats, expert interviews, and travel tales. Available on <strong>YouTube, Spotify &amp; Apple Podcasts</strong>. From the university campus to the hidden alleys of Jeonju, every video is a chapter in a life lived across borders."
-    ]
-  },
-
-  social: [
-    { platform: "YouTube · @peace4735", icon: "▶️", title: "Talk with Sadik", sub: "DAI KO PODCAST · Tech · Travel · Nepali", href: "https://www.youtube.com/@peace4735", cta: "Visit Channel ↗" },
-    { platform: "Spotify & Apple Podcasts", icon: "🎧", title: "DAI KO PODCAST", sub: "Real talks · Expert interviews · Stories", href: "https://podcasters.spotify.com/pod/show/sadik-bhattarai/", cta: "Listen ↗" },
-    { platform: "Instagram", icon: "📸", title: "Growing", sub: "Visual stories from Korea & Nepal", href: "https://www.instagram.com/protein_engineer/", cta: "Follow ↗" },
-    { platform: "GitHub · Sadik90", icon: "&lt;/&gt;", title: "Open Source", sub: "AI · Bioinformatics · LLM Models", href: "https://github.com/Sadik90", cta: "View Projects ↗" }
-  ],
-
-  content: [
-    { icon: "🎙️", title: "DAI KO PODCAST", text: "Real talks, tech insights, expert hands-on, and travel tales in Nepali, English and Korean." },
-    { icon: "🇰🇷", title: "Korean Culture & Life", text: "Traditions, street food, festivals, and student life through the lens of a South Asian in Jeonju." },
-    { icon: "🎓", title: "Study in Korea", text: "Scholarship tips, university survival, visa guides, and honest advice for international students." },
-    { icon: "🔬", title: "AI & Science Talks", text: "Making bioinformatics and deep learning accessible for curious, everyday audiences." }
-  ],
-
-  // tone: gold, cyan, orange, or blue
-  roles: [
-    { icon: "🏆", status: "2025", org: "Ministry of Culture, South Korea", title: "K-Influencer", text: "Officially recognised by South Korea's Ministry of Culture as a K-Influencer, representing Korean culture to international audiences through digital storytelling.", tags: ["K-Influencer Academy", "Jeonbuk Province"], tone: "gold" },
-    { icon: "🎓", status: "Active", org: "Jeonbuk National University", title: "Student Ambassador", text: "Representing international students, facilitating cross-cultural exchange, and supporting incoming students from Nepal and beyond.", tags: ["International Affairs", "JBNU"], tone: "cyan" },
-    { icon: "🎬", status: "Active", org: "Jeonju City, South Korea", title: "Content Creator", subtitle: "Jeonju Friends", text: "Creating content that showcases the culture, heritage, food, and tourism of Jeonju for foreign visitors and global audiences.", tags: ["Cultural Content", "City Promotion"], tone: "orange" },
-    { icon: "🌱", status: "Active", org: "Proni Center, South Korea", title: "Mental Health Ambassador", subtitle: "Proni Center", text: "Advocating for mental wellness among international students and communities in South Korea through open conversations and resource sharing.", tags: ["Mental Wellness", "Community Care"], tone: "blue" },
-    { icon: "🧭", status: "2026 – Present", org: "JBCIA, Jeonju, South Korea", title: "Foreign Student Leader", text: "Leading social media content planning and support for foreign students.", tags: ["Social Media", "Student Leadership"], tone: "cyan" },
-    { icon: "🎥", status: "2025 – Present", org: "K-Influencer Academy, South Korea", title: "K-Content Creator", text: "Creating promotional content about Korean culture and life.", tags: ["K-Content", "Promotional Content"], tone: "orange" },
-    { icon: "🌿", status: "2023", org: "Jinan County, South Korea", title: "Red Ginseng Festival Ambassador", text: "Promoting the Red Ginseng Festival in Jinan County.", tags: ["Festival Promotion"], tone: "gold" },
-    { icon: "🌿", status: "2022", org: "Red Ginseng Festival, South Korea", title: "Prime Ambassador", text: "Ambassador role for the Red Ginseng Festival.", tags: ["Festival Promotion"], tone: "gold" },
-    { icon: "🎬", status: "2022 – 2024", org: "JBNU × Idea Creative", title: "Promotional Content Creator", text: "Producing promotional content for Jeonbuk National University.", tags: ["Promotional Content", "JBNU"], tone: "orange" },
-    { icon: "🗺️", status: "2023", org: "Jeonju Travel Academy, South Korea", title: "Content Creator", subtitle: "Jeonju Special Mission", text: "Creating travel content for the Jeonju Special Mission.", tags: ["Travel Content", "Jeonju"], tone: "orange" }
-  ],
-
-  // Add one entry per certificate. Put the image in "image" as a data: URI
-  // (external image links are blocked on this page). category: research, content, or oral.
-  // Blank issuer/year are hidden. Entries marked draft still need your real details.
-  awards: [
-    { title: "Jeonbuk Presidential Research Excellence Award", category: "research", featured: true, issuer: "Jeonbuk National University, Jeonju, South Korea", year: "2026", image: "research_excellence.jpg" },
-    { title: "Honorary Ambassador", category: "content", issuer: "", year: "", image: "honorary_ambassador.jpg" },
-    { title: "Jeonju Friends Content Creator", category: "content", issuer: "", year: "", image: "jeonju_friends.jpg" },
-    { title: "K-Influencer", category: "content", issuer: "", year: "", image: "k_influencer.jpg" },
-    { title: "Jinan Ambassador", category: "content", issuer: "", year: "", image: "jinan_ambassador.jpg", rotate: 90 },
-    { title: "Jeonju Olympic", category: "content", issuer: "", year: "", image: "jeonju_olympic.jpg" },
-    { title: "JBCIA Foreign Student Leader", category: "content", issuer: "", year: "", image: "jbcia.jpg" },
-    { title: "Jeonbuk State University Ambassador", category: "content", issuer: "", year: "", image: "jeonbuk_state.jpg" },
-    { title: "Jeonbuk National University", category: "content", issuer: "", year: "", image: "jeonbuk_university.jpg", rotate: 90 },
-    { title: "KOREZ", category: "content", issuer: "", year: "", image: "korez.jpg" },
-    { title: "Miscellaneous Certificate", category: "content", issuer: "", year: "", image: "miscelenous.jpg" },
-    { title: "Oral Presenter Certificate", category: "oral", issuer: "", year: "", image: "oral_presenter.jpg", rotate: 90 },
-    { title: "Oral Presenter Certificate", category: "oral", issuer: "", year: "", image: "oral_presenter02.jpg", rotate: 90 }
-  ],
-
-  contact: {
-    email: "feedbackabc3@gmail.com",
-    intro: "Whether you're interested in research collaboration, content partnerships, speaking invitations, or just want to say hello, my inbox is open.",
-    links: [
-      { icon: "⌥", label: "github.com/Sadik90", href: "https://github.com/Sadik90" },
-      { icon: "in", label: "linkedin.com/in/sadikbhattarai", href: "https://www.linkedin.com/in/sadikbhattarai" },
-      { icon: "📍", label: "Jeonju, South Korea" }
-    ]
-  },
-
-  requestTypes: ["Research collaboration", "Content or speaking invitation", "Partnership", "Mentorship", "Other"]
-};
-
-/* ============================================================
-   RENDERING (Tailwind classes)
-   ============================================================ */
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const YEAR = new Date().getFullYear();
-const TONE = { gold: "#B7860B", cyan: "#0B7A9E", orange: "#E0592A", blue: "#2F6FD6" };
-
-function heroAward() {
-  const a = DATA.awards.find((x) => x.featured);
-  if (!a) return "";
-  return `
-    <figure class="panel max-w-md flex-1 basis-64 rounded-3xl p-4 shadow-xl">
-      ${a.image
-        ? `<img class="fit-cert rounded-2xl${a.rotate ? " rot90" : ""}" data-rot="${a.rotate || 0}deg" style="--rot:${a.rotate || 0}deg" src="${a.image}" alt="${esc(a.title)} certificate">`
-        : `<div class="line grid aspect-[4/3] place-items-center rounded-2xl border border-dashed p-4 text-center font-mono text-[11px] uppercase tracking-widest muted">Certificate image to be added</div>`}
-      <figcaption class="mt-4 grid gap-1 px-1">
-        <strong class="font-serif text-2xl ink">${esc(a.title)}</strong>
-        ${a.issuer ? `<span class="text-sm muted">${esc(a.issuer)}</span>` : ""}
-        ${a.year ? `<span class="text-sm muted">${esc(a.year)}</span>` : ""}
-      </figcaption>
-    </figure>`;
-}
-
-function renderHero() {
-  const d = DATA;
-  $("#hero").innerHTML = `
-    <div>
-      <div class="mb-10 flex flex-wrap items-start gap-4">
-        ${heroAward()}
-        <aside aria-label="Looking ahead" class="panel flex max-w-md flex-1 basis-64 flex-col justify-between rounded-3xl p-7 shadow-xl">
-          <div>
-            <p class="font-mono text-[11px] uppercase tracking-[0.2em] accent">Looking ahead</p>
-            <h3 class="mt-4 font-serif text-3xl font-light leading-tight ink">What will be the role of AI in 2036?</h3>
-          </div>
-          <ul class="mt-6 grid gap-3 text-sm ink">
-            <li class="flex items-start gap-3"><span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ocean"></span>Open science research collaboration</li>
-            <li class="flex items-start gap-3"><span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ocean"></span>Seeking a Post-Doc position in AI, globally</li>
-          </ul>
-          <a class="btn mt-6 inline-flex w-fit rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-white hover:bg-ocean" href="#contact">Let's talk <span class="arrow">→</span></a>
-        </aside>
-      </div>
-      <p class="mb-4 font-mono text-xs uppercase tracking-[0.2em] accent">${esc(d.hero.eyebrow)}</p>
-      <div class="mb-4 flex items-center gap-4" aria-hidden="true">
-        <svg viewBox="0 0 160 80" class="h-14 w-40 overflow-visible md:h-16 md:w-48">
-          <path d="M0 20 Q20 0 40 20 T80 20 T120 20 T160 20" fill="none" stroke="#0B5C94" stroke-width="3" class="ra-flow"/>
-          <path d="M0 60 Q20 80 40 60 T80 60 T120 60 T160 60" fill="none" stroke="#2F9E7A" stroke-width="3" class="ra-flow"/>
-          ${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<line class="ra-rung" style="animation-delay:${(i * 0.25).toFixed(2)}s" x1="${10 + i * 20}" y1="24" x2="${10 + i * 20}" y2="56" stroke="#0B2545" stroke-opacity=".5" stroke-width="2"/>`).join("")}
-          <circle class="ra-dot" cx="0" cy="20" r="4" fill="#FF7043"/>
-          <circle class="ra-dot" cx="0" cy="60" r="4" fill="#FF9F43" style="animation-delay:-1.5s"/>
-        </svg>
-        <span class="font-mono text-[11px] uppercase tracking-widest muted">Research in progress</span>
-      </div>
-      <h1 class="font-serif text-6xl font-light leading-[0.92] ink md:text-8xl">${esc(d.firstName)}<br><em class="accent">${esc(d.lastName)}</em></h1>
-      <p class="mt-8 max-w-xl text-lg leading-relaxed muted">${d.hero.tagline.replace(/<strong>/g, '<strong class="ink font-medium">')}</p>
-      <div class="mt-6 flex flex-wrap gap-2">${d.hero.badges.map((b) => `<span class="rounded-full border line bg-white/50 px-3 py-1 font-mono text-[11px] ink">${esc(b.text)}</span>`).join("")}</div>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a class="btn rounded-full bg-navy px-6 py-3 text-sm font-medium text-white hover:bg-ocean" href="#publications">View Research <span class="arrow">↓</span></a>
-        <a class="btn rounded-full border border-navy/30 px-6 py-3 text-sm font-medium ink hover:bg-white/50" href="#contact">Get in Touch</a>
-        <button type="button" id="cv-btn" class="btn rounded-full border border-navy/30 px-6 py-3 text-sm font-medium ink hover:bg-white/50">View CV ↗</button>
-      </div>
-    </div>
-`;
-}
-
-function renderStats() {
-  const published = DATA.publications.filter((p) => p.type !== "Manuscript").length;
-  const stats = [
-    { value: (YEAR - DATA.researchStartYear) + "+", label: "Years of Research" },
-    { value: published, label: "Publications & Preprints" },
-    { value: DATA.roles.length, label: "Ambassadorial Roles" },
-    { value: DATA.followersK + "K+", label: "Social Followers" }
-  ];
-  $("#stats").innerHTML = stats.map((s) => `
-    <div class="panel rounded-3xl p-7 text-center">
-      <div class="font-serif text-4xl font-light accent md:text-5xl">${esc(s.value)}</div>
-      <div class="mt-2 font-mono text-[11px] uppercase tracking-widest muted">${esc(s.label)}</div>
-    </div>`).join("");
-}
-
-function renderAboutPhoto() {
-  $("#about-photo").innerHTML = `<img class="fit-profile rounded-3xl shadow-2xl ring-1 ring-black/5" src="${DATA.photo}" alt="${esc(DATA.photoAlt)}">`;
-}
-
-function timeline(items, render) {
-  return `<ol class="relative space-y-10 border-l line pl-7">${items.map((x) => `
-    <li class="relative">
-      <span class="absolute -left-[33px] top-1.5 h-3 w-3 rounded-full bg-ocean ring-4 ring-white/60"></span>
-      ${render(x)}
-    </li>`).join("")}</ol>`;
-}
-
-function renderAcademic() {
-  $("#education").innerHTML = `
-    <p class="mb-6 font-mono text-xs uppercase tracking-widest muted">Education</p>
-    ${timeline(DATA.education, (e) => `
-      <div class="font-mono text-[11px] uppercase tracking-widest accent">${esc(e.years)}</div>
-      <h3 class="mt-1 font-serif text-2xl ink">${esc(e.title)}</h3>
-      <p class="text-sm muted">${esc(e.org)}</p>
-      <p class="mt-1 text-sm muted">${esc(e.meta)}</p>
-      <p class="mt-2 text-sm muted">${esc(e.desc)}</p>`)}`;
-
-  $("#skills").innerHTML = `
-    <p class="mb-6 font-mono text-xs uppercase tracking-widest muted">Technical Skills</p>
-    <div class="grid gap-4">${DATA.skillGroups.map((g) => `
-      <div class="panel rounded-2xl p-6">
-        <h3 class="mb-3 font-medium accent">${esc(g.group)}</h3>
-        <ul class="list-disc space-y-1.5 pl-5 text-sm muted">${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
-      </div>`).join("")}</div>`;
-
-  $("#domains").innerHTML = DATA.domains.map((d) => `
-    <article class="panel rounded-3xl p-7">
-      <div class="text-3xl">${d.icon}</div>
-      <h3 class="mt-4 font-serif text-2xl ink">${esc(d.title)}</h3>
-      <p class="mt-2 text-sm leading-relaxed muted">${esc(d.text)}</p>
-      <div class="mt-4 flex flex-wrap gap-2">${d.tags.map((t) => `<span class="rounded-full border line px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide muted">${esc(t)}</span>`).join("")}</div>
-    </article>`).join("");
-}
-
-/* Publications: filter by type and search text */
-const pubState = { type: "All", q: "" };
-
-function confidentialRow(p) {
-  return `<article class="flex items-start justify-between gap-6 border-b line py-7">
-    <div class="min-w-0">
-      <h3 class="font-serif text-xl leading-snug ink break-words"><span class="blur-conf" role="img" aria-label="Title withheld: confidential manuscript">${esc(p.title)}</span></h3>
-      <p class="mt-2 text-sm muted"><span class="blur-conf">${esc(p.authors)} · ${esc(p.venue)} · ${esc(p.year)}</span></p>
-      <p class="mt-3 font-mono text-[10px] uppercase tracking-widest muted">Confidential</p>
-    </div>
-    <span class="shrink-0 rounded-full bg-ocean/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest accent">${esc(p.type)}</span>
-  </article>`;
-}
-
-function renderPublications() {
-  const types = ["All", ...new Set(DATA.publications.map((p) => p.type))];
-  $("#pub-filters").innerHTML = types.map((t) =>
-    `<button type="button" aria-pressed="${t === pubState.type}" data-type="${esc(t)}" class="rounded-full border line px-4 py-2 font-mono text-[11px] uppercase tracking-widest muted transition hover:text-ocean aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white">${esc(t)}</button>`).join("");
-
-  const q = pubState.q.trim().toLowerCase();
-  const list = DATA.publications
-    .filter((p) => pubState.type === "All" || p.type === pubState.type)
-    .filter((p) => (p.confidential ? `${p.venue} ${p.year}` : `${p.title} ${p.venue} ${p.year} ${p.authors}`).toLowerCase().includes(q))
-    .sort((a, b) => b.year - a.year);
-
-  $("#pub-count").textContent = `Showing ${list.length} of ${DATA.publications.length}`;
-  $("#pub-list").innerHTML = list.length
-    ? list.map((p) => {
-        if (p.confidential) return confidentialRow(p);
-        const title = p.link
-          ? `<a class="underline-offset-4 hover:underline" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>`
-          : esc(p.title);
-        return `<article class="flex items-start justify-between gap-6 border-b line py-7">
-          <div class="min-w-0">
-            <h3 class="font-serif text-xl leading-snug ink break-words">${title}</h3>
-            <p class="mt-2 text-sm muted">${esc(p.authors)} · ${esc(p.venue)} · ${esc(p.year)}</p>
-          </div>
-          <span class="shrink-0 rounded-full bg-ocean/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest accent">${esc(p.type)}</span>
-        </article>`;
-      }).join("")
-    : `<p class="py-6 text-sm italic muted">No publications match this search.</p>`;
-}
-
-/* Trending Tweets: posts come from posts/posts.js (window.POSTS), newest first */
-const TRENDING_LIMIT = 6;
-function postDate(d) {
-  const t = new Date(d + "T00:00:00");
-  return isNaN(t) ? d : t.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-}
-function renderTrending() {
-  const posts = (window.POSTS || []).filter((p) => p && p.slug && p.title).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  if (!posts.length) return;
-  $("#trending").hidden = false;
-  $("#nav-trending").hidden = false;
-  $("#trending-all").hidden = posts.length <= TRENDING_LIMIT;
-  $("#trending-list").innerHTML = posts.slice(0, TRENDING_LIMIT).map((p) => {
-    const href = "posts/" + encodeURIComponent(p.slug) + ".html";
-    return `<article class="panel flex flex-col rounded-3xl p-7">
-      <div class="font-mono text-[11px] uppercase tracking-widest accent">${esc(postDate(p.date))}</div>
-      <h3 class="mt-2 font-serif text-2xl leading-snug ink"><a class="underline-offset-4 hover:underline" href="${href}">${esc(p.title)}</a></h3>
-      <p class="mt-3 flex-1 text-sm leading-relaxed muted">${esc(p.summary)}</p>
-      <div class="mt-4 flex flex-wrap gap-2">${(p.tags || []).map((t) => `<span class="rounded-full border line px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide muted">${esc(t)}</span>`).join("")}</div>
-      <a class="btn mt-6 inline-flex w-fit rounded-full border border-navy/30 px-5 py-2 text-sm font-medium ink hover:bg-white/50" href="${href}">Read <span class="arrow">→</span></a>
-    </article>`;
-  }).join("");
-}
-
-function renderPresentations() {
-  $("#presentations").innerHTML = DATA.presentations.map((p) => `
-    <article class="flex items-start justify-between gap-6 border-b line py-7">
-      <div class="min-w-0">
-        <h3 class="font-serif text-xl leading-snug ink break-words">${esc(p.title)}</h3>
-        <p class="mt-2 text-sm muted">${esc(p.venue)} · ${esc(p.year)}</p>
-      </div>
-      <span class="shrink-0 rounded-full bg-ocean/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest accent">Talk</span>
-    </article>`).join("");
-}
-
-function renderExperience() {
-  $("#experience-list").innerHTML = timeline(DATA.experience, (x) => `
-    <div class="font-mono text-[11px] uppercase tracking-widest accent">${esc(x.years)}</div>
-    <div class="mt-1 font-serif text-xl ink">${x.link ? `<a class="underline-offset-4 hover:underline" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</div>
-    <div class="text-sm muted">${esc(x.org)}</div>
-    ${x.desc ? `<p class="mt-1 text-sm muted">${esc(x.desc)}</p>` : ""}`);
-
-  $("#advisory").innerHTML = DATA.advisory.map((a) => `
-    <li class="border-b line py-4 text-sm muted"><span class="font-medium ink">${esc(a.title)}</span> · ${esc(a.org)}${a.years ? ` · ${esc(a.years)}` : ""}</li>`).join("");
-
-  $("#service").innerHTML = DATA.service.map((s) => `<li class="border-b line py-3 text-sm muted">${esc(s)}</li>`).join("");
-
-  $("#languages").innerHTML = DATA.languages.map((l) => `
-    <div class="flex justify-between gap-4 border-b line py-3 text-sm"><span class="ink">${esc(l.name)}</span><span class="text-right muted">${esc(l.level)}</span></div>`).join("");
-}
-
-function renderInfluencer() {
-  const inf = DATA.influencer;
-  $("#influencer-body").innerHTML = `
-    <div>
-      <span class="inline-block rounded-full border border-orange-300/50 bg-orange-300/10 px-4 py-1.5 font-mono text-xs text-orange-200">${esc(inf.badge)}</span>
-      <div class="mt-6 space-y-4 text-base leading-relaxed muted">${inf.paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>
-      <a class="btn mt-6 inline-flex rounded-full border border-orange-300/50 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-orange-200 hover:bg-orange-300/10" href="https://www.exprive.com/@bhattarai.sadik2009" target="_blank" rel="noopener">Registered Exprive Influencer in South Korea ↗</a>
-    </div>
-    <div class="mx-auto grid w-full max-w-sm gap-6">
-      <img class="fit-profile rounded-3xl ring-1 ring-white/10" src="honorary_ambassador.jpg" alt="Honorary Ambassador">
-    </div>`;
-
-  $("#social").innerHTML = DATA.social.map((s) => {
-    const inner = `
-      <div class="font-mono text-[10px] uppercase tracking-widest muted">${esc(s.platform)}</div>
-      <div class="my-4 text-3xl">${s.icon}</div>
-      <div class="font-serif text-2xl leading-tight ink">${esc(s.title)}</div>
-      <div class="mt-2 text-sm muted">${esc(s.sub)}</div>
-      ${s.cta ? `<div class="mt-5 font-mono text-[11px] uppercase tracking-widest text-orange-300">${esc(s.cta)}</div>` : ""}`;
-    return s.href
-      ? `<a class="panel block rounded-3xl p-6 transition hover:-translate-y-1 hover:shadow-xl" href="${esc(s.href)}" target="_blank" rel="noopener">${inner}</a>`
-      : `<div class="panel rounded-3xl p-6">${inner}</div>`;
-  }).join("");
-
-  $("#content-types").innerHTML = DATA.content.map((c) => `
-    <div class="border-t line pt-6">
-      <div class="text-2xl">${c.icon}</div>
-      <h4 class="mt-3 font-serif text-2xl ink">${esc(c.title)}</h4>
-      <p class="mt-2 text-sm leading-relaxed muted">${esc(c.text)}</p>
-    </div>`).join("");
-}
-
-function renderRoles() {
-  $("#roles-cards").innerHTML = DATA.roles.map((r) => `
-    <article class="panel rounded-3xl p-7" style="--c:${TONE[r.tone] || TONE.cyan}">
-      <div class="flex items-center gap-4">
-        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full text-xl" style="background:color-mix(in srgb,var(--c) 15%,transparent)">${r.icon}</span>
-        <div>
-          <div class="font-mono text-[11px] uppercase tracking-widest" style="color:var(--c)">${esc(r.status)}</div>
-          <div class="text-xs muted">${esc(r.org)}</div>
-        </div>
-      </div>
-      <h3 class="mt-6 font-serif text-3xl ink" style="color:var(--c)">${esc(r.title)}</h3>
-      ${r.subtitle ? `<p class="mt-1 text-sm font-medium ink">${esc(r.subtitle)}</p>` : ""}
-      <p class="mt-2 text-sm leading-relaxed muted">${esc(r.text)}</p>
-      <div class="mt-5 flex flex-wrap gap-2">${r.tags.map((t) => `<span class="rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide" style="color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)">${esc(t)}</span>`).join("")}</div>
-    </article>`).join("");
-}
-
-function renderAwards() {
-  const rank = { research: 1, content: 2, oral: 3 };
-  const items = [...DATA.awards].sort((a, b) =>
-    (a.featured ? 0 : rank[a.category] || 9) - (b.featured ? 0 : rank[b.category] || 9));
-  $("#awards-grid").innerHTML = items.map((a) => `
-    <figure class="panel grid content-start gap-4 rounded-3xl p-5 ${a.featured ? "md:col-span-3 md:grid-cols-[1.4fr_1fr] md:items-center" : ""}">
-      ${a.image
-        ? `<div class="rot-wrap">
-            <img class="fit-cert" data-rot="${a.rotate || 0}" src="${a.image}" alt="${esc(a.title)} certificate">
-            <button type="button" class="rot-btn" aria-label="Rotate ${esc(a.title)} 90 degrees">↻ 90°</button>
-          </div>
-          <label class="flex items-center gap-3 text-xs muted">
-            <span class="font-mono uppercase tracking-widest">Rotate</span>
-            <input type="range" class="rot-range flex-1" min="0" max="360" step="1" value="${a.rotate || 0}" aria-label="Rotation angle for ${esc(a.title)}">
-            <span class="rot-val w-12 text-right font-mono">${a.rotate || 0}°</span>
-          </label>`
-        : `<div class="line grid aspect-[4/3] place-items-center rounded-2xl border border-dashed p-4 text-center font-mono text-[11px] uppercase tracking-widest muted">Certificate image to be added</div>`}
-      <figcaption class="grid gap-1 px-1">
-        <strong class="font-serif ink ${a.featured ? "text-3xl" : "text-xl"}">${esc(a.title)}</strong>
-        ${a.issuer ? `<span class="text-sm muted">${esc(a.issuer)}</span>` : ""}
-        ${a.year ? `<span class="text-sm muted">${esc(a.year)}</span>` : ""}
-      </figcaption>
-    </figure>`).join("");
-}
-
-function renderContact() {
-  const c = DATA.contact;
-  $("#contact-info").innerHTML = `
-    <p class="text-base leading-relaxed muted">${esc(c.intro)}</p>
-    <div class="mt-8 grid gap-3">
-      <div class="panel flex flex-wrap items-center gap-3 rounded-2xl p-4 text-sm">
-        <i class="grid h-8 w-8 place-items-center rounded-full bg-ocean/10 not-italic accent">✉</i>
-        <span class="min-w-0 flex-1 ink break-all">${esc(c.email)}</span>
-        <button type="button" class="btn copy rounded-full border border-ocean px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest accent hover:bg-ocean hover:text-white" data-copy="${esc(c.email)}">Copy</button>
-      </div>
-      ${c.links.map((l) => {
-        const inner = `<i class="grid h-8 w-8 place-items-center rounded-full bg-ocean/10 not-italic accent">${l.icon}</i><span class="ink">${esc(l.label)}</span>`;
-        return l.href
-          ? `<a class="panel flex items-center gap-3 rounded-2xl p-4 text-sm transition hover:-translate-y-0.5" href="${esc(l.href)}" target="_blank" rel="noopener">${inner}</a>`
-          : `<div class="panel flex items-center gap-3 rounded-2xl p-4 text-sm">${inner}</div>`;
-      }).join("")}
-    </div>`;
-
-  $("#cf-type").innerHTML = DATA.requestTypes.map((t) => `<option>${esc(t)}</option>`).join("");
-  $("#footer-copy").textContent = `© ${YEAR} · AI & Bioinformatics · South Korea`;
-}
-
-/* ============================================================
-   BACKGROUND: colour shifts as each themed section scrolls into view
-   ============================================================ */
-const BG = { sky: "#87CEEB", mist: "#E6F5FC", white: "#FFFFFF", navy: "#0B2545" };
-const bgLayer = $("#bg-layer");
-const bgObserver = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) bgLayer.style.backgroundColor = BG[e.target.dataset.theme] || BG.sky;
-  });
-}, { rootMargin: "-40% 0px -40% 0px" });
-document.querySelectorAll("[data-theme]").forEach((el) => bgObserver.observe(el));
-
-/* ============================================================
-   INTERACTIONS
-   ============================================================ */
-$("#pub-search").addEventListener("input", (e) => { pubState.q = e.target.value; renderPublications(); });
-$("#pub-filters").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-type]");
-  if (!btn) return;
-  pubState.type = btn.dataset.type;
-  renderPublications();
-});
-
-document.addEventListener("click", (e) => {
-  const btn = e.target.closest(".copy");
-  if (!btn) return;
-  const label = btn.textContent;
-  navigator.clipboard.writeText(btn.dataset.copy)
-    .then(() => { btn.textContent = "Copied"; })
-    .catch(() => { btn.textContent = "Select text"; });
-  setTimeout(() => { btn.textContent = label; }, 1800);
-});
-
-function check(id, ok, message) {
-  const input = $("#" + id);
-  input.setAttribute("aria-invalid", String(!ok));
-  $("#err-" + id).textContent = ok ? "" : message;
-  return ok;
-}
-
-$("#contact-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = $("#cf-name").value.trim();
-  const email = $("#cf-email").value.trim();
-  const msg = $("#cf-msg").value.trim();
-  const results = [
-    check("cf-name", name.length > 0, "Please enter your name."),
-    check("cf-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), "Enter a valid email address."),
-    check("cf-msg", msg.length >= 10, "Write at least 10 characters.")
-  ];
-  if (!results.every(Boolean)) {
-    document.querySelector('#contact-form [aria-invalid="true"]').focus();
-    $("#form-ok").hidden = true;
-    return;
-  }
-  e.target.reset();
-  $("#form-ok").hidden = false;
-});
-
-/* Highlight the nav link for the section in view */
-const navLinks = [...document.querySelectorAll("#nav-links a")];
-function setActiveNav() {
-  let current = "";
-  navLinks.forEach((a) => {
-    const target = document.querySelector(a.getAttribute("href"));
-    if (target && target.getBoundingClientRect().top <= 160) current = a.getAttribute("href");
-  });
-  navLinks.forEach((a) => {
-    const on = a.getAttribute("href") === current;
-    a.classList.toggle("text-ocean", on);
-    a.classList.toggle("text-navy/70", !on);
-  });
-}
-window.addEventListener("scroll", setActiveNav, { passive: true });
-
-/* Ripple feedback on buttons */
-document.addEventListener("pointerdown", (e) => {
-  const b = e.target.closest(".btn");
-  if (!b) return;
-  const r = b.getBoundingClientRect();
-  const d = Math.max(r.width, r.height);
-  const s = document.createElement("span");
-  s.className = "ripple";
-  s.style.width = s.style.height = d + "px";
-  s.style.left = (e.clientX - r.left - d / 2) + "px";
-  s.style.top = (e.clientY - r.top - d / 2) + "px";
-  b.appendChild(s);
-  s.addEventListener("animationend", () => s.remove());
-});
-
-/* Mobile menu */
-const menuBtn = document.getElementById("menu-btn");
-const siteNav = document.getElementById("site-nav");
-function closeMenu() {
-  siteNav.classList.add("hidden");
-  menuBtn.setAttribute("aria-expanded", "false");
-  menuBtn.textContent = "Menu";
-}
-menuBtn.addEventListener("click", () => {
-  const isOpen = siteNav.classList.toggle("hidden") === false;
-  menuBtn.setAttribute("aria-expanded", String(isOpen));
-  menuBtn.textContent = isOpen ? "Close" : "Menu";
-});
-document.querySelectorAll("#nav-links a").forEach((a) => a.addEventListener("click", closeMenu));
-
-/* Eye blink when a new section heading comes into view */
-const EYE_SVG = '<svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12 Q20 -4 38 12 Q20 28 2 12 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="12" r="6.5" fill="currentColor"/><circle cx="22" cy="10" r="2" fill="#fff" opacity=".9"/></svg>';
-const headings = document.querySelectorAll("section h2, #hero h1");
-headings.forEach((h) => {
-  const eye = document.createElement("span");
-  eye.className = "eye";
-  eye.innerHTML = EYE_SVG;
-  h.appendChild(eye);
-});
-const blinkObserver = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const eye = e.target.querySelector(".eye");
-    if (!eye) return;
-    eye.classList.remove("blink");
-    void eye.offsetWidth;
-    eye.classList.add("blink");
-  });
-}, { rootMargin: "-40% 0px -40% 0px" });
-headings.forEach((h) => blinkObserver.observe(h));
-
-/* Boot */
-renderHero();
-renderStats();
-renderAboutPhoto();
-renderAcademic();
-renderPublications();
-renderPresentations();
-renderTrending();
-renderExperience();
-renderInfluencer();
-renderRoles();
-renderAwards();
-renderContact();
-setActiveNav();
-</script>
-
-<!-- Zoom modal -->
-<div id="zoom-modal" role="dialog" aria-modal="true" aria-label="Image preview">
-  <button id="zoom-close" type="button" aria-label="Close preview">×</button>
-  <img id="zoom-img" src="" alt="">
-  <div id="zoom-angle-wrap" hidden><label for="zoom-angle">Rotate</label><input id="zoom-angle" type="range" min="0" max="360" step="1" value="0" aria-label="Rotation angle"><span id="zoom-angle-val">0°</span></div>
-  <button id="zoom-rotate" type="button" aria-label="Rotate image 90 degrees" hidden>↻ 90°</button>
-</div>
-
-<script>
-/* Typing name animation in the header */
 (function () {
-  const el = document.getElementById("brand-text");
-  if (!el) return;
-  const NAME = "Sadik Bhattarai";
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    el.textContent = NAME;
-    return;
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var root = document.documentElement;
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+  /* Year and years of research */
+  var YEAR = new Date().getFullYear();
+  $("#year").textContent = YEAR;
+  $("#stat-years").textContent = Math.max(1, YEAR - 2021) + "+";
+
+  /* Dark / light mode, shared with posts/ pages through localStorage "site-mode" */
+  var themeBtn = $("#theme-btn");
+  function paintTheme() {
+    var dark = root.getAttribute("data-mode") === "dark";
+    themeBtn.textContent = dark ? "☀️" : "🌙";
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
   }
-  let i = 0, deleting = false;
-  function tick() {
-    if (!deleting) {
-      i++;
-      el.textContent = NAME.slice(0, i);
-      if (i === NAME.length) { deleting = true; return setTimeout(tick, 2000); }
-      return setTimeout(tick, 120);
-    }
-    i--;
-    el.textContent = NAME.slice(0, i);
-    if (i === 0) { deleting = false; return setTimeout(tick, 600); }
-    setTimeout(tick, 60);
-  }
-  tick();
-})();
-
-/* Click-to-zoom preview, and 0–360° rotation for certificates (cards and viewer stay in sync) */
-(function () {
-  const modal = document.getElementById("zoom-modal");
-  const big = document.getElementById("zoom-img");
-  const closeBtn = document.getElementById("zoom-close");
-  const rotBtn = document.getElementById("zoom-rotate");
-  const angleWrap = document.getElementById("zoom-angle-wrap");
-  const angleInput = document.getElementById("zoom-angle");
-  const angleVal = document.getElementById("zoom-angle-val");
-  const SEL = "img.fit-cert, img.fit-profile, img.fit-exprive, img.attach-img, #about-photo img";
-  let current = null;
-
-  const norm = (d) => ((Math.round(d) % 360) + 360) % 360;
-  const degOf = (img) => norm(parseFloat(img.dataset.rot) || 0);
-  const ratioOf = (img) => (img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 4 / 3);
-
-  // Sizes an image (aspect ratio r) to fit a W×H box after rotating it by deg.
-  // In-between angles shrink slightly so no corner is cut off.
-  function fitRotated(el, r, W, H, deg, pre) {
-    const t = (deg * Math.PI) / 180, c = Math.abs(Math.cos(t)), s = Math.abs(Math.sin(t));
-    let cw, ch;
-    if (r > W / H) { cw = W; ch = W / r; } else { ch = H; cw = H * r; }
-    const k = Math.min(1, W / (cw * c + ch * s), H / (cw * s + ch * c));
-    el.style.width = cw + "px";
-    el.style.height = ch + "px";
-    el.style.transform = `${pre} rotate(${deg}deg) scale(${k})`.trim();
-  }
-
-  function applyCard(img) {
-    const wrap = img.parentElement;
-    if (!wrap || !wrap.classList.contains("rot-wrap") || !wrap.clientWidth) return;
-    img.style.position = "absolute";
-    img.style.left = "50%";
-    img.style.top = "50%";
-    fitRotated(img, ratioOf(img), wrap.clientWidth, wrap.clientHeight, degOf(img), "translate(-50%, -50%)");
-  }
-
-  function applyZoom() {
-    if (!current) return;
-    const deg = degOf(current);
-    fitRotated(big, ratioOf(big), window.innerWidth * 0.92, window.innerHeight * 0.84, deg, "");
-    angleInput.value = deg;
-    angleVal.textContent = deg + "°";
-  }
-
-  // Single place that changes a certificate's angle; the card, its slider and the viewer all follow.
-  function setRot(img, deg) {
-    img.dataset.rot = norm(deg);
-    applyCard(img);
-    const fig = img.closest("figure");
-    if (fig) {
-      const range = fig.querySelector(".rot-range");
-      if (range) range.value = degOf(img);
-      const val = fig.querySelector(".rot-val");
-      if (val) val.textContent = degOf(img) + "°";
-    }
-    if (current === img) applyZoom();
-  }
-
-  function open(img) {
-    current = img;
-    const isCard = !!img.closest(".rot-wrap");
-    rotBtn.hidden = !isCard;
-    angleWrap.hidden = !isCard;
-    big.src = img.currentSrc || img.src;
-    big.alt = img.alt || "";
-    applyZoom();
-    modal.classList.add("open");
-    document.body.style.overflow = "hidden";
-    closeBtn.focus();
-  }
-  function close() {
-    modal.classList.remove("open");
-    document.body.style.overflow = "";
-  }
-
-  big.addEventListener("load", applyZoom);
-  document.addEventListener("load", (e) => {
-    if (e.target.matches && e.target.matches(".rot-wrap img")) applyCard(e.target);
-  }, true);
-
-  rotBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (current) setRot(current, degOf(current) + 90);
-  });
-  angleInput.addEventListener("input", () => {
-    if (current) setRot(current, +angleInput.value);
-  });
-
-  document.addEventListener("input", (e) => {
-    if (!e.target.matches || !e.target.matches(".rot-range")) return;
-    const card = e.target.closest("figure").querySelector("img.fit-cert");
-    if (card) setRot(card, +e.target.value);
-  });
-
-  document.addEventListener("click", (e) => {
-    const rb = e.target.closest(".rot-btn");
-    if (rb) {
-      const card = rb.closest(".rot-wrap").querySelector("img");
-      if (card) setRot(card, degOf(card) + 90);
-      return;
-    }
-    const img = e.target.closest(SEL);
-    if (!img) return;
-    e.preventDefault();
-    open(img);
-  });
-
-  modal.addEventListener("click", (e) => {
-    if (e.target !== big && !e.target.closest("#zoom-rotate, #zoom-angle-wrap")) close();
-  });
-  closeBtn.addEventListener("click", close);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-
-  window.addEventListener("resize", () => {
-    document.querySelectorAll(".rot-wrap img").forEach(applyCard);
-    if (current && modal.classList.contains("open")) applyZoom();
-  });
-  document.querySelectorAll(".rot-wrap img").forEach(applyCard);
-})();
-
-/* Animated click feedback on buttons */
-document.addEventListener("pointerdown", (e) => {
-  const b = e.target.closest(".btn");
-  if (!b) return;
-  b.classList.remove("pop");
-  void b.offsetWidth;
-  b.classList.add("pop");
-  b.addEventListener("animationend", () => b.classList.remove("pop"), { once: true });
-});
-</script>
-
-<!-- CV viewer restriction: opens Sadik_CV.pdf only with the correct PIN -->
-<script>
-(function () {
-  const CV_PIN = "5292";
-  const CV_URL = "Sadik_CV.pdf";
-  const modal = document.getElementById("cv-modal");
-  const form = document.getElementById("cv-form");
-  const input = document.getElementById("cv-pin");
-  const err = document.getElementById("cv-error");
-
-  function openModal() {
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-    input.value = "";
-    err.textContent = "";
-    input.focus();
-  }
-  function closeModal() {
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-  }
-
-  document.addEventListener("click", (e) => {
-    if (e.target.closest("#cv-btn")) openModal();
-  });
-  document.getElementById("cv-cancel").addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
-  });
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (input.value.trim() === CV_PIN) {
-      closeModal();
-      window.open(CV_URL, "_blank", "noopener");
-    } else {
-      err.textContent = "Viewer restriction: incorrect PIN. Access denied.";
-      input.value = "";
-      input.focus();
-    }
-  });
-})();
-</script>
-
-<!-- Dark / White mode toggle, remembered between visits -->
-<script>
-(function () {
-  const btn = document.getElementById("theme-btn");
-  const root = document.documentElement;
-
-  function apply(mode) {
-    if (mode === "dark") {
-      root.setAttribute("data-mode", "dark");
-      btn.textContent = "☀️ White";
-      btn.setAttribute("aria-label", "Switch to white mode");
-    } else {
-      root.removeAttribute("data-mode");
-      btn.textContent = "🌙 Dark";
-      btn.setAttribute("aria-label", "Switch to dark mode");
-    }
-  }
-
-  let saved = null;
-  try { saved = localStorage.getItem("site-mode"); } catch (e) {}
-  apply(saved === "dark" ? "dark" : "light");
-
-  btn.addEventListener("click", () => {
-    const next = root.getAttribute("data-mode") === "dark" ? "light" : "dark";
-    apply(next);
+  paintTheme();
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-mode") === "dark" ? "light" : "dark";
+    if (next === "dark") root.setAttribute("data-mode", "dark"); else root.removeAttribute("data-mode");
     try { localStorage.setItem("site-mode", next); } catch (e) {}
+    paintTheme();
   });
-})();
-</script>
 
-<!-- Bubbles rise from the bottom every 10 seconds and pop at the top -->
-<script>
-(function () {
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const layer = document.createElement("div");
-  layer.id = "bubbles";
-  layer.setAttribute("aria-hidden", "true");
-  document.body.prepend(layer);
+  /* Mobile menu */
+  var menuBtn = $("#menu-btn"), links = $("#nav-links");
+  menuBtn.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "✕" : "☰";
+  });
+  links.addEventListener("click", function (e) {
+    if (e.target.closest("a")) { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.textContent = "☰"; }
+  });
 
-  function spawnBubble() {
-    const b = document.createElement("span");
-    b.className = "bubble";
-    const size = 28 + Math.random() * 64;
-    b.style.width = b.style.height = size + "px";
-    b.style.left = (5 + Math.random() * 90) + "%";
-    b.style.animationDuration = (8 + Math.random() * 3) + "s";
-    b.addEventListener("animationend", () => b.remove());
-    layer.appendChild(b);
+  /* Trending Tweets: posts come from posts/posts.js (window.POSTS), newest first */
+  var TRENDING_LIMIT = 6;
+  function postDate(d) {
+    var t = new Date(d + "T00:00:00");
+    return isNaN(t) ? d : t.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
   }
-  spawnBubble();
-  setInterval(spawnBubble, 10000);
+  function renderTrending() {
+    var posts = (window.POSTS || []).filter(function (p) { return p && p.slug && p.title; })
+      .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    if (!posts.length) return;
+    $("#trending").hidden = false;
+    $("#nav-trending").hidden = false;
+    $("#trending-all").hidden = posts.length <= TRENDING_LIMIT;
+    $("#trending-list").innerHTML = posts.slice(0, TRENDING_LIMIT).map(function (p) {
+      var href = "posts/" + encodeURIComponent(p.slug) + ".html";
+      return '<article class="card post-card"><time datetime="' + esc(p.date) + '">' + esc(postDate(p.date)) + '</time>' +
+        '<h3><a href="' + href + '">' + esc(p.title) + '</a></h3><p>' + esc(p.summary) + '</p>' +
+        '<ul class="tags">' + (p.tags || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>' +
+        '<a class="btn btn-ghost btn-sm" href="' + href + '">Read <span class="arrow" aria-hidden="true">→</span></a></article>';
+    }).join("");
+  }
+  renderTrending();
+
+  /* Publications: filter by type and search */
+  var pubType = "All", pubQ = "";
+  var rows = $$("#pub-list .pub");
+  function filterPubs() {
+    var q = pubQ.trim().toLowerCase(), shown = 0;
+    rows.forEach(function (r) {
+      var ok = (pubType === "All" || r.dataset.type === pubType) && r.dataset.q.indexOf(q) !== -1;
+      r.hidden = !ok; if (ok) shown++;
+    });
+    $("#pub-count").textContent = "Showing " + shown + " of " + rows.length;
+    $("#pub-empty").hidden = shown > 0;
+  }
+  $("#pub-search").addEventListener("input", function (e) { pubQ = e.target.value; filterPubs(); });
+  $("#pub-filters").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-type]"); if (!b) return;
+    pubType = b.dataset.type;
+    $$("#pub-filters button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    filterPubs();
+  });
+
+  /* Highlight the nav link for the section in view */
+  var navAnchors = $$("#nav-links a");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navAnchors.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + en.target.id)); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    navAnchors.forEach(function (a) { var t = document.querySelector(a.getAttribute("href")); if (t) io.observe(t); });
+  }
+
+  /* Image zoom: links open the large image; with JS they open in a dialog */
+  var zoom = $("#zoom"), zoomImg = zoom.querySelector("img");
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-zoom]");
+    if (!a || typeof zoom.showModal !== "function") return;
+    e.preventDefault();
+    var small = a.querySelector("img");
+    zoomImg.src = a.getAttribute("href");
+    zoomImg.alt = small ? small.alt : "";
+    zoom.showModal();
+  });
+  zoom.addEventListener("click", function (e) { if (e.target === zoom) zoom.close(); });
+
+  /* CV viewer: opens Sadik_CV.pdf only with the PIN */
+  var CV_PIN = "5292", cv = $("#cv"), pin = $("#cv-pin"), cvErr = $("#cv-error");
+  $("#cv-btn").addEventListener("click", function () { pin.value = ""; cvErr.textContent = ""; cv.showModal(); pin.focus(); });
+  $("#cv-cancel").addEventListener("click", function () { cv.close(); });
+  cv.addEventListener("click", function (e) { if (e.target === cv) cv.close(); });
+  $("#cv-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (pin.value.trim() === CV_PIN) { cv.close(); window.open("Sadik_CV.pdf", "_blank", "noopener"); }
+    else { cvErr.textContent = "Incorrect PIN. Access denied."; pin.value = ""; pin.focus(); }
+  });
+
+  /* Email address, assembled here so simple spam bots can't read it from the page source */
+  var EMAIL = ["feedbackabc3", "gmail.com"].join("@");
+  $("#email-text").textContent = EMAIL;
+  function copy(text, btn) {
+    var label = btn.textContent;
+    var done = function (ok) { btn.textContent = ok ? "Copied" : "Copy failed"; setTimeout(function () { btn.textContent = label; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  }
+  $("#copy-email").addEventListener("click", function (e) { copy(EMAIL, e.currentTarget); });
+
+  /* Collaboration form: builds an email to Sadik with the answers */
+  var form = $("#collab-form"), sent = $("#sent"), lastBody = "";
+  function check(id, ok, msg) {
+    var el = $("#" + id);
+    el.setAttribute("aria-invalid", String(!ok));
+    $("#err-" + id).textContent = ok ? "" : msg;
+    return ok;
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("#f-name").value.trim(), email = $("#f-email").value.trim(), idea = $("#f-idea").value.trim();
+    var ok = [
+      check("f-name", name.length > 0, "Please enter your name."),
+      check("f-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), "Please enter a valid email address."),
+      check("f-idea", idea.length >= 10, "Please write at least a sentence about your idea.")
+    ];
+    if (ok.indexOf(false) !== -1) { form.querySelector('[aria-invalid="true"]').focus(); return; }
+    var type = $("#f-type").value;
+    var subject = "Collaboration inquiry: " + type + " (" + name + ")";
+    var lines = [];
+    $$("#collab-form [name]").forEach(function (f) { var v = f.value.trim(); if (v) lines.push(f.name + ": " + v); });
+    lastBody = "Hello Dr. Bhattarai,\n\n" + lines.join("\n\n") + "\n\nSent from the collaboration form on your website.";
+    var mailto = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lastBody);
+    var gmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL) + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lastBody);
+    $("#send-mailto").href = mailto;
+    $("#send-gmail").href = gmail;
+    sent.classList.add("show");
+    window.location.href = mailto;
+  });
+  $("#send-copy").addEventListener("click", function (e) { copy("To: " + EMAIL + "\n\n" + lastBody, e.currentTarget); });
 })();
 
-/* Smooth scroll reveal for each section block */
-(function () {
-  const items = document.querySelectorAll("main section > div");
-  items.forEach((el) => el.classList.add("reveal"));
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add("in");
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  items.forEach((el) => io.observe(el));
-})();
 </script>
 </body>
 </html>

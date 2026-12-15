@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Silico Computational Method for ACP Classification and Peptide Class Validation Server in Bioinformatics · Sadik Bhattarai</title>
+<meta name="description" content="The ACP-ADA method written up for a Korean science journal, with a look at the public servers researchers use to check anticancer peptide predictions.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="In Silico Computational Method for ACP Classification and Peptide Class Validation Server in Bioinformatics">
+<meta property="og:description" content="The ACP-ADA method written up for a Korean science journal, with a look at the public servers researchers use to check anticancer peptide predictions.">
+<link rel="stylesheet" href="../posts/assets/post.css">
+<script src="../posts/assets/post.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Sadik Bhattarai</a>
+  <nav><a href="../index.html#work">Research</a><button id="mode-btn" class="mode-btn" type="button">🌙 Dark</button></nav>
+</header>
+<main class="wrap">
+  <article>
+    <p class="kicker">Journal article · 2023 · 과학논집 (Dbpia)</p>
+    <h1>In Silico Computational Method for ACP Classification and Peptide Class Validation Server in Bioinformatics</h1>
+    <p class="lede">The ACP-ADA method written up for a Korean science journal, with a look at the public servers researchers use to check anticancer peptide predictions.</p>
+    <div class="body">
+<p>Cancer is the second leading cause of death worldwide, and therapeutic peptides that target cancer cells are drawing attention. Lab methods to find them are costly and slow, so this paper presents a computational screen, ACP-ADA, and reviews the prediction servers that can serve as validation platforms.</p>
+<div class="viz"><p class="viz-title">At a glance</p><div class="flow"><div><b>Problem</b><p>Finding anticancer peptides in the lab is costly and inefficient.</p></div><div><b>AI approach</b><p>ACP-ADA: 210 combined features, training data augmentation and AdaBoost with a random forest base.</p></div><div><b>Result</b><p>86.4% accuracy (MCC 74.01%) on ACP740 and 90.83% (MCC 81.65%) on ACP240.</p></div><div><b>Also</b><p>A review of validation servers: AntiCP, AntiCP 2.0, mACPpred and MLACP.</p></div></div></div>
+<div class="viz"><p class="viz-title">Exploded view: method and validation</p><div class="layers"><div style="--i:0"><b>1 · Features</b><p>Binary profile, amino acid index and amino acid composition, combined into 210 numbers.</p></div><div style="--i:1"><b>2 · Augment</b><p>More training samples where data are scarce.</p></div><div style="--i:2"><b>3 · Model</b><p>AdaBoost with random forest, parameters chosen by five-fold cross-validation.</p></div><div style="--i:3"><b>4 · Validate</b><p>Check candidates against public servers such as AntiCP 2.0, mACPpred and MLACP.</p></div></div></div>
+<div class="viz"><p class="viz-title">Mind map</p><span class="mm-root">ACP classification</span><div class="mm"><div class="mm-branch"><strong>Background</strong><ul><li>Cancer is the second leading cause of death</li><li>Peptides can target cancer cells</li><li>Lab screening is costly</li></ul></div><div class="mm-branch"><strong>Method</strong><ul><li>ACP-ADA boosting model</li><li>210 combined features</li><li>Data augmentation</li></ul></div><div class="mm-branch"><strong>Results</strong><ul><li>ACP740: 86.4% accuracy</li><li>ACP240: 90.83% accuracy</li></ul></div><div class="mm-branch"><strong>Validation servers</strong><ul><li>AntiCP and AntiCP 2.0</li><li>mACPpred</li><li>MLACP</li></ul></div></div></div>
+    </div>
+    <aside class="source">
+      <p class="label">Source</p>
+      <p class="src-title"><a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE11436933" target="_blank" rel="noopener">In Silico Computational Method for ACP classification and Peptide Class validation Server in Bioinformatics</a></p>
+      <p class="src-meta">Bhattarai, S., Bist, P. S., Tayara, H., &amp; Chong, K. T. · 과학논집, 48, 31–43 · February 2023</p>
+      <p class="src-meta">The visuals on this page are drawn from the published abstract. The full paper has the complete methods and results.</p>
+    </aside>
+    <div class="tags"><span>Anticancer peptides</span><span>Prediction servers</span><span>Boosting</span></div>
+  </article>
+  <a class="back" href="../index.html#work">← Back to research</a>
+</main>
+<footer>© <span id="year"></span> Sadik Bhattarai</footer>
+</body>
+</html>

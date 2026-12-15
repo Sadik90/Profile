@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACP-ADA: a boosting method with data augmentation for improved prediction of anticancer peptides · Sadik Bhattarai</title>
+<meta name="description" content="A boosting model, helped by simple data augmentation, that flags likely anticancer peptides from sequence alone, before any lab work.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ACP-ADA: a boosting method with data augmentation for improved prediction of anticancer peptides">
+<meta property="og:description" content="A boosting model, helped by simple data augmentation, that flags likely anticancer peptides from sequence alone, before any lab work.">
+<link rel="stylesheet" href="../posts/assets/post.css">
+<script src="../posts/assets/post.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Sadik Bhattarai</a>
+  <nav><a href="../index.html#work">Research</a><button id="mode-btn" class="mode-btn" type="button">🌙 Dark</button></nav>
+</header>
+<main class="wrap">
+  <article>
+    <p class="kicker">Journal article · 2022 · International Journal of Molecular Sciences</p>
+    <h1>ACP-ADA: a boosting method with data augmentation for improved prediction of anticancer peptides</h1>
+    <p class="lede">A boosting model, helped by simple data augmentation, that flags likely anticancer peptides from sequence alone, before any lab work.</p>
+    <div class="body">
+<p>Finding anticancer peptides in the lab is slow, laborious and costly, and the public datasets hold fewer than 1,000 confirmed peptides. ACP-ADA turns each peptide into a 210-number profile, adds lightly perturbed copies to the training data, and classifies with AdaBoost built on random forests.</p>
+<div class="viz"><p class="viz-title">At a glance</p><div class="flow"><div><b>Problem</b><p>Lab screening is slow and costly, and datasets hold fewer than 1,000 confirmed anticancer peptides.</p></div><div><b>AI approach</b><p>A 210-feature profile per peptide, noise-based data augmentation, and AdaBoost with a random forest base.</p></div><div><b>Result</b><p>86.4% accuracy on ACP740 and 90.83% on ACP240, better than the earlier methods it was compared with.</p></div><div><b>Next</b><p>Test the same augmentation idea with deep learning models, as the paper suggests.</p></div></div></div>
+<div class="viz"><p class="viz-title">Exploded view: the ACP-ADA pipeline</p><div class="layers"><div style="--i:0"><b>1 · Input</b><p>Peptide sequences, fixed to 50 residues (padded or cut).</p></div><div style="--i:1"><b>2 · Features</b><p>Binary profile of the first 7 residues (140) + amino acid index (50, chosen by mRMR) + amino acid composition (20) = 210.</p></div><div style="--i:2"><b>3 · Augment</b><p>New training samples made by adding small noise to the index and composition features only, so residue order is kept.</p></div><div style="--i:3"><b>4 · Model</b><p>AdaBoost with a random forest base learner (406 estimators, learning rate 0.04).</p></div><div style="--i:4"><b>5 · Evaluate</b><p>Five-fold cross-validation on ACP740 and ACP240; the test folds are never augmented.</p></div></div></div>
+<div class="viz"><p class="viz-title">Feature budget: 210 numbers per peptide</p><div class="funnel"><div><span class="bar" style="width:67%"></span><span class="lab">140 · binary profile (order of first 7 residues)</span></div><div><span class="bar" style="width:24%"></span><span class="lab">50 · amino acid index (physicochemical)</span></div><div><span class="bar" style="width:10%"></span><span class="lab">20 · amino acid composition</span></div></div><p class="viz-note">Bar length is the share of the 210 features.</p></div>
+<div class="viz"><p class="viz-title">Results</p><div class="funnel"><div><span class="bar" style="width:86.4%"></span><span class="lab">86.4% accuracy · ACP740</span></div><div><span class="bar" style="width:74.01%"></span><span class="lab">74.01% MCC · ACP740</span></div><div><span class="bar" style="width:90.83%"></span><span class="lab">90.83% accuracy · ACP240</span></div><div><span class="bar" style="width:81.65%"></span><span class="lab">81.65% MCC · ACP240</span></div></div><p class="viz-note">Five-fold cross-validation, figures from the paper's abstract.</p></div>
+<div class="viz"><p class="viz-title">Mind map</p><span class="mm-root">ACP-ADA</span><div class="mm"><div class="mm-branch"><strong>Data</strong><ul><li>ACP740: 376 anticancer, 364 non-anticancer</li><li>ACP240: 129 anticancer, 111 non-anticancer</li><li>From the ACP-DL repository, filtered with CD-HIT</li></ul></div><div class="mm-branch"><strong>Features</strong><ul><li>Binary profile, 140</li><li>Amino acid index, 50</li><li>Amino acid composition, 20</li><li>Combined works best</li></ul></div><div class="mm-branch"><strong>Model</strong><ul><li>AdaBoost + random forest</li><li>7 classifiers compared</li><li>Augmentation helped tree ensembles most</li></ul></div><div class="mm-branch"><strong>Results</strong><ul><li>86.4% accuracy on ACP740</li><li>90.83% accuracy on ACP240</li><li>Gains over ACP-DA, such as +5% accuracy on ACP740</li></ul></div></div></div>
+    </div>
+    <aside class="source">
+      <p class="label">Source</p>
+      <p class="src-title"><a href="https://doi.org/10.3390/ijms232012194" target="_blank" rel="noopener">ACP-ADA: A Boosting Method with Data Augmentation for Improved Prediction of Anticancer Peptides</a></p>
+      <p class="src-meta">Bhattarai, S., Kim, K.-S., Tayara, H., &amp; Chong, K. T. · International Journal of Molecular Sciences, 23(20), 12194 · October 13, 2022 · Open access</p>
+      <p class="src-meta">The visuals on this page are drawn from the full open-access paper.</p>
+    </aside>
+    <div class="tags"><span>Anticancer peptides</span><span>Boosting</span><span>Data augmentation</span></div>
+  </article>
+  <a class="back" href="../index.html#work">← Back to research</a>
+</main>
+<footer>© <span id="year"></span> Sadik Bhattarai</footer>
+</body>
+</html>

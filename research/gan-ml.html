@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAN-ML: Advancing anticancer peptide prediction through innovative Deep Convolution Generative Adversarial Network data augmentation technique · Sadik Bhattarai</title>
+<meta name="description" content="A generative network creates realistic extra training data, so a model can better tell anticancer, antimicrobial and non-anticancer peptides apart.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GAN-ML: Advancing anticancer peptide prediction through innovative Deep Convolution Generative Adversarial Network data augmentation technique">
+<meta property="og:description" content="A generative network creates realistic extra training data, so a model can better tell anticancer, antimicrobial and non-anticancer peptides apart.">
+<link rel="stylesheet" href="../posts/assets/post.css">
+<script src="../posts/assets/post.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Sadik Bhattarai</a>
+  <nav><a href="../index.html#work">Research</a><button id="mode-btn" class="mode-btn" type="button">🌙 Dark</button></nav>
+</header>
+<main class="wrap">
+  <article>
+    <p class="kicker">Journal article · 2025 · Chemometrics and Intelligent Laboratory Systems</p>
+    <h1>GAN-ML: Advancing anticancer peptide prediction through innovative Deep Convolution Generative Adversarial Network data augmentation technique</h1>
+    <p class="lede">A generative network creates realistic extra training data, so a model can better tell anticancer, antimicrobial and non-anticancer peptides apart.</p>
+    <div class="body">
+<p>Models that predict anticancer peptides learn from a small number of confirmed examples, and some peptide groups are much rarer than others. This study asks whether a generative adversarial network can fill those gaps with realistic synthetic data, and whether that beats the standard balancing methods.</p>
+<div class="viz"><p class="viz-title">At a glance</p><div class="flow"><div><b>Problem</b><p>Anticancer peptide data are limited and imbalanced, and the rarest group is underrepresented.</p></div><div><b>AI approach</b><p>A Deep Convolution GAN (DC-GAN) generates synthetic peptide data to balance the classes.</p></div><div><b>Result</b><p>94.06% accuracy in five-fold cross-validation, and 82.96% and 96.06% on two independent tests.</p></div><div><b>Next</b><p>The same DC-GAN idea now drives peptide design, shown at ICROS 2025 with docking and stability checks.</p></div></div></div>
+<div class="viz"><p class="viz-title">Exploded view: how GAN-ML is built</p><div class="layers"><div style="--i:0"><b>1 · Data</b><p>Peptides in three classes: anticancer, antimicrobial and non-anticancer.</p></div><div style="--i:1"><b>2 · Augment</b><p>DC-GAN creates new samples for the underrepresented class, tested against SMOTE and SMOTEENN.</p></div><div style="--i:2"><b>3 · Stage one</b><p>A linear model makes the first pass.</p></div><div style="--i:3"><b>4 · Stage two</b><p>An ensemble model refines the decision in a cascade.</p></div><div style="--i:4"><b>5 · Output</b><p>Each peptide is labelled anticancer, antimicrobial or non-anticancer.</p></div></div></div>
+<div class="viz"><p class="viz-title">Accuracy by test</p><div class="funnel"><div><span class="bar" style="width:94.06%"></span><span class="lab">94.06% · five-fold cross-validation</span></div><div><span class="bar" style="width:82.96%"></span><span class="lab">82.96% · independent test 1</span></div><div><span class="bar" style="width:96.06%"></span><span class="lab">96.06% · independent test 2</span></div></div><p class="viz-note">Bar length is accuracy on a 0 to 100% scale.</p></div>
+<div class="viz"><p class="viz-title">Mind map</p><span class="mm-root">GAN-ML</span><div class="mm"><div class="mm-branch"><strong>Data</strong><ul><li>Limited, imbalanced peptide data</li><li>Three classes: anticancer, antimicrobial, non-anticancer</li><li>One group underrepresented</li></ul></div><div class="mm-branch"><strong>Augmentation</strong><ul><li>Deep Convolution GAN (DC-GAN)</li><li>Compared with SMOTE</li><li>Compared with SMOTEENN</li></ul></div><div class="mm-branch"><strong>Model</strong><ul><li>Linear model, then</li><li>Ensemble model</li><li>Cascade framework: GAN-ML</li></ul></div><div class="mm-branch"><strong>Results</strong><ul><li>94.06% five-fold cross-validation</li><li>82.96% and 96.06% on independent tests</li></ul></div></div></div>
+    </div>
+    <aside class="source">
+      <p class="label">Source</p>
+      <p class="src-title"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0169743925000759" target="_blank" rel="noopener">GAN-ML: Advancing anticancer peptide prediction through innovative Deep Convolution Generative Adversarial Network data augmentation technique</a></p>
+      <p class="src-meta">Bhattarai, S., Chong, K. T., &amp; Tayara, H. · Chemometrics and Intelligent Laboratory Systems, 262, 105390 · July 15, 2025</p>
+      <p class="src-meta">The visuals on this page are drawn from the published abstract. The full paper has the complete methods and results.</p>
+    </aside>
+    <div class="tags"><span>Anticancer peptides</span><span>GAN</span><span>Data augmentation</span></div>
+  </article>
+  <a class="back" href="../index.html#work">← Back to research</a>
+</main>
+<footer>© <span id="year"></span> Sadik Bhattarai</footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AntiCPs-CompML: a comprehensive fast track ML method to predict anti-corona peptides · Sadik Bhattarai</title>
+<meta name="description" content="A fast machine learning screen for peptides that could act against coronaviruses, built by testing 26 classifiers at once.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AntiCPs-CompML: a comprehensive fast track ML method to predict anti-corona peptides">
+<meta property="og:description" content="A fast machine learning screen for peptides that could act against coronaviruses, built by testing 26 classifiers at once.">
+<link rel="stylesheet" href="../posts/assets/post.css">
+<script src="../posts/assets/post.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Sadik Bhattarai</a>
+  <nav><a href="../index.html#work">Research</a><button id="mode-btn" class="mode-btn" type="button">🌙 Dark</button></nav>
+</header>
+<main class="wrap">
+  <article>
+    <p class="kicker">Preprint · 2024 · bioRxiv, under review</p>
+    <h1>AntiCPs-CompML: a comprehensive fast track ML method to predict anti-corona peptides</h1>
+    <p class="lede">A fast machine learning screen for peptides that could act against coronaviruses, built by testing 26 classifiers at once.</p>
+    <div class="body">
+<p>Coronaviruses such as SARS-CoV-2 keep mutating, especially in the spike protein. Antiviral peptides are a promising treatment, but finding anti-coronavirus peptides in the lab is slow and expensive. This preprint builds a quick computational screen and compares 26 classifiers side by side.</p>
+<div class="viz"><p class="viz-title">At a glance</p><div class="flow"><div><b>Problem</b><p>Coronaviruses mutate, and lab searches for anti-coronavirus peptides are slow and costly.</p></div><div><b>AI approach</b><p>Three composition features per peptide, then 26 classifiers compared with LazyPredict.</p></div><div><b>Result</b><p>On the independent test: up to 91.8% accuracy, F1 0.921 and ROC AUC 0.767.</p></div><div><b>Next</b><p>Peer review is in progress; ensemble models may need tuning for the imbalanced data.</p></div></div></div>
+<div class="viz"><p class="viz-title">Exploded view: the dataset</p><div class="funnel"><div><span class="bar" style="width:100%"></span><span class="lab">2,141 peptides, 6 to 99 residues</span></div><div><span class="bar" style="width:80%"></span><span class="lab">1,712 for training (about 80%)</span></div><div><span class="bar" style="width:20%"></span><span class="lab">429 for the independent test (about 20%)</span></div><div><span class="bar" style="width:1.5%"></span><span class="lab">32 anti-coronavirus peptides in the test set</span></div></div><p class="viz-note">Bar length is the share of all 2,141 peptides. Data from FEOpti-ACVP.</p></div>
+<div class="viz"><p class="viz-title">Feature budget</p><div class="funnel"><div><span class="bar" style="width:89%"></span><span class="lab">343 · composition-triad (CTriad)</span></div><div><span class="bar" style="width:6%"></span><span class="lab">23 · pseudo amino acid composition (PAAC)</span></div><div><span class="bar" style="width:5%"></span><span class="lab">20 · amino acid composition (AAC)</span></div></div><p class="viz-note">Features extracted with iFeatureOmega and fused. Bar length is the share of 386 features.</p></div>
+<div class="viz"><p class="viz-title">Mind map</p><span class="mm-root">AntiCPs-CompML</span><div class="mm"><div class="mm-branch"><strong>Data</strong><ul><li>FEOpti-ACVP dataset</li><li>2,141 peptides</li><li>80/20 train and test split</li></ul></div><div class="mm-branch"><strong>Features</strong><ul><li>AAC, 20</li><li>CTriad, 343</li><li>PAAC, 23</li><li>Fused into one profile</li></ul></div><div class="mm-branch"><strong>Models</strong><ul><li>26 classifiers via LazyPredict</li><li>KNN: best accuracy and F1</li><li>Logistic regression: best ROC AUC</li></ul></div><div class="mm-branch"><strong>Results</strong><ul><li>Up to 91.8% accuracy</li><li>F1 0.921</li><li>ROC AUC 0.767</li></ul></div></div></div>
+    </div>
+    <aside class="source">
+      <p class="label">Source</p>
+      <p class="src-title"><a href="https://www.biorxiv.org/content/10.1101/2024.06.27.601090.full.pdf" target="_blank" rel="noopener">AntiCPs-CompML: A Comprehensive Fast Track ML method to predict Anti-Corona Peptides</a></p>
+      <p class="src-meta">Bist, P. S., Bhattarai, S., et al. · bioRxiv preprint · 2024 · DOI 10.1101/2024.06.27.601090</p>
+      <p class="src-meta">The visuals on this page are drawn from the public preprint, which has not yet been peer reviewed.</p>
+    </aside>
+    <div class="tags"><span>Antiviral peptides</span><span>Coronavirus</span><span>Machine learning</span></div>
+  </article>
+  <a class="back" href="../index.html#work">← Back to research</a>
+</main>
+<footer>© <span id="year"></span> Sadik Bhattarai</footer>
+</body>
+</html>
