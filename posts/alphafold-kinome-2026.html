@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaFold Kinome maps which kinase tags which protein · Sadik Bhattarai</title>
+<meta name="description" content="Google DeepMind and the Crick Institute released a model built on AlphaFold 3, about 155 million kinase predictions in six species, and a new finding about a cell-division kinase. Here is how it works.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AlphaFold Kinome maps which kinase tags which protein">
+<meta property="og:description" content="Google DeepMind and the Crick Institute released a model built on AlphaFold 3, about 155 million kinase predictions in six species, and a new finding about a cell-division kinase. Here is how it works.">
+<link rel="stylesheet" href="assets/post.css">
+<script src="assets/post.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Sadik Bhattarai</a>
+  <nav><a href="index.html">All posts</a><button id="mode-btn" class="mode-btn" type="button">🌙 Dark</button></nav>
+</header>
+<main class="wrap">
+  <article>
+    <p class="kicker"><a href="index.html?cat=Bioinformatics">Bioinformatics</a> · <time datetime="2026-12-15">Dec 15, 2026</time></p>
+    <h1>AlphaFold Kinome maps which kinase tags which protein</h1>
+    <p class="lede">Google DeepMind and the Crick Institute released a model built on AlphaFold 3, about 155 million kinase predictions in six species, and a new finding about a cell-division kinase. Here is how it works.</p>
+    <div class="body">
+      <p>Kinases are the switches of the cell. They add small phosphate tags to other proteins, and those tags turn signals on and off in growth, cell division and cancer. The trouble is that for more than 95% of the phosphate sites we know about, nobody knows which kinase put the tag there. On December 10, 2026, Google DeepMind and the Francis Crick Institute released AlphaFold Kinome, a model that predicts the answer, together with more than 150 million predictions across six species.</p>
+      <div class="viz">
+        <p class="viz-title">At a glance</p>
+        <div class="flow">
+          <div><b>Problem</b><p>For most phosphate sites, the kinase responsible is unknown, and lab tests are slow.</p></div>
+          <div><b>Model</b><p>Built on AlphaFold 3, it looks at kinase and target protein together in 3D.</p></div>
+          <div><b>Data release</b><p>About 155 million kinase–site predictions in six species, free for non-commercial research.</p></div>
+          <div><b>Discovery</b><p>In yeast, it pointed to new targets of a cell-division kinase, confirmed in the lab.</p></div>
+        </div>
+      </div>
+      <h2>How the model is designed</h2>
+      <p>Earlier tools mostly scored a short stretch of amino acids around each site, often learned from peptide screens. AlphaFold Kinome instead starts from AlphaFold 3 and reads the full-length kinase and the full-length target protein together, with the magnesium and ADP cofactors in place. The AlphaFold 3 core is kept frozen and adapted with small add-on layers, so the model learns what a good kinase–target fit looks like in 3D without relearning protein folding.</p>
+      <div class="viz">
+        <p class="viz-title">Exploded view: inside the model</p>
+        <div class="layers">
+          <div style="--i:0"><b>1 · Input</b><p>Full sequences of one kinase and one target protein, plus Mg and ADP cofactors.</p></div>
+          <div style="--i:1"><b>2 · Crop</b><p>Keep the kinase's active region and 7 residues either side of the phosphate site.</p></div>
+          <div style="--i:2"><b>3 · Frozen AlphaFold 3</b><p>The structure model stays fixed, with small LoRA adapters added to each layer.</p></div>
+          <div style="--i:3"><b>4 · 16 scoring heads</b><p>Each reads the kinase–target interface and gives a score and an uncertainty.</p></div>
+          <div style="--i:4"><b>5 · Output</b><p>A ranked list of all candidate kinases for the site, with a probability and a trust tier.</p></div>
+        </div>
+      </div>
+      <p>It was trained on about 15,000 known human and mouse kinase–target pairs, plus about 4,400 confident pairs it added from large cell-extract screens. Each site also gets a trust score in five tiers, so researchers can see when a call is solid and when the model should hold back.</p>
+      <h2>How well it works</h2>
+      <p>On human sites it had never seen, tested against all 372 active human serine/threonine kinases, the true kinase landed at a median rank of 12. The best peptide-screen method placed it at 33. In practice, that shrinks a biologist's shortlist by nearly two-thirds. With no yeast training data at all, it still put the true yeast kinase at a median rank of 4.</p>
+      <div class="viz">
+        <p class="viz-title">Where the true kinase ranks (lower is better)</p>
+        <div class="scroll"><table class="cmp">
+          <thead><tr><th>Method</th><th>Median rank of true kinase</th><th>Right kinase in top 10</th></tr></thead>
+          <tbody>
+            <tr><td>AlphaFold Kinome</td><td>12</td><td>47%</td></tr>
+            <tr><td>Kinase Library (peptide screens)</td><td>33</td><td>30%</td></tr>
+            <tr><td>KolossuS</td><td>44</td><td>22%</td></tr>
+            <tr><td>DARKIN</td><td>46</td><td>23%</td></tr>
+          </tbody>
+        </table></div>
+        <p class="viz-note">617 held-out human sites, 372 kinases. Numbers from the team's preprint.</p>
+      </div>
+      <h2>The dataset release</h2>
+      <p>The predictions now sit in the AlphaFold Database at EMBL-EBI under a non-commercial licence: 548,045 sites and 1,303 kinases, about 155 million predictions in all. Code and model weights are due once the paper is published.</p>
+      <div class="viz">
+        <p class="viz-title">What was released</p>
+        <div class="scroll"><table class="cmp">
+          <thead><tr><th>Species</th><th>Sites</th><th>Kinases</th><th>Predictions</th></tr></thead>
+          <tbody>
+            <tr><td>Human</td><td>211,888</td><td>372</td><td>78.8 million</td></tr>
+            <tr><td>Mouse</td><td>146,251</td><td>338</td><td>49.4 million</td></tr>
+            <tr><td>Budding yeast</td><td>95,917</td><td>127</td><td>12.2 million</td></tr>
+            <tr><td>Fruit fly</td><td>36,587</td><td>166</td><td>6.1 million</td></tr>
+            <tr><td>Fission yeast</td><td>34,033</td><td>109</td><td>3.7 million</td></tr>
+            <tr><td>Roundworm</td><td>23,369</td><td>191</td><td>4.5 million</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <h2>The new discovery</h2>
+      <p>To test it, the Crick team switched off Ark1, a kinase cells need to divide, in fission yeast. Within 15 minutes, 16 phosphate sites on 14 proteins lost their tags, and 11 of those sites had never been linked to Ark1. The model had ranked Ark1 first for 8 of the 16 sites and in its top 5 for 13. The new targets work in chromosome separation, ribosome building and RNA splicing, which suggests Ark1 does more during cell division than we thought.</p>
+      <div class="viz">
+        <p class="viz-title">Mind map</p>
+        <span class="mm-root">AlphaFold Kinome, Dec 2026</span>
+        <div class="mm">
+          <div class="mm-branch"><strong>Model design</strong><ul><li>Frozen AlphaFold 3 plus adapters</li><li>Full-length proteins in 3D</li><li>Ranks every kinase per site</li></ul></div>
+          <div class="mm-branch"><strong>Dataset</strong><ul><li>About 155 million predictions</li><li>Six species</li><li>AlphaFold DB, non-commercial</li></ul></div>
+          <div class="mm-branch"><strong>Discovery</strong><ul><li>Ark1 switched off in yeast</li><li>11 new target sites</li><li>Wider role in cell division</li></ul></div>
+          <div class="mm-branch gap"><strong>Limits</strong><ul><li>Preprint, not yet peer reviewed</li><li>Serine/threonine kinases only</li><li>Can't tell where or when proteins meet</li></ul></div>
+        </div>
+      </div>
+      <h2>What it does not do yet</h2>
+      <p>This is a preprint, not yet peer reviewed. It covers serine/threonine kinases, and chemistry alone can't say whether a kinase and its target meet in the same tissue or at the same time. The team says the rankings are meant to choose which experiments to run first, not to replace them.</p>
+      <h2>My take</h2>
+      <p>As someone who builds AI models for biology, I find the design choice the most interesting part: keep a strong structure model frozen and teach it one new question. Releasing the predictions openly at the same time means any lab can test them this week, and that is how a model earns trust.</p>
+    </div>
+    <aside class="source">
+      <p class="label">Sources</p>
+      <p class="src-title"><a href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf" target="_blank" rel="noopener">Structure-based prediction of kinase signalling across evolution (preprint)</a></p>
+      <p class="src-meta">Basu, S. … Kohli, P. · Google DeepMind and the Francis Crick Institute · December 2026</p>
+      <p class="src-title" style="margin-top:1rem"><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" target="_blank" rel="noopener">AlphaFold Kinome: Mapping the internal wiring of the cell</a></p>
+      <p class="src-meta">Google DeepMind blog · December 10, 2026</p>
+      <p class="src-title" style="margin-top:1rem"><a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold Protein Structure Database</a></p>
+      <p class="src-meta">EMBL-EBI · Kinome data under CC BY-NC 4.0</p>
+    </aside>
+    <div class="tags"><span>AlphaFold</span><span>Kinases</span><span>Open data</span></div>
+  </article>
+  <a class="back" href="../index.html#trending">← Back to homepage</a>
+</main>
+<footer>© <span id="year"></span> Sadik Bhattarai</footer>
+</body>
+</html>
