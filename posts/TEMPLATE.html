@@ -2,6 +2,10 @@
 <!--
   Template for a new post. Copy to posts/<slug>.html, replace every {{...}},
   then add a matching entry to posts/posts.js. This file itself is not linked anywhere.
+  Visuals: every post gets the 16-view explorer (exploded, mind map, 3D, cross-section, zoom, annotated,
+  blueprint, schematic, layers, timeline, compare, infographic, flowchart, top, side, isometric).
+  Add the post's view content to build_post_views.py (kept with the site sources) and run it;
+  it inserts the explorer after the first paragraph and links views.css and views.js.
 -->
 <html lang="en">
 <head>
@@ -14,7 +18,9 @@
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:description" content="{{SUMMARY}}">
 <link rel="stylesheet" href="assets/post.css">
+<link rel="stylesheet" href="assets/views.css">
 <script src="assets/post.js"></script>
+<script src="assets/views.js" defer></script>
 </head>
 <body>
 <header class="top">
