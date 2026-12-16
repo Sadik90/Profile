@@ -27,6 +27,8 @@
       <option value="Recent Discovery">Recent Discovery</option>
       <option value="Creator News">Creator News</option>
     </select>
+    <span id="sec-wrap" hidden><label for="sec">Section</label>
+    <select id="sec" aria-controls="list"><option value="All">All sections</option></select></span>
   </div>
   <div id="list" class="list"></div>
   <a class="back" href="../index.html">← Back to homepage</a>
@@ -43,18 +45,48 @@
   sel.innerHTML = '<option value="All">All categories (' + all.length + ')</option>' + cats.map(function (c) {
     return '<option value="' + esc(c) + '">' + esc(c) + ' (' + all.filter(function (p) { return p.category === c; }).length + ')</option>';
   }).join("");
-  var start = new URLSearchParams(location.search).get("cat");
+  var sections = window.POST_SECTIONS || {};
+  var secSel = document.getElementById("sec"), secWrap = document.getElementById("sec-wrap");
+  var params = new URLSearchParams(location.search);
+  var start = params.get("cat");
   if (!start) { try { start = localStorage.getItem("trending-cat"); } catch (e) {} }
   sel.value = start && cats.indexOf(start) !== -1 ? start : "All";
-  function render() {
-    var cat = sel.value;
-    var posts = cat === "All" ? all : all.filter(function (p) { return p.category === cat; });
-    document.getElementById("list").innerHTML = posts.length ? posts.map(function (p) {
-      var href = encodeURIComponent(p.slug) + ".html";
-      return '<article class="card"><p class="kicker">' + (p.category ? esc(p.category) + ' · ' : '') + esc(date(p.date)) + '</p><h2><a href="' + href + '">' + esc(p.title) + '</a></h2><p>' + esc(p.summary) + '</p></article>';
-    }).join("") : '<p class="lede">No posts in this category yet. New ones are added every week.</p>';
+  var startSec = params.get("section");
+  function card(p) {
+    var href = encodeURIComponent(p.slug) + ".html";
+    var kick = (p.category ? esc(p.category) + ' · ' : '') + (p.section ? esc(p.section) + ' · ' : '') + esc(date(p.date));
+    return '<article class="card"><p class="kicker">' + kick + '</p><h2><a href="' + href + '">' + esc(p.title) + '</a></h2><p>' + esc(p.summary) + '</p></article>';
   }
-  sel.addEventListener("change", function () { try { localStorage.setItem("trending-cat", sel.value); } catch (e) {} render(); });
+  function fillSections() {
+    var list = sections[sel.value] || [];
+    secWrap.hidden = !list.length;
+    var inCat = all.filter(function (p) { return p.category === sel.value; });
+    secSel.innerHTML = '<option value="All">All sections (' + inCat.length + ')</option>' + list.map(function (s) {
+      return '<option value="' + esc(s) + '">' + esc(s) + ' (' + inCat.filter(function (p) { return p.section === s; }).length + ')</option>';
+    }).join("");
+    secSel.value = "All";
+  }
+  function render() {
+    var cat = sel.value, list = sections[cat] || [], sec = secWrap.hidden ? "All" : secSel.value;
+    var posts = cat === "All" ? all : all.filter(function (p) { return p.category === cat; });
+    if (sec !== "All") posts = posts.filter(function (p) { return p.section === sec; });
+    var out;
+    if (!posts.length) out = '<p class="lede">No posts here yet. New ones are added every week.</p>';
+    else if (cat !== "All" && list.length && sec === "All") {
+      out = "";
+      list.forEach(function (s) {
+        var g = posts.filter(function (p) { return p.section === s; });
+        if (g.length) out += '<h2 class="sec-head">' + esc(s) + '</h2>' + g.map(card).join("");
+      });
+      var rest = posts.filter(function (p) { return list.indexOf(p.section) === -1; });
+      if (rest.length) out += '<h2 class="sec-head">More ' + esc(cat) + '</h2>' + rest.map(card).join("");
+    } else out = posts.map(card).join("");
+    document.getElementById("list").innerHTML = out;
+  }
+  sel.addEventListener("change", function () { try { localStorage.setItem("trending-cat", sel.value); } catch (e) {} fillSections(); render(); });
+  secSel.addEventListener("change", render);
+  fillSections();
+  if (startSec && (sections[sel.value] || []).indexOf(startSec) !== -1) secSel.value = startSec;
   render();
 })();
 </script>

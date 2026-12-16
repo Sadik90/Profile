@@ -5,11 +5,14 @@
   date    -> YYYY-MM-DD
   summary  -> one or two sentences shown on the card
   category -> one of window.POST_CATEGORIES below (drives the Category dropdown)
+  section  -> optional; one of window.POST_SECTIONS[category] (a named group inside a category)
   The Trending Tweets section stays hidden while this list is empty.
 */
 window.POST_CATEGORIES = ["Tech", "Bioinformatics", "Recent Discovery", "Creator News"];
+window.POST_SECTIONS = { "Bioinformatics": ["Antibiotics Design"] };
 
 window.POSTS = [
+  { slug: "stool-bacteria-gut-infections-2026", title: "Think Again ? Even you Stools have a medicine for gastrointestinal infection", date: "2026-12-16", category: "Bioinformatics", section: "Antibiotics Design", summary: "A Nature study found 18 bacterial strains from a healthy person's stool that push drug-resistant E. coli and Klebsiella out of the gut in mice, by taking away their food. Here is how it was found and what it does not show yet.", tags: ["Microbiome", "Antibiotic resistance", "Live biotherapeutics"] },
   { slug: "alphafold-kinome-2026", title: "AlphaFold Kinome maps which kinase tags which protein", date: "2026-12-15", category: "Bioinformatics", summary: "Google DeepMind and the Crick Institute released a model built on AlphaFold 3, about 155 million kinase predictions in six species, and a new finding about a cell-division kinase. Here is how it works.", tags: ["AlphaFold", "Kinases", "Open data"] },
   { slug: "gut-molecules-brain-aging-2026", title: "Two gut microbe molecules may help age the brain", date: "2026-12-15", category: "Recent Discovery", summary: "A Stanford-led study published December 14 in Nature Microbiology found two microbe-linked molecules that rise with age and change brain genes in mice. Here is what they did and what it does not prove yet.", tags: ["Microbiome", "Brain aging", "Neuroscience"] },
   { slug: "instagram-ai-labels-2026", title: "Instagram will stop recommending unlabeled realistic AI posts", date: "2026-12-15", category: "Creator News", summary: "Since December 2, Instagram requires a label on AI images, video and audio that could pass for real, and unlabeled posts lose recommendations. Here is what counts and what creators should do.", tags: ["Instagram", "AI labels", "Creators"] },

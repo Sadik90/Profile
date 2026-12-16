@@ -119,6 +119,8 @@ html[data-mode=dark] .btn-primary:hover{color:#07182e}
 .post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .post-cat{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--soft);border-radius:999px;padding:7px 10px;border:0;cursor:pointer}
 .post-cat:hover{text-decoration:underline;text-underline-offset:3px}
+.post-sec{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 10px;text-decoration:none}
+.post-sec:hover{color:var(--accent);border-color:var(--accent)}
 .trend-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 24px}
 .trend-tools label{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .select-wrap{position:relative;display:inline-block}
@@ -592,6 +594,7 @@ dialog::backdrop{background:rgba(4,16,34,.86)}
       var href = "posts/" + encodeURIComponent(p.slug) + ".html";
       return '<article class="card post-card"><div class="post-meta">' +
         (p.category ? '<button type="button" class="post-cat" data-cat="' + esc(p.category) + '">' + esc(p.category) + '</button>' : '') +
+        (p.category && p.section ? '<a class="post-sec" href="posts/index.html?cat=' + encodeURIComponent(p.category) + '&amp;section=' + encodeURIComponent(p.section) + '">' + esc(p.section) + '</a>' : '') +
         '<time datetime="' + esc(p.date) + '">' + esc(postDate(p.date)) + '</time></div>' +
         '<h3><a href="' + href + '">' + esc(p.title) + '</a></h3><p>' + esc(p.summary) + '</p>' +
         '<ul class="tags">' + (p.tags || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>' +
