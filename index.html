@@ -210,6 +210,9 @@ details.more[open] summary{margin-bottom:22px}
 .feature .shot img{height:auto;max-height:520px}
 @media (max-width:760px){.feature{grid-template-columns:1fr}}
 .feature h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-top:10px}
+.feature.recent{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);box-shadow:var(--shadow);margin-bottom:40px}
+.badge-new{display:inline-block;padding:3px 10px;margin-right:8px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:.72rem;letter-spacing:.08em}
+.feature .thanks{margin:16px 0 18px;font-weight:800;font-size:1.15rem}
 /* contact */
 .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
@@ -483,6 +486,10 @@ dialog::backdrop{background:rgba(4,16,34,.86)}
 <section class="section alt" id="awards">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Recognition</p><h2>Awards &amp; certificates</h2></div>
+    <div class="feature recent" id="recent-achievement">
+      <figure class="shot"><a href="assets/img/jbica-completion-1600.webp" data-zoom><img src="assets/img/jbica-completion-720.webp" width="720" height="1025" alt="JBICA certificate of completion for the 2026 International Student Leaders group, awarded to Sadik Bhattarai" loading="lazy" decoding="async"></a><figcaption>Certificate of completion, December 2026</figcaption></figure>
+      <div><p class="eyebrow"><span class="badge-new">Recent achievement</span> December 2026</p><h3>JBICA International Student Leaders 2026: Certificate of Completion</h3><p class="muted" style="margin-top:10px">Jeonbuk International Cooperation Agency (JBICA), Jeonju, South Korea · June 1 – December 11, 2026</p><p style="margin-top:14px">Awarded for serving as a member of JBICA's 2026 International Student Leaders group, helping promote Jeonbuk's policies and support programs for international students and gathering feedback from students across the province.</p><p class="thanks">Thanks JBICA!!</p><a class="btn btn-ghost" href="https://jbica.kr/en/" target="_blank" rel="noopener">Visit JBICA <span class="arrow" aria-hidden="true">→</span></a></div>
+    </div>
     <div class="feature">
       <figure class="shot"><a href="assets/img/research-excellence-1600.webp" data-zoom><img src="assets/img/research-excellence-720.webp" width="720" height="942" alt="Jeonbuk Presidential Research Excellence Award certificate" loading="lazy" decoding="async"></a><figcaption>Featured award</figcaption></figure>
       <div><p class="eyebrow">2026</p><h3>Jeonbuk Presidential Research Excellence Award</h3><p class="muted" style="margin-top:10px">Jeonbuk National University, Jeonju, South Korea</p></div>
