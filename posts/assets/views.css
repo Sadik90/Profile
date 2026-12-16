@@ -54,7 +54,7 @@ html[data-mode="dark"] { --a2: #5FD3BC; --a3: #F2A65A; }
   .vx-explode { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .vx-ex-lines { display: none; }
   .vx-ex-core { grid-column: 1; grid-row: auto; }
-  .vx-ex-part { grid-column: 1 !important; grid-row: auto !important; margin-left: 1.2rem; transform: translateX(calc(var(--z) * 0.6rem)); }
+  .vx-ex-part { grid-column: 1 !important; grid-row: auto !important; margin-left: 1.2rem; margin-right: 0.6rem; transform: translateX(calc(var(--z) * 0.6rem)); }
   .vx-ex-part::before { content: ""; position: absolute; left: -1.2rem; top: -1.2rem; bottom: 50%; width: 1rem; border-left: 1.5px dashed var(--accent); border-bottom: 1.5px dashed var(--accent); opacity: .6; }
 }
 
