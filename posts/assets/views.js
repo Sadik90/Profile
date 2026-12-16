@@ -17,7 +17,7 @@
       var nav = document.createElement("div");
       nav.className = "vx-nav";
       if (i > 0) nav.appendChild(navBtn("← " + tabs[i - 1].getAttribute("data-label"), i - 1));
-      if (i < panels.length - 1) nav.appendChild(navBtn(tabs[i + 1].getAttribute("data-label") + " →", i + 1));
+      if (i < panels.length - 1) { var nb = navBtn(tabs[i + 1].getAttribute("data-label") + " →", i + 1); nb.className = "next"; nav.appendChild(nb); }
       p.appendChild(nav);
     });
     function navBtn(text, to) {
