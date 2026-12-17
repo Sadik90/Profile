@@ -68,13 +68,14 @@ html[data-mode=dark] .btn-primary:hover{color:#07182e}
 .logo{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--bg);font:800 15px/1 var(--font);letter-spacing:-.02em}
 .brand b{display:block;font-size:16px;line-height:1.1}
 .brand small{display:block;font:600 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.nav-links{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.nav-links{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+.nav-links a{white-space:nowrap}
 .nav-links a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500}
 .nav-links a:hover,.nav-links a[aria-current=true]{color:var(--ink)}
 .icon-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:17px}
 .icon-btn:hover{border-color:var(--accent)}
 .menu-btn{display:none}
-@media (max-width:1020px){.nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 18px}.nav-links.open{display:flex}.nav-links a{display:block;padding:12px 0;font-size:16px}.menu-btn{display:grid}.nav .cta{display:none}}
+@media (max-width:1180px){.nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 18px}.nav-links.open{display:flex}.nav-links a{display:block;padding:12px 0;font-size:16px}.menu-btn{display:grid}.nav .cta{display:none}}
 /* hero */
 .hero{padding:72px 0 56px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 45%,transparent),transparent);pointer-events:none;z-index:-1}
@@ -261,6 +262,27 @@ dialog::backdrop{background:rgba(4,16,34,.86)}
 #cv .acts{display:flex;gap:10px;margin-top:16px}
 #cv .acts .btn{flex:1}
 [hidden]{display:none!important}
+/* Book a service (#book) */
+.section.book{background:var(--soft);border-block:1px solid var(--line)}
+.bk-note{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:18px 22px;margin:-16px 0 28px;max-width:820px;box-shadow:var(--shadow)}
+.bk-note-icon{font-size:24px;line-height:1.2}
+.bk-note h3{font-size:1.1rem;font-weight:700}
+.bk-note p{color:var(--muted);margin-top:4px;font-size:.96rem}
+.bk{display:flex;flex-direction:column}
+.bk .svc-icon{background:var(--bg)}
+.bk-label{font:600 11px/1.3 var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)!important;margin-top:16px!important}
+.bk-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bk-opts .chip{background:transparent;cursor:pointer;line-height:1.1}
+.bk-opts .chip:hover{border-color:var(--accent);color:var(--accent)}
+.bk-opts .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bk-price{margin-top:auto!important;padding-top:20px;color:var(--ink)!important;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.bk-price b{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.bk-from,.bk-unit{color:var(--muted);font-size:.9rem}
+.bk-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bk-acts .btn{flex:1 1 auto}
+.bk-gmail{align-self:flex-start;margin-top:10px;font-size:.86rem}
+.bk-fine{margin-top:24px;color:var(--muted);font-size:.9rem}
+@media (max-width:560px){.bk-note{padding:16px;margin-top:-20px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sadik Bhattarai","honorificPrefix":"Dr.","jobTitle":"Senior Researcher","worksFor":{"@type":"Organization","name":"JUYOUNG BIO Corp."},"alumniOf":"Jeonbuk National University","url":"https://sadik90.github.io/Profile/","image":"https://sadik90.github.io/Profile/assets/img/profile-share.jpg","sameAs":["https://github.com/Sadik90","https://www.linkedin.com/in/sadikbhattarai","https://www.youtube.com/@peace4735","https://www.instagram.com/protein_engineer/"],"knowsAbout":["Artificial intelligence","Bioinformatics","Molecular dynamics simulation","Peptide design"]}</script>
@@ -273,6 +295,7 @@ dialog::backdrop{background:rgba(4,16,34,.86)}
     <ul class="nav-links" id="nav-links">
       <li id="nav-trending" hidden><a href="#trending">Trending Tweets</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="#book">Book</a></li>
       <li><a href="#work">Research</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#media">Media</a></li>
@@ -375,6 +398,19 @@ dialog::backdrop{background:rgba(4,16,34,.86)}
       <article class="card svc"><div class="svc-icon" aria-hidden="true">🧭</div><h3>Research advisory and peer review</h3><p>An experienced reviewer and advisory board member for AI and bioinformatics work.</p><ul><li>Reviewer for Nature Communications, PLOS Computational Biology, ACS, Elsevier, MDPI and Briefings in Bioinformatics</li><li>Advisory boards in AI innovation</li></ul></article>
       <article class="card svc"><div class="svc-icon" aria-hidden="true">🎙️</div><h3>Science communication and talks</h3><p>Making AI and bioinformatics clear for every audience.</p><ul><li>Keynotes and conference talks</li><li>DAI KO PODCAST host</li><li>K-Influencer content partnerships</li></ul></article>
     </div>
+  </div>
+</section>
+
+<section class="section book" id="book">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Book a service</p>
+      <h2>What Service we can provide you today?</h2>
+      <p>Counselling, photography, training, reviewing, modelling, media work and programming. Pick what you need below.</p>
+    </div>
+    <div class="bk-note" role="note"><span class="bk-note-icon" aria-hidden="true">✉️</span><div><h3>Email first to confirm your schedule?</h3><p>Please email before booking. Tell me the date, time and place you have in mind, and I'll reply to confirm the schedule and the final price.</p></div></div>
+    <div class="grid g3 bk-grid"><article class="card bk" data-svc="Counselling session"><div class="svc-icon" aria-hidden="true">💬</div><h3>Counselling session</h3><p>A private, one-to-one session to talk through study, career or life in Korea.</p><p class="bk-price"><span class="bk-from">From</span> <b>$40</b> <span class="bk-unit">per session</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article><article class="card bk" data-svc="Recording studio hire"><div class="svc-icon" aria-hidden="true">🎙️</div><h3>Recording studio hire</h3><p>Book the studio for podcasts, voice-overs, interviews or music.</p><p class="bk-price"><span class="bk-from">From</span> <b>$30</b> <span class="bk-unit">per hour</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article><article class="card bk" data-svc="Ambience photographer"><div class="svc-icon" aria-hidden="true">📷</div><h3>Ambience photographer</h3><p>Natural, story-telling photos of your event.</p><p class="bk-label">Choose a category</p><div class="bk-opts" role="group" aria-label="Ambience photographer category"><button type="button" class="chip" aria-pressed="false" data-opt="Wedding">Wedding</button><button type="button" class="chip" aria-pressed="false" data-opt="Birthday party">Birthday party</button><button type="button" class="chip" aria-pressed="false" data-opt="Group trips">Group trips</button><button type="button" class="chip" aria-pressed="false" data-opt="Conference photography">Conference photography</button><button type="button" class="chip" aria-pressed="false" data-opt="Graduation photography">Graduation photography</button></div><p class="bk-price"><span class="bk-from">From</span> <b>$150</b> <span class="bk-unit">per event</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article><article class="card bk" data-svc="Mentor"><div class="svc-icon" aria-hidden="true">🧭</div><h3>Mentor</h3><p>Guidance on research, studying abroad, scholarships and careers.</p><p class="bk-price"><span class="bk-from">From</span> <b>$40</b> <span class="bk-unit">per session</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article><article class="card bk" data-svc="Mental health trainer"><div class="svc-icon" aria-hidden="true">🌱</div><h3>Mental health trainer</h3><p>Workshops and talks on mental wellbeing for students and teams.</p><p class="bk-price"><span class="bk-from">From</span> <b>$60</b> <span class="bk-unit">per session</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article><article class="card bk" data-svc="Sports trainer"><div class="svc-icon" aria-hidden="true">⚽</div><h3>Sports trainer</h3><p>Coaching for beginners and improving players.</p><p class="bk-label">Choose a category</p><div class="bk-opts" role="group" aria-label="Sports trainer category"><button type="button" class="chip" aria-pressed="false" data-opt="Football">Football</button><button type="button" class="chip" aria-pressed="false" data-opt="Billiard">Billiard</button><button type="button" class="chip" aria-pressed="false" data-opt="Cricket">Cricket</button></div><p class="bk-price"><span class="bk-from">From</span> <b>$25</b> <span class="bk-unit">per hour</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article><article class="card bk" data-svc="Creator advance trainer"><div class="svc-icon" aria-hidden="true">🎬</div><h3>Creator advance trainer</h3><p>Advanced training in content planning, filming, editing and growing an audience.</p><p class="bk-price"><span class="bk-from">From</span> <b>$50</b> <span class="bk-unit">per session</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article><article class="card bk" data-svc="Paper reviewer"><div class="svc-icon" aria-hidden="true">📝</div><h3>Paper reviewer</h3><p>A careful pre-submission review of your manuscript, with clear comments.</p><p class="bk-price"><span class="bk-from">From</span> <b>$80</b> <span class="bk-unit">per paper</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article><article class="card bk" data-svc="Traditional fashion model"><div class="svc-icon" aria-hidden="true">👘</div><h3>Traditional fashion model</h3><p>Modelling for traditional fashion shoots, shows and campaigns.</p><p class="bk-price"><span class="bk-from">From</span> <b>$100</b> <span class="bk-unit">per shoot</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article><article class="card bk" data-svc="Media personality"><div class="svc-icon" aria-hidden="true">🎥</div><h3>Media personality</h3><p>On-screen and promotion work for your brand or production.</p><p class="bk-label">Choose a category</p><div class="bk-opts" role="group" aria-label="Media personality category"><button type="button" class="chip" aria-pressed="false" data-opt="Movie">Movie</button><button type="button" class="chip" aria-pressed="false" data-opt="Video">Video</button><button type="button" class="chip" aria-pressed="false" data-opt="Ads promotion">Ads promotion</button><button type="button" class="chip" aria-pressed="false" data-opt="Product influencer">Product influencer</button><button type="button" class="chip" aria-pressed="false" data-opt="Brand ambassador">Brand ambassador</button></div><p class="bk-price"><span class="bk-from">From</span> <b>$200</b> <span class="bk-unit">per project</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article><article class="card bk" data-svc="Programmer"><div class="svc-icon" aria-hidden="true">💻</div><h3>Programmer</h3><p>Python, AI and web development for your project.</p><p class="bk-price"><span class="bk-from">From</span> <b>$40</b> <span class="bk-unit">per hour</span></p><div class="bk-acts"><a class="btn btn-primary btn-sm bk-mail" href="#contact">Email to confirm schedule</a></div><a class="bk-gmail" href="#contact" target="_blank" rel="noopener">or open in Gmail</a></article></div>
+    <p class="bk-fine">Prices are a starting guide in US dollars and can change with the date, place and length of the work.</p>
   </div>
 </section>
 
@@ -548,7 +584,7 @@ dialog::backdrop{background:rgba(4,16,34,.86)}
   <div class="wrap">
     <div class="foot">
       <div><b>Sadik Bhattarai</b><p>AI, bioinformatics and molecular simulation for peptide and drug discovery. Based in Jeonju, South Korea.</p></div>
-      <ul><li><a href="#services">Services</a></li><li><a href="#work">Research</a></li><li><a href="posts/index.html">Trending Tweets</a></li><li><a href="cover-letter.html">Cover letter</a></li><li><a href="#contact">Collaborate</a></li></ul>
+      <ul><li><a href="#services">Services</a></li><li><a href="#book">Book a service</a></li><li><a href="#work">Research</a></li><li><a href="posts/index.html">Trending Tweets</a></li><li><a href="cover-letter.html">Cover letter</a></li><li><a href="#contact">Collaborate</a></li></ul>
       <ul><li><a href="https://github.com/Sadik90" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/sadikbhattarai" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/@peace4735" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/protein_engineer/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://podcasters.spotify.com/pod/show/sadik-bhattarai/" target="_blank" rel="noopener">Podcast</a></li></ul>
     </div>
     <p class="foot-base">© <span id="year">2026</span> Sadik Bhattarai · AI &amp; Bioinformatics · South Korea</p>
@@ -723,6 +759,29 @@ dialog::backdrop{background:rgba(4,16,34,.86)}
     else done(false);
   }
   $("#copy-email").addEventListener("click", function (e) { copy(EMAIL, e.currentTarget); });
+
+  /* Book a service: each card's button opens an email to Sadik with the service (and chosen category) filled in */
+  $$("#book .bk").forEach(function (card) {
+    var svc = card.getAttribute("data-svc"), opt = "";
+    var mail = card.querySelector(".bk-mail"), gm = card.querySelector(".bk-gmail");
+    function paint() {
+      var what = svc + (opt ? " (" + opt + ")" : "");
+      var subject = "Booking request: " + what;
+      var body = "Hello Dr. Bhattarai,\n\nI'd like to book: " + what + ".\n\nPreferred date and time:\nPlace (or online):\nDetails:\n\nMy name:\nMy phone (optional):\n\nSent from the Book a service section on your website.";
+      mail.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      gm.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL) + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    }
+    Array.prototype.forEach.call(card.querySelectorAll(".bk-opts .chip"), function (b, i, all) {
+      b.addEventListener("click", function () {
+        var on = b.getAttribute("aria-pressed") !== "true";
+        Array.prototype.forEach.call(all, function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", String(on));
+        opt = on ? b.getAttribute("data-opt") : "";
+        paint();
+      });
+    });
+    paint();
+  });
 
   /* Collaboration form: builds an email to Sadik with the answers */
   var form = $("#collab-form"), sent = $("#sent"), lastBody = "";
