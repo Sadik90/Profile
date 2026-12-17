@@ -99,6 +99,7 @@ html[data-mode=dark] .btn-primary:hover{color:#07182e}
 .stats div{background:var(--surface);padding:24px}
 .stats b{display:block;font-size:2.1rem;font-weight:800;letter-spacing:-.03em}
 .stats span{color:var(--muted);font-size:.9rem}
+.stats small{display:block;margin-top:8px;color:var(--muted);font-size:.8rem;line-height:1.45}
 @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
 .trust{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:40px;color:var(--muted);font-size:14px}
 .trust strong{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
@@ -394,10 +395,10 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
       </aside>
     </div>
     <div class="stats" role="list">
-      <div role="listitem"><b id="stat-years">5+</b><span>Years of research</span></div>
-      <div role="listitem"><b>5</b><span>Publications &amp; preprints</span></div>
-      <div role="listitem"><b>10</b><span>Ambassadorial roles</span></div>
-      <div role="listitem"><b>15K+</b><span>Social followers</span></div>
+      <div role="listitem"><b>10+</b><span>Years of research experience</span></div>
+      <div role="listitem"><b>8+</b><span>Publications</span><small>With 3 wet-lab successes against pathogenic MRSA strains</small></div>
+      <div role="listitem"><b>100+</b><span>Ambassadorial roles</span><small>With national and international affiliates, such as <a href="https://www.do-you-mind.com/" target="_blank" rel="noopener">Do You Mind (Erasmus+)</a></small></div>
+      <div role="listitem"><b>30K+</b><span>Social followers</span></div>
     </div>
     <p class="trust"><strong>Affiliations</strong><span>JUYOUNG BIO Corp.</span><span>Jeonbuk National University</span><span>Kasetsart University EEC AI Innovation Lab</span><span>PRONI Center (Erasmus+)</span><span>K-Influencer Academy</span><span>Fair Action Nepal</span></p>
   </div>
@@ -656,10 +657,9 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
   var root = document.documentElement;
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 
-  /* Year and years of research */
+  /* Footer year */
   var YEAR = new Date().getFullYear();
   $("#year").textContent = YEAR;
-  $("#stat-years").textContent = Math.max(1, YEAR - 2021) + "+";
 
   /* Dark / light mode, shared with posts/ pages through localStorage "site-mode" */
   var themeBtn = $("#theme-btn");
