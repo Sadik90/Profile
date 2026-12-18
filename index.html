@@ -90,6 +90,7 @@ html[data-mode=dark] .btn-primary:hover{color:#07182e}
 .badges li{font-size:13px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
 .hero-awards{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
 .hero-awards .hero-award{margin-bottom:0}
+@media (min-width:980px){.hero-awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.hero-awards .hero-award{display:flex}}
 .hero-award{display:inline-flex;align-items:center;gap:14px;max-width:100%;margin-bottom:24px;padding:10px 20px 10px 10px;border-radius:16px;background:var(--surface);border:1px solid color-mix(in srgb,#c9a227 55%,var(--line));box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
 .hero-award:hover{transform:translateY(-1px);border-color:#c9a227}
 .hero-award img{width:46px;height:60px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none}
