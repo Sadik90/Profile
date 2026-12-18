@@ -88,6 +88,8 @@ html[data-mode=dark] .btn-primary:hover{color:#07182e}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
 .badges li{font-size:13px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.hero-awards{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.hero-awards .hero-award{margin-bottom:0}
 .hero-award{display:inline-flex;align-items:center;gap:14px;max-width:100%;margin-bottom:24px;padding:10px 20px 10px 10px;border-radius:16px;background:var(--surface);border:1px solid color-mix(in srgb,#c9a227 55%,var(--line));box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
 .hero-award:hover{transform:translateY(-1px);border-color:#c9a227}
 .hero-award img{width:46px;height:60px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none}
@@ -97,6 +99,9 @@ html[data-mode=dark] .ha-kicker{color:#e6c35c}
 .hero-award strong{font-size:1.02rem;line-height:1.3;font-weight:700}
 .ha-org{font-size:.88rem;line-height:1.35;color:var(--muted)}
 #research-excellence{scroll-margin-top:88px}
+.ha-icon{display:grid;place-items:center;width:46px;height:60px;border-radius:6px;background:var(--soft);font-size:24px;flex:none}
+.recent-note{padding:22px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);box-shadow:var(--shadow);margin-bottom:24px;scroll-margin-top:88px}
+.recent-note h3{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:800;margin-top:10px}
 .profile-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:var(--shadow)}
 .profile-card img{border-radius:18px;width:100%;aspect-ratio:1/1;object-fit:cover}
 .profile-card .pc-body{padding:16px 8px 6px}
@@ -388,7 +393,10 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <a class="hero-award" href="#research-excellence"><img src="assets/img/research-excellence-720.webp" width="720" height="942" alt="" decoding="async"><span class="ha-text"><span class="ha-kicker"><span aria-hidden="true">🏅</span> Award · 2026</span><strong>Jeonbuk Presidential Research Excellence Award</strong><span class="ha-org">Jeonbuk National University, Jeonju, South Korea</span></span></a>
+        <div class="hero-awards">
+          <a class="hero-award" href="#research-excellence"><img src="assets/img/research-excellence-720.webp" width="720" height="942" alt="" decoding="async"><span class="ha-text"><span class="ha-kicker"><span aria-hidden="true">🏅</span> Award · 2026</span><strong>Jeonbuk Presidential Research Excellence Award</strong><span class="ha-org">Jeonbuk National University, Jeonju, South Korea</span></span></a>
+          <a class="hero-award ha-recent" href="#recent-creator"><span class="ha-icon" aria-hidden="true">🌟</span><span class="ha-text"><span class="ha-kicker">Recent achievement · December 2026</span><strong>Outstanding Creator/Influencer in South Korea</strong></span></a>
+        </div>
         <p class="eyebrow">Senior Researcher · PhD, Jeonbuk National University</p>
         <h1>AI and bioinformatics for <em>real-world biomedical discovery</em></h1>
         <p class="lead">Senior Researcher at <strong>JUYOUNG BIO Corp.</strong>, working in <strong>AI</strong>, <strong>bioinformatics</strong>, and <strong>molecular dynamics simulation</strong>. Focused on AI-driven scientific discovery, anticancer and antimicrobial peptide design, and open science platforms for real-world biomedical challenges.</p>
@@ -598,6 +606,9 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
 <section class="section alt" id="awards">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Recognition</p><h2>Awards &amp; certificates</h2></div>
+    <div class="recent-note" id="recent-creator">
+      <p class="eyebrow"><span class="badge-new">Recent achievement</span> December 2026</p><h3>Outstanding Creator/Influencer in South Korea</h3>
+    </div>
     <div class="feature recent" id="recent-achievement">
       <figure class="shot"><a href="assets/img/jbica-completion-1600.webp" data-zoom><img src="assets/img/jbica-completion-720.webp" width="720" height="1025" alt="JBICA certificate of completion for the 2026 International Student Leaders group, awarded to Sadik Bhattarai" loading="lazy" decoding="async"></a><figcaption>Certificate of completion, December 2026</figcaption></figure>
       <div><p class="eyebrow"><span class="badge-new">Recent achievement</span> December 2026</p><h3>JBICA International Student Leaders 2026: Certificate of Completion</h3><p class="muted" style="margin-top:10px">Jeonbuk International Cooperation Agency (JBICA), Jeonju, South Korea · June 1 – December 11, 2026</p><p style="margin-top:14px">Awarded for serving as a member of JBICA's 2026 International Student Leaders group, helping promote Jeonbuk's policies and support programs for international students and gathering feedback from students across the province.</p><p class="thanks">Thank you so much JBICA!!<br><span lang="ko">전북국제협력진흥원(JBICA)에 진심으로 감사드립니다!!</span></p><a class="btn btn-ghost" href="https://jbica.kr/en/" target="_blank" rel="noopener">Visit JBICA <span class="arrow" aria-hidden="true">→</span></a></div>
