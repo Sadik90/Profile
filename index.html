@@ -337,6 +337,15 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
 @keyframes bk-grow{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @keyframes bk-strip{to{transform:translateX(-20px)}}
 @keyframes bk-skirt{0%,100%{transform:skewX(-3deg)}50%{transform:skewX(3deg)}}
+
+/* References */
+#references{border-top:1px solid var(--line)}
+.ref .meta{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ref h3{margin-top:12px}
+.ref .org{font-size:.92rem;color:var(--muted);margin-top:6px}
+.ref .org + .org{margin-top:2px}
+.ref-mail{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ref-addr{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-size:.92rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sadik Bhattarai","honorificPrefix":"Dr.","jobTitle":"Senior Researcher","worksFor":{"@type":"Organization","name":"JUYOUNG BIO Corp."},"alumniOf":"Jeonbuk National University","url":"https://sadik90.github.io/Profile/","image":"https://sadik90.github.io/Profile/assets/img/profile-share.jpg","sameAs":["https://github.com/Sadik90","https://www.linkedin.com/in/sadikbhattarai","https://www.youtube.com/@peace4735","https://www.instagram.com/protein_engineer/"],"knowsAbout":["Artificial intelligence","Bioinformatics","Molecular dynamics simulation","Peptide design"]}</script>
@@ -354,6 +363,7 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
       <li><a href="#about">About</a></li>
       <li><a href="#media">Media</a></li>
       <li><a href="#awards">Recognition</a></li>
+      <li><a href="#references">References</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">🌙</button>
@@ -589,6 +599,13 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
   </div>
 </section>
 
+<section class="section" id="references">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Referees</p><h2>References</h2></div>
+    <div class="grid g3 refs"><article class="card ref"><p class="meta">Professor</p><h3>Prof. Kil To Chong</h3><p class="org">Department of Electronics and Information Engineering</p><p class="org">Jeonbuk National University, South Korea</p><p class="ref-mail"><a class="ref-addr" data-u="kitchong" data-d="jbnu.ac.kr" href="#references">kitchong [at] jbnu [dot] ac [dot] kr</a><button class="btn btn-ghost btn-sm ref-copy" type="button" aria-label="Copy email address of Prof. Kil To Chong">Copy</button></p></article><article class="card ref"><p class="meta">Assistant Professor</p><h3>Dr. Hilal Tayara</h3><p class="org">International School of Engineering</p><p class="org">Jeonbuk National University, South Korea</p><p class="ref-mail"><a class="ref-addr" data-u="hilaltayara" data-d="jbnu.ac.kr" href="#references">hilaltayara [at] jbnu [dot] ac [dot] kr</a><button class="btn btn-ghost btn-sm ref-copy" type="button" aria-label="Copy email address of Dr. Hilal Tayara">Copy</button></p></article><article class="card ref"><p class="meta">Data Scientist</p><h3>Dr. Mapopa Chipofya</h3><p class="org">Harvard Medical School, Boston, USA</p><p class="ref-mail"><a class="ref-addr" data-u="mchipofya" data-d="bwh.harvard.edu" href="#references">mchipofya [at] bwh [dot] harvard [dot] edu</a><button class="btn btn-ghost btn-sm ref-copy" type="button" aria-label="Copy email address of Dr. Mapopa Chipofya">Copy</button></p></article></div>
+  </div>
+</section>
+
 <section class="section" id="contact">
   <div class="wrap contact-grid">
     <div>
@@ -638,7 +655,7 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
   <div class="wrap">
     <div class="foot">
       <div><b>Sadik Bhattarai</b><p>AI, bioinformatics and molecular simulation for peptide and drug discovery. Based in Jeonju, South Korea.</p></div>
-      <ul><li><a href="#services">Services</a></li><li><a href="#book">Book a service</a></li><li><a href="#work">Research</a></li><li><a href="posts/index.html">Trending Tweets</a></li><li><a href="cover-letter.html">Cover letter</a></li><li><a href="#contact">Collaborate</a></li></ul>
+      <ul><li><a href="#services">Services</a></li><li><a href="#book">Book a service</a></li><li><a href="#work">Research</a></li><li><a href="posts/index.html">Trending Tweets</a></li><li><a href="cover-letter.html">Cover letter</a></li><li><a href="#references">References</a></li><li><a href="#contact">Collaborate</a></li></ul>
       <ul><li><a href="https://github.com/Sadik90" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/sadikbhattarai" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/@peace4735" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/protein_engineer/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://podcasters.spotify.com/pod/show/sadik-bhattarai/" target="_blank" rel="noopener">Podcast</a></li></ul>
     </div>
     <p class="foot-base">© <span id="year">2026</span> Sadik Bhattarai · AI &amp; Bioinformatics · South Korea</p>
@@ -812,6 +829,12 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
     else done(false);
   }
   $("#copy-email").addEventListener("click", function (e) { copy(EMAIL, e.currentTarget); });
+  document.querySelectorAll(".ref-addr").forEach(function (a) {
+    var addr = [a.getAttribute("data-u"), a.getAttribute("data-d")].join("@");
+    a.textContent = addr; a.href = "mailto:" + addr;
+    var b = a.parentNode.querySelector(".ref-copy");
+    if (b) b.addEventListener("click", function (e) { copy(addr, e.currentTarget); });
+  });
 
   /* Book a service pictures: pause their motion while a card is off screen */
   var arts = $$("#book .bk-art");
