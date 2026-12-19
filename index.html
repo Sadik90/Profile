@@ -90,7 +90,8 @@ html[data-mode=dark] .btn-primary:hover{color:#07182e}
 .badges li{font-size:13px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
 .hero-awards{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
 .hero-awards .hero-award{margin-bottom:0}
-@media (min-width:980px){.hero-awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.hero-awards .hero-award{display:flex}}
+@media (min-width:980px){.hero-awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero-awards .hero-award{display:flex}}
+@media (min-width:1100px){.hero-awards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .hero-award{display:inline-flex;align-items:center;gap:14px;max-width:100%;margin-bottom:24px;padding:10px 20px 10px 10px;border-radius:16px;background:var(--surface);border:1px solid color-mix(in srgb,#c9a227 55%,var(--line));box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
 .hero-award:hover{transform:translateY(-1px);border-color:#c9a227}
 .hero-award img{width:46px;height:60px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none}
@@ -408,6 +409,8 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
         <a class="hero-award" href="#research-excellence"><img src="assets/img/research-excellence-720.webp" width="720" height="942" alt="" decoding="async"><span class="ha-text"><span class="ha-kicker"><span aria-hidden="true">🏅</span> Award · 2026</span><strong>Jeonbuk Presidential Research Excellence Award</strong><span class="ha-org">Jeonbuk National University, Jeonju, South Korea</span></span></a>
         <a class="hero-award ha-recent" href="#recent-creator"><span class="ha-icon" aria-hidden="true">🌟</span><span class="ha-text"><span class="ha-kicker">Recent achievement · December 2026</span><strong>Outstanding Creator/Influencer in South Korea</strong></span></a>
         <div class="hero-award ha-honor"><span class="ha-icon" aria-hidden="true">🎖️</span><span class="ha-text"><strong>Outstanding Honorary Ambassador in Korea</strong></span></div>
+        <!-- Added 2026-12-19 on Lee's message; title as Lee wrote it; image is the Jeonju Friends 2026 certificate from the Mayor of Jeonju -->
+        <a class="hero-award" href="assets/img/jeonju-friends-2026-1600.webp" data-zoom aria-label="Jeonju Mayor Award Winner 2026, view certificate"><img src="assets/img/jeonju-friends-2026-720.webp" width="720" height="862" alt="" decoding="async"><span class="ha-text"><strong>Jeonju Mayor Award Winner 2026</strong></span></a>
       </div>
     <section class="hero-highlight" aria-labelledby="hw-title">
       <a class="hw-card" href="posts/stool-bacteria-gut-infections-2026.html">
