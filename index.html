@@ -124,7 +124,7 @@ html[data-mode=dark] .hero-award.ha-coral{--ha:#ff8a5c;--ha-ink:#ffb497;--ha-bg:
 .hero-awards>.hero-award:nth-child(4){animation-delay:.36s,4.2s}
 @keyframes ha-pop-in{0%{opacity:0;scale:.6}60%{opacity:1;scale:1.07}80%{scale:.97}100%{opacity:1;scale:1}}
 @keyframes ha-pulse{0%,76%,100%{scale:1}84%{scale:1.045;box-shadow:0 0 0 4px color-mix(in srgb,var(--ha) 25%,transparent),var(--shadow)}92%{scale:.985}}
-@media (max-width:979px){@keyframes ha-pulse{0%,76%,100%{scale:1}84%{scale:1.025;box-shadow:0 0 0 3px color-mix(in srgb,var(--ha) 25%,transparent),var(--shadow)}92%{scale:.99}}}
+@media (max-width:979px){@keyframes ha-pop-in{0%{opacity:0;scale:.85}60%{opacity:1;scale:1.025}80%{scale:.99}100%{opacity:1;scale:1}}@keyframes ha-pulse{0%,76%,100%{scale:1}84%{scale:1.025;box-shadow:0 0 0 3px color-mix(in srgb,var(--ha) 25%,transparent),var(--shadow)}92%{scale:.99}}}
 @media (prefers-reduced-motion:reduce){.hero-awards .hero-award{animation:none!important;opacity:1;scale:1}}
 .hero-highlight{margin:0 0 26px}
 .hw-card{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:16px;background:var(--soft);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-left:4px solid var(--accent);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
