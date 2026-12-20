@@ -404,6 +404,83 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
 .logo{flex:none}
 .brand{flex:none}.brand b,.brand small{white-space:nowrap}
 @media (min-width:1181px) and (max-width:1440px){.nav{gap:14px}.nav-links{gap:12px}.nav-links a{font-size:14px}}
+
+/* Antibiotic resistance section (#amr), added 2026-12-20 — markup in redesign-src/amr_section.py */
+.amr{--amr-teal:#1A8F7A;--amr-coral:#C2410C;--amr-soft:color-mix(in srgb,var(--accent) 9%,var(--bg));background:linear-gradient(180deg,var(--bg),var(--amr-soft) 55%,var(--bg))}
+html[data-mode=dark] .amr{--amr-teal:#5FD3BC;--amr-coral:#F2A65A}
+.amr .sec-head{max-width:820px}
+.amr-lead{margin:0 0 28px}
+.amr-art{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 24px 48px -28px rgba(11,37,69,.75)}
+.amr-lead figcaption,.amr-fig figcaption{margin-top:10px;font-size:.84rem;color:var(--muted)}
+.amr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 36px}
+.amr-stats>div{position:relative;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--amr-coral);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.amr-stats>div:nth-child(2){border-top-color:var(--accent)}.amr-stats>div:nth-child(3){border-top-color:#9b2c2c}.amr-stats>div:nth-child(4){border-top-color:var(--amr-teal)}
+html[data-mode=dark] .amr-stats>div:nth-child(3){border-top-color:#F2715A}
+.amr-stats b{display:block;font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.amr-stats span{display:block;margin-top:6px;font-size:.9rem;color:var(--muted);line-height:1.45}
+.amr-stats .amr-ref{position:absolute;top:10px;right:12px}
+.amr-ref{font:600 11px var(--mono);text-decoration:none;color:var(--accent);vertical-align:super}
+.amr-ref:hover{text-decoration:underline}
+.amr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:start;margin-bottom:40px}
+.amr-text p{margin:0 0 16px;color:var(--muted)}
+.amr-text .amr-mine{color:var(--ink);font-weight:600;border-left:4px solid var(--amr-teal);padding-left:14px}
+.amr-fig{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.amr-fig a{display:block;border-radius:10px;overflow:hidden;background:#f7fcf8}
+.amr-fig img{display:block;width:100%;height:auto}
+.amr-views{border:1px solid var(--line);border-radius:24px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.amr-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.amr-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:600 .88rem var(--font);cursor:pointer}
+.amr-tabs button code{font:600 12px var(--mono);color:var(--accent)}
+.amr-tabs button:hover{border-color:var(--accent);color:var(--accent)}
+.amr-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.amr-tabs button[aria-selected=true] code{color:inherit;opacity:.8}
+.amr-panel{padding:22px 22px 26px}
+.amr-panel[hidden]{display:none}
+.amr-h{margin:0 0 18px;font-size:1.2rem;font-weight:750}
+.amr-mm-root{display:block;width:fit-content;max-width:100%;margin:0 auto;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-align:center}
+.amr-mm-stem{width:2px;height:20px;margin:0 auto;background:var(--accent)}
+.amr-mm{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:20px}
+.amr-mm::before{content:"";position:absolute;top:0;left:calc((100% - 48px)/8);right:calc((100% - 48px)/8);border-top:2px solid var(--accent)}
+.amr-mm-b{position:relative;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--c,var(--accent))}
+.amr-mm-b::before{content:"";position:absolute;top:-24px;left:50%;height:20px;border-left:2px solid var(--accent)}
+.amr-mm-b strong{display:block;font-size:.95rem;margin-bottom:8px;color:var(--c,var(--accent))}
+.amr-mm-b ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.amr-mm-b li{position:relative;font-size:.86rem;line-height:1.45;margin:0 0 8px;color:var(--ink)}
+.amr-mm-b li::before{content:"";position:absolute;left:-14px;top:.7em;width:10px;border-top:2px solid var(--line)}
+.amr-mm-b.gap{border-style:dashed;border-top-style:solid}
+.amr-explode{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);gap:26px 36px}
+.amr-ex-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.amr-ex-lines line{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:4 4;vector-effect:non-scaling-stroke;opacity:.55}
+.amr-ex-core{grid-column:2;grid-row:1/4;align-self:center;position:relative;z-index:1;padding:20px 16px;border-radius:20px;border:2px solid var(--amr-coral);background:var(--amr-soft);color:var(--ink);text-align:center;cursor:pointer;font:inherit}
+.amr-ex-core span{display:block;font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--amr-coral)}
+.amr-ex-core strong{display:block;margin:6px 0 4px;font-size:1.08rem;line-height:1.25}
+.amr-ex-core em{font-style:normal;font-size:.8rem;color:var(--muted)}
+.amr-ex-part{position:relative;z-index:1;padding:14px 14px 13px;border:1px dashed color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:16px;background:var(--bg);box-shadow:0 14px 24px -20px rgba(11,37,69,.7);transform:translate(calc(var(--dx)*10px),calc(var(--dy)*8px)) rotate(var(--rot,0deg));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.amr-ex-part i{position:absolute;top:-11px;left:13px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--amr-coral);color:#fff;font:700 11px var(--mono);font-style:normal}
+.amr-ex-part b{display:block;font-size:.95rem;margin-bottom:3px}
+.amr-ex-part p{margin:0;font-size:.85rem;line-height:1.45;color:var(--muted)}
+.amr-explode.assembled .amr-ex-part{transform:none}
+.amr-hint{font-size:.8rem;color:var(--muted);margin:14px 0 0}
+.amr-src{margin:24px 0 0;padding-left:22px;font-size:.8rem;color:var(--muted)}
+.amr-src li{margin-bottom:4px;scroll-margin-top:90px}
+.amr-src li:target{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .amr-art .amr-pulse{transform-box:fill-box;transform-origin:center;animation:amr-pulse 2.6s ease-out infinite}
+  .amr-art .amr-arc{stroke-dashoffset:0;animation:amr-dash 6s linear infinite}
+}
+@keyframes amr-pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes amr-dash{to{stroke-dashoffset:-60}}
+@media (max-width:980px){.amr-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.amr-grid{grid-template-columns:minmax(0,1fr)}.amr-mm{grid-template-columns:repeat(2,minmax(0,1fr))}.amr-mm::before{left:calc((100% - 16px)/4);right:calc((100% - 16px)/4)}.amr-mm-b:nth-child(n+3)::before{display:none}}
+@media (max-width:640px){
+  .amr-explode{grid-template-columns:minmax(0,1fr);gap:18px}
+  .amr-ex-lines{display:none}
+  .amr-ex-core{grid-column:1;grid-row:auto}
+  .amr-ex-part{grid-column:1!important;grid-row:auto!important;margin-left:20px;transform:none}
+  .amr-ex-part::before{content:"";position:absolute;left:-20px;top:-20px;bottom:50%;width:16px;border-left:1.5px dashed var(--accent);border-bottom:1.5px dashed var(--accent);opacity:.6}
+  .amr-panel{padding:18px 14px 20px}
+  .amr-tabs{padding:12px 14px}
+}
+@media (max-width:460px){.amr-stats{grid-template-columns:minmax(0,1fr)}.amr-mm{grid-template-columns:minmax(0,1fr)}.amr-mm::before,.amr-mm-b::before{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sadik Bhattarai","honorificPrefix":"Dr.","jobTitle":"Senior Researcher","worksFor":{"@type":"Organization","name":"JUYOUNG BIO Corp."},"alumniOf":"Jeonbuk National University","url":"https://sadik90.github.io/Profile/","image":"https://sadik90.github.io/Profile/assets/img/profile-share.jpg","sameAs":["https://github.com/Sadik90","https://www.linkedin.com/in/sadikbhattarai","https://www.youtube.com/@peace4735","https://www.instagram.com/protein_engineer/"],"knowsAbout":["Artificial intelligence","Bioinformatics","Molecular dynamics simulation","Peptide design"]}</script>
@@ -490,6 +567,47 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
     <p class="trust"><strong>Affiliations</strong><span>JUYOUNG BIO Corp.</span><span>Jeonbuk National University</span><span>Kasetsart University EEC AI Innovation Lab</span><span>PRONI Center (Erasmus+)</span><span>K-Influencer Academy</span><span>Fair Action Nepal</span></p>
   </div>
 </section>
+
+<!-- Antibiotic resistance section, added 2026-12-20 on Lee's message (amr_section.py) -->
+<section class="section amr" id="amr" aria-labelledby="amr-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Antibiotic resistance · Why now</p>
+      <h2 id="amr-title">Why Antibiotic Resistance need selective attention Now?</h2>
+      <p>Every antibiotic we rely on has met bacteria that shrug it off. Here is why that deserves focused attention today, not someday.</p>
+    </div>
+    <figure class="amr-lead"><svg class="amr-art" viewBox="0 0 1200 430" role="img" aria-labelledby="amr-art-t amr-art-d"><title id="amr-art-t">The resistance gap</title><desc id="amr-art-d">Capsules mark new antibiotics along a timeline from 1930 to today. Dashed arcs lead from each one to a bacterium below the line, showing how soon resistance appeared. On the right, a glowing cluster of resistant bacteria marks today.</desc><defs><linearGradient id="amr-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2545"/><stop offset=".6" stop-color="#0d3b66"/><stop offset="1" stop-color="#0b5c94"/></linearGradient><linearGradient id="amr-cap" x1="0" y1="0" x2="1" y2="0"><stop offset=".5" stop-color="#5FD3BC"/><stop offset=".5" stop-color="#eef4fb"/></linearGradient><radialGradient id="amr-glow"><stop offset="0" stop-color="#F2715A" stop-opacity=".55"/><stop offset="1" stop-color="#F2715A" stop-opacity="0"/></radialGradient><pattern id="amr-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#87ceeb" opacity=".16"/></pattern><g id="amr-bug"><path d="M-17 -4 l-8 -6 M-17 4 l-8 6 M17 -4 l8 -6 M17 4 l8 6" stroke="#F2715A" stroke-width="2" stroke-linecap="round"/><rect x="-17" y="-9" width="34" height="18" rx="9" fill="#F2715A"/><circle cx="-7" cy="-1" r="2.4" fill="#0b2545" opacity=".45"/><circle cx="3" cy="2" r="2" fill="#0b2545" opacity=".45"/><circle cx="10" cy="-2" r="1.6" fill="#0b2545" opacity=".45"/></g><g id="amr-pill"><rect x="-21" y="-9" width="42" height="18" rx="9" fill="url(#amr-cap)" stroke="#5FD3BC" stroke-width="1.5"/></g></defs><rect width="1200" height="430" rx="28" fill="url(#amr-bg)"/><rect width="1200" height="430" rx="28" fill="url(#amr-dots)"/><g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#cfe6f7"><use href="#amr-pill" transform="translate(70 44) scale(.8)"/><text x="94" y="49">New antibiotic in use</text><use href="#amr-bug" transform="translate(330 44) scale(.8)"/><text x="358" y="49">Resistance reported</text><path d="M560 44 h46" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5"/><text x="616" y="49">Time until resistance</text></g><path d="M70 232 H1130" stroke="#eef4fb" stroke-opacity=".55" stroke-width="2"/><path d="M90.0 226 v12" stroke="#eef4fb" stroke-opacity=".55" stroke-width="2"/><text x="90.0" y="260" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#a9c7e2">1930</text><path d="M192.0 226 v12" stroke="#eef4fb" stroke-opacity=".55" stroke-width="2"/><text x="192.0" y="260" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#a9c7e2">1940</text><path d="M294.0 226 v12" stroke="#eef4fb" stroke-opacity=".55" stroke-width="2"/><text x="294.0" y="260" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#a9c7e2">1950</text><path d="M396.0 226 v12" stroke="#eef4fb" stroke-opacity=".55" stroke-width="2"/><text x="396.0" y="260" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#a9c7e2">1960</text><path d="M498.0 226 v12" stroke="#eef4fb" stroke-opacity=".55" stroke-width="2"/><text x="498.0" y="260" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#a9c7e2">1970</text><path d="M600.0 226 v12" stroke="#eef4fb" stroke-opacity=".55" stroke-width="2"/><text x="600.0" y="260" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#a9c7e2">1980</text><path d="M702.0 226 v12" stroke="#eef4fb" stroke-opacity=".55" stroke-width="2"/><text x="702.0" y="260" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#a9c7e2">1990</text><path d="M804.0 226 v12" stroke="#eef4fb" stroke-opacity=".55" stroke-width="2"/><text x="804.0" y="260" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#a9c7e2">2000</text><path d="M906.0 226 v12" stroke="#eef4fb" stroke-opacity=".55" stroke-width="2"/><text x="906.0" y="260" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#a9c7e2">2010</text><path class="amr-arc" d="M151.2 236 Q192.0 304.56 232.8 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M151.2 232 V171" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:0" transform="translate(151.2 162) rotate(14)"/><path d="M232.8 232 V286" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:0" transform="translate(232.8 296) scale(.82)"/><path class="amr-arc" d="M222.6 236 Q243.0 290.28 263.4 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M222.6 232 V121" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:1" transform="translate(222.6 112) rotate(-18)"/><path d="M263.4 232 V324" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:1" transform="translate(263.4 334) scale(.82)"/><path class="amr-arc" d="M232.8 236 Q309.3 329.55 385.8 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M232.8 232 V76" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:2" transform="translate(232.8 67) rotate(14)"/><path d="M385.8 232 V286" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:2" transform="translate(385.8 296) scale(.82)"/><path class="amr-arc" d="M263.4 236 Q324.6 318.84000000000003 385.8 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M263.4 232 V146" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:3" transform="translate(263.4 137) rotate(-18)"/><path d="M385.8 232 V324" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:3" transform="translate(385.8 334) scale(.82)"/><path class="amr-arc" d="M273.6 236 Q299.1 293.85 324.6 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M273.6 232 V101" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:4" transform="translate(273.6 92) rotate(14)"/><path d="M324.6 232 V286" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:4" transform="translate(324.6 296) scale(.82)"/><path class="amr-arc" d="M314.4 236 Q498.0 404.52 681.6 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M314.4 232 V166" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:5" transform="translate(314.4 157) rotate(-18)"/><path d="M681.6 232 V286" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:5" transform="translate(681.6 296) scale(.82)"/><path class="amr-arc" d="M355.2 236 Q518.4 390.24 681.6 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M355.2 232 V126" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:6" transform="translate(355.2 117) rotate(14)"/><path d="M681.6 232 V324" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:6" transform="translate(681.6 334) scale(.82)"/><path class="amr-arc" d="M396.0 236 Q401.1 279.57 406.2 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M396.0 232 V81" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:7" transform="translate(396.0 72) rotate(-18)"/><path d="M406.2 232 V362" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:7" transform="translate(406.2 372) scale(.82)"/><path class="amr-arc" d="M406.2 236 Q467.4 318.84000000000003 528.6 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M406.2 232 V151" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:8" transform="translate(406.2 142) rotate(14)"/><path d="M528.6 232 V286" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:8" transform="translate(528.6 296) scale(.82)"/><path class="amr-arc" d="M436.8 236 Q462.3 293.85 487.8 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M436.8 232 V106" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:9" transform="translate(436.8 97) rotate(-18)"/><path d="M487.8 232 V324" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:9" transform="translate(487.8 334) scale(.82)"/><path class="amr-arc" d="M804.0 236 Q809.1 279.57 814.2 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M804.0 232 V171" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:10" transform="translate(804.0 162) rotate(14)"/><path d="M814.2 232 V286" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:10" transform="translate(814.2 296) scale(.82)"/><path class="amr-arc" d="M834.6 236 Q839.7 279.57 844.8 236" fill="none" stroke="#F2A65A" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/><path d="M834.6 232 V136" stroke="#5FD3BC" stroke-width="2" opacity=".8"/><use href="#amr-pill" class="amr-pill" style="--i:11" transform="translate(834.6 127) rotate(-18)"/><path d="M844.8 232 V324" stroke="#F2715A" stroke-width="1.6" opacity=".65"/><use href="#amr-bug" class="amr-bug" style="--i:11" transform="translate(844.8 334) scale(.82)"/><circle cx="1059.0" cy="232" r="78" fill="url(#amr-glow)"/><circle class="amr-pulse" cx="1059.0" cy="232" r="40" fill="none" stroke="#F2715A" stroke-width="2"/><use href="#amr-bug" transform="translate(1045.0 216) rotate(-20)"/><use href="#amr-bug" transform="translate(1077.0 238) rotate(25) scale(.9)"/><use href="#amr-bug" transform="translate(1051.0 254) rotate(8) scale(.8)"/><text x="1059.0" y="170" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="800" font-size="20" fill="#ffd7cc">Now</text><use href="#amr-pill" transform="translate(870 78) scale(1)" opacity="1.00"/><use href="#amr-pill" transform="translate(924 78) scale(0.8)" opacity="0.84"/><use href="#amr-pill" transform="translate(978 78) scale(0.62)" opacity="0.68"/><use href="#amr-pill" transform="translate(1032 78) scale(0.46)" opacity="0.52"/><use href="#amr-pill" transform="translate(1086 78) scale(0.32)" opacity="0.36"/><text x="980" y="116" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#a9c7e2">fewer new drugs in the pipeline</text></svg><figcaption>The resistance gap: an original illustration for this site. Positions roughly follow the timeline figure below.</figcaption></figure>
+    <div class="amr-stats" role="list"><div role="listitem"><b>1 in 6</b><span>lab-confirmed bacterial infections resisted antibiotics in 2023</span><a class="amr-ref" href="#amr-src-glass" aria-label="Source 1">[1]</a></div><div role="listitem"><b>4.7M+</b><span>deaths linked to bacterial resistance in 2021</span><a class="amr-ref" href="#amr-src-fact" aria-label="Source 2">[2]</a></div><div role="listitem"><b>39M+</b><span>deaths forecast to be caused directly by resistance, 2025–2050</span><a class="amr-ref" href="#amr-src-gram" aria-label="Source 3">[3]</a></div><div role="listitem"><b>90</b><span>antibacterials in clinical trials in 2025, down from 97 in 2023</span><a class="amr-ref" href="#amr-src-pipe" aria-label="Source 4">[4]</a></div></div>
+    <div class="amr-grid">
+      <div class="amr-text">
+        <p>Look at the timeline. Every antibiotic followed the same pattern: doctors began using it, and resistant bacteria were reported later, often within a few years. Penicillin, methicillin, linezolid and daptomycin all lost ground fast. This isn't a failure of any one drug. It's evolution, and every unneeded dose gives it more chances.</p>
+        <p>What has changed is the scale. In WHO's latest global data, one in six lab-confirmed bacterial infections in 2023 resisted antibiotic treatment, and resistance grew in more than 40% of the bug-drug pairs WHO tracks between 2018 and 2023 <a class="amr-ref" href="#amr-src-glass" aria-label="Source 1">[1]</a>. Bacterial resistance was linked to more than 4.7 million deaths in 2021 <a class="amr-ref" href="#amr-src-fact" aria-label="Source 2">[2]</a>, and the GRAM study in The Lancet forecasts more than 39 million deaths caused directly by it between 2025 and 2050 <a class="amr-ref" href="#amr-src-gram" aria-label="Source 3">[3]</a>.</p>
+        <p>Meanwhile the supply of new drugs is shrinking. WHO counted 90 antibacterials in clinical trials in 2025, down from 97 in 2023. Only 15 are truly new kinds, and just 5 work against a bacterium WHO calls critical <a class="amr-ref" href="#amr-src-pipe" aria-label="Source 4">[4]</a>. That is why resistance needs selective attention now: protect the drugs we have, and aim new research at the most dangerous bacteria.</p>
+        <p class="amr-mine">That is also the focus of my own work. I use AI to design antimicrobial peptides, and three of them have worked in the lab against pathogenic MRSA strains.</p>
+      </div>
+      <figure class="amr-fig">
+        <a href="assets/img/amr-timeline-1056.webp" data-zoom><img src="assets/img/amr-timeline-720.webp" width="720" height="368" alt="Timeline from 1930 to 2005. Above the line, the year each antibiotic was first used: sulfonamides, penicillin, streptomycin, chloramphenicol, tetracycline, erythromycin, vancomycin, methicillin, ampicillin, cephalosporins, linezolid and daptomycin. Below the line, the year resistance to each was observed, mostly a few years later; vancomycin and erythromycin resistance came in the late 1980s." loading="lazy" decoding="async"></a>
+        <figcaption><b>Year of antibiotic deployment (above) and year resistance was observed (below).</b> Figure from Clatworthy, Pierson &amp; Hung, “Targeting virulence: a new paradigm for antimicrobial therapy”, <i>Nature Chemical Biology</i> 3, 541 (2007) <a class="amr-ref" href="#amr-src-hung" aria-label="Source 5">[5]</a>. Tap to enlarge.</figcaption>
+      </figure>
+    </div>
+    <div class="amr-views" data-amr>
+      <div class="amr-tabs" role="tablist" aria-label="Two views of this topic">
+        <button type="button" role="tab" id="amr-tab-mm" aria-controls="amr-mindmap" aria-selected="true"><code>/mindmap</code> Mind map</button>
+        <button type="button" role="tab" id="amr-tab-ex" aria-controls="amr-explodeview" aria-selected="false" tabindex="-1"><code>/explodeview</code> Exploded view</button>
+      </div>
+      <div class="amr-panel" role="tabpanel" id="amr-mindmap" aria-labelledby="amr-tab-mm">
+        <h3 class="amr-h">The whole topic on one map</h3>
+        <span class="amr-mm-root">Antibiotic resistance: why now</span><div class="amr-mm-stem"></div><div class="amr-mm"><div class="amr-mm-b" style="--c:var(--amr-teal)"><strong>How antibiotics work</strong><ul><li>Block DNA or RNA copying: ciprofloxacin</li><li>Block protein making: streptomycin, tetracyclines, linezolid</li><li>Break cell-wall building: penicillin, vancomycin, methicillin</li><li>Block folate making: sulfonamides</li></ul></div><div class="amr-mm-b" style="--c:var(--accent)"><strong>How fast resistance came</strong><ul><li>Every drug on the timeline met resistance</li><li>Many within a few years of first use</li><li>Vancomycin and erythromycin held out longest, about 30 years</li><li>Linezolid and daptomycin lasted only a few years</li></ul></div><div class="amr-mm-b" style="--c:var(--amr-coral)"><strong>The toll now</strong><ul><li>1 in 6 infections resistant (2023)</li><li>1 in 3 in South-East Asia and the Eastern Mediterranean</li><li>4.7M+ deaths linked to it in 2021</li><li>39M+ direct deaths forecast to 2050</li></ul></div><div class="amr-mm-b gap" style="--c:var(--muted)"><strong>Where to focus</strong><ul><li>Use antibiotics only when they are needed</li><li>Aim research at WHO&#x27;s critical bacteria</li><li>Disarm bacteria instead of killing them (anti-virulence)</li><li>AI-designed antimicrobial peptides</li></ul></div></div>
+      </div>
+      <div class="amr-panel" role="tabpanel" id="amr-explodeview" aria-labelledby="amr-tab-ex">
+        <h3 class="amr-h">Pull the problem apart</h3>
+        <div class="amr-explode"><svg class="amr-ex-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="50" x2="16" y2="17"/><line x1="50" y1="50" x2="16" y2="50"/><line x1="50" y1="50" x2="16" y2="83"/><line x1="50" y1="50" x2="84" y2="17"/><line x1="50" y1="50" x2="84" y2="50"/><line x1="50" y1="50" x2="84" y2="83"/></svg><button type="button" class="amr-ex-core" aria-pressed="false"><span>The whole picture</span><strong>Why resistance needs attention now</strong><em>Tap to put it back together</em></button><div class="amr-ex-part" style="grid-column:1;grid-row:1;--dx:-1;--dy:-1;--rot:-1.5deg"><i>1</i><b>Fast evolution</b><p>Resistance followed every drug on the timeline, often within a few years.</p></div><div class="amr-ex-part" style="grid-column:1;grid-row:2;--dx:-1;--dy:0;--rot:1deg"><i>2</i><b>Overuse</b><p>WHO names misuse and overuse of antibiotics as a main driver.</p></div><div class="amr-ex-part" style="grid-column:1;grid-row:3;--dx:-1;--dy:1;--rot:-0.8deg"><i>3</i><b>Rising rates</b><p>Resistance rose in over 40% of the bug-drug pairs WHO tracks, 2018–2023, by 5–15% a year.</p></div><div class="amr-ex-part" style="grid-column:3;grid-row:1;--dx:1;--dy:-1;--rot:1.4deg"><i>4</i><b>Human cost</b><p>4.7M+ deaths linked in 2021, and 39M+ direct deaths forecast for 2025–2050.</p></div><div class="amr-ex-part" style="grid-column:3;grid-row:2;--dx:1;--dy:0;--rot:-1deg"><i>5</i><b>Thin pipeline</b><p>90 drugs in trials in 2025 (97 in 2023). Only 15 are new kinds, and 5 work on a critical bacterium.</p></div><div class="amr-ex-part" style="grid-column:3;grid-row:3;--dx:1;--dy:1;--rot:0.8deg"><i>6</i><b>New ideas</b><p>Disarming bacteria&#x27;s virulence and AI-designed peptides offer routes the old drugs don&#x27;t.</p></div></div><p class="amr-hint">Each part is pulled away from the whole. Tap the center to put it back together.</p>
+      </div>
+    </div>
+    <ol class="amr-src" aria-label="Sources"><li id="amr-src-glass">WHO, 13 Oct 2025: WHO warns of widespread resistance to common antibiotics worldwide. <a href="https://www.who.int/news/item/13-10-2025-who-warns-of-widespread-resistance-to-common-antibiotics-worldwide" target="_blank" rel="noopener">www.who.int</a></li><li id="amr-src-fact">WHO fact sheet: Antimicrobial resistance. <a href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance" target="_blank" rel="noopener">www.who.int</a></li><li id="amr-src-gram">GRAM study in The Lancet (Sept 2024), reported by CIDRAP. <a href="https://www.cidrap.umn.edu/antimicrobial-stewardship/study-forecasts-more-39-million-deaths-antimicrobial-resistance-2050" target="_blank" rel="noopener">www.cidrap.umn.edu</a></li><li id="amr-src-pipe">WHO, 2 Oct 2025: new reports on tests and treatments in development for bacterial infections. <a href="https://www.who.int/news/item/02-10-2025-who-releases-new-reports-on-new-tests-and-treatments-in-development-for-bacterial-infections" target="_blank" rel="noopener">www.who.int</a></li><li id="amr-src-hung">Clatworthy, Pierson &amp; Hung. Targeting virulence: a new paradigm for antimicrobial therapy. Nature Chemical Biology 3, 541–548 (2007). <a href="https://doi.org/10.1038/nchembio.2007.24" target="_blank" rel="noopener">doi.org</a></li></ol>
+  </div>
+</section>
+
 
 <section class="section alt" id="highlights" aria-label="Highlights">
   <div class="wrap">
@@ -1012,6 +1130,35 @@ html[data-mode=dark] .bk-art{filter:brightness(.9) saturate(.95)}
     window.location.href = mailto;
   });
   $("#send-copy").addEventListener("click", function (e) { copy("To: " + EMAIL + "\n\n" + lastBody, e.currentTarget); });
+})();
+
+/* Antibiotic resistance section: /mindmap and /explodeview tabs, tap the center to assemble the exploded view */
+(function () {
+  var box = document.querySelector("[data-amr]");
+  if (!box) return;
+  var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+  function show(i, focus) {
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(i, false); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); show((i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length, true); }
+    });
+  });
+  var h = (location.hash || "").slice(1);
+  show(h === "amr-explodeview" ? 1 : 0, false);
+  var ex = box.querySelector(".amr-explode"), core = box.querySelector(".amr-ex-core");
+  if (ex && core) core.addEventListener("click", function () {
+    var on = ex.classList.toggle("assembled");
+    core.setAttribute("aria-pressed", on ? "true" : "false");
+  });
 })();
 
 </script>
