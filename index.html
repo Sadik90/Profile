@@ -128,8 +128,8 @@ html[data-mode=dark] .hero-award.ha-rose{--ha:#f472a6;--ha-ink:#ffadcd;--ha-bg:#
 /* Five cards: 2 columns (fifth spans both) from 980px, then 3 + 2 from 1100px */
 @media (min-width:980px){.hero-awards>.hero-award:nth-child(5):last-child{grid-column:1/-1}}
 @media (min-width:1100px){.hero-awards:has(>.hero-award:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}.hero-awards:has(>.hero-award:nth-child(5))>.hero-award{grid-column:span 2}.hero-awards:has(>.hero-award:nth-child(5))>.hero-award:nth-child(n+4){grid-column:span 3}}
-@keyframes ha-pop-in{0%{opacity:0;scale:.6}60%{opacity:1;scale:1.07}80%{scale:.97}100%{opacity:1;scale:1}}
-@keyframes ha-pulse{0%,76%,100%{scale:1}84%{scale:1.045;box-shadow:0 0 0 4px color-mix(in srgb,var(--ha) 25%,transparent),var(--shadow)}92%{scale:.985}}
+@keyframes ha-pop-in{0%{opacity:0;scale:.6}60%{opacity:1;scale:1.04}80%{scale:.97}100%{opacity:1;scale:1}}
+@keyframes ha-pulse{0%,76%,100%{scale:1}84%{scale:1.03;box-shadow:0 0 0 4px color-mix(in srgb,var(--ha) 25%,transparent),var(--shadow)}92%{scale:.985}}
 @media (max-width:979px){@keyframes ha-pop-in{0%{opacity:0;scale:.85}60%{opacity:1;scale:1.025}80%{scale:.99}100%{opacity:1;scale:1}}@keyframes ha-pulse{0%,76%,100%{scale:1}84%{scale:1.025;box-shadow:0 0 0 3px color-mix(in srgb,var(--ha) 25%,transparent),var(--shadow)}92%{scale:.99}}}
 @media (prefers-reduced-motion:reduce){.hero-awards .hero-award{animation:none!important;opacity:1;scale:1}}
 .hero-highlight{margin:0 0 26px}
