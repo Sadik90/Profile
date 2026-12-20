@@ -105,15 +105,17 @@ html[data-mode=dark] .ha-kicker{color:#e6c35c}
 .ha-honor:hover{transform:none;border-color:color-mix(in srgb,#c9a227 55%,var(--line))}
 .ha-icon{display:grid;place-items:center;width:46px;height:60px;border-radius:6px;background:var(--soft);font-size:24px;flex:none}
 /* Award cards: own colour each, pop in on load, then a gentle pop in turn (2026-12-20, Lee's ask) */
-.hero-awards .hero-award{--ha:#c9a227;--ha-ink:#7a5f0a;--ha-bg:var(--surface);background:linear-gradient(135deg,var(--ha-bg),var(--surface) 80%);border:1px solid color-mix(in srgb,var(--ha) 50%,var(--line));border-left:5px solid var(--ha);animation:ha-pop-in .7s cubic-bezier(.34,1.56,.64,1) both,ha-pulse 4s ease-in-out 1.2s infinite}
+.hero-awards .hero-award{--ha:#c9a227;--ha-ink:#7a5f0a;--ha-bg:var(--surface);background:linear-gradient(135deg,var(--ha-bg),var(--surface) 80%);border:1px solid color-mix(in srgb,var(--ha) 50%,var(--line));border-left:5px solid var(--ha);animation:ha-pop-in .7s cubic-bezier(.34,1.56,.64,1) both,ha-pulse 5s ease-in-out 1.2s infinite}
 .hero-award.ha-gold{--ha:#c9a227;--ha-ink:#7a5f0a;--ha-bg:#fff7df}
 .hero-award.ha-violet{--ha:#8b5cf6;--ha-ink:#5b21b6;--ha-bg:#f3edff}
 .hero-award.ha-teal{--ha:#14a38f;--ha-ink:#0b6b5f;--ha-bg:#e4f7f3}
 .hero-award.ha-coral{--ha:#f06a3c;--ha-ink:#b23a0b;--ha-bg:#ffede6}
+.hero-award.ha-rose{--ha:#e0457b;--ha-ink:#a3174a;--ha-bg:#ffeaf2}
 html[data-mode=dark] .hero-award.ha-gold{--ha:#e6c35c;--ha-ink:#f0d47e;--ha-bg:#2b2410}
 html[data-mode=dark] .hero-award.ha-violet{--ha:#a78bfa;--ha-ink:#c9b6ff;--ha-bg:#231a40}
 html[data-mode=dark] .hero-award.ha-teal{--ha:#3fcfb8;--ha-ink:#7fe3d2;--ha-bg:#0d2f33}
 html[data-mode=dark] .hero-award.ha-coral{--ha:#ff8a5c;--ha-ink:#ffb497;--ha-bg:#341a12}
+html[data-mode=dark] .hero-award.ha-rose{--ha:#f472a6;--ha-ink:#ffadcd;--ha-bg:#36142a}
 .hero-awards .hero-award .ha-kicker{color:var(--ha-ink)}
 .hero-awards .ha-icon{background:color-mix(in srgb,var(--ha) 18%,var(--surface))}
 .hero-awards .hero-award img{border-color:color-mix(in srgb,var(--ha) 45%,var(--line))}
@@ -122,6 +124,10 @@ html[data-mode=dark] .hero-award.ha-coral{--ha:#ff8a5c;--ha-ink:#ffb497;--ha-bg:
 .hero-awards>.hero-award:nth-child(2){animation-delay:.12s,2.2s}
 .hero-awards>.hero-award:nth-child(3){animation-delay:.24s,3.2s}
 .hero-awards>.hero-award:nth-child(4){animation-delay:.36s,4.2s}
+.hero-awards>.hero-award:nth-child(5){animation-delay:.48s,5.2s}
+/* Five cards: 2 columns (fifth spans both) from 980px, then 3 + 2 from 1100px */
+@media (min-width:980px){.hero-awards>.hero-award:nth-child(5):last-child{grid-column:1/-1}}
+@media (min-width:1100px){.hero-awards:has(>.hero-award:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}.hero-awards:has(>.hero-award:nth-child(5))>.hero-award{grid-column:span 2}.hero-awards:has(>.hero-award:nth-child(5))>.hero-award:nth-child(n+4){grid-column:span 3}}
 @keyframes ha-pop-in{0%{opacity:0;scale:.6}60%{opacity:1;scale:1.07}80%{scale:.97}100%{opacity:1;scale:1}}
 @keyframes ha-pulse{0%,76%,100%{scale:1}84%{scale:1.045;box-shadow:0 0 0 4px color-mix(in srgb,var(--ha) 25%,transparent),var(--shadow)}92%{scale:.985}}
 @media (max-width:979px){@keyframes ha-pop-in{0%{opacity:0;scale:.85}60%{opacity:1;scale:1.025}80%{scale:.99}100%{opacity:1;scale:1}}@keyframes ha-pulse{0%,76%,100%{scale:1}84%{scale:1.025;box-shadow:0 0 0 3px color-mix(in srgb,var(--ha) 25%,transparent),var(--shadow)}92%{scale:.99}}}
@@ -539,6 +545,8 @@ html[data-mode=dark] .amr-stats>div:nth-child(3){border-top-color:#F2715A}
         <div class="hero-award ha-honor ha-teal"><span class="ha-icon" aria-hidden="true">🎖️</span><span class="ha-text"><strong>Outstanding Honorary Ambassador in Korea</strong></span></div>
         <!-- Added 2026-12-19 on Lee's message; title as Lee wrote it; image is the Jeonju Friends 2026 certificate from the Mayor of Jeonju -->
         <a class="hero-award ha-coral" href="assets/img/jeonju-friends-2026-1600.webp" data-zoom aria-label="Jeonju Mayor Award Winner 2026, view certificate"><img src="assets/img/jeonju-friends-2026-720.webp" width="720" height="862" alt="" decoding="async"><span class="ha-text"><strong>Jeonju Mayor Award Winner 2026</strong></span></a>
+        <!-- Added 2026-12-20 on Lee's message ("Erasmus Mundas" spelled Mundus); no certificate sent -->
+        <div class="hero-award ha-honor ha-rose"><span class="ha-icon" aria-hidden="true">💚</span><span class="ha-text"><strong>Youth Pass Erasmus Mundus Approved Mental Health Ambassador</strong></span></div>
       </div>
     <section class="hero-highlight" aria-labelledby="hw-title">
       <a class="hw-card" href="posts/stool-bacteria-gut-infections-2026.html">
