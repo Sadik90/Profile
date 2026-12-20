@@ -540,6 +540,15 @@ html[data-mode=dark] .fx-live{color:#07182e}
 @media (max-width:460px){.fx-steps{grid-template-columns:minmax(0,1fr)}}
 .ref-link{font-size:.92rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .fx-fig2{margin-top:18px}
+@media (prefers-reduced-motion:no-preference){
+  .fx-fig.fx-wait{opacity:0;scale:.9}
+  .fx-fig.fx-in{animation:fx-pop .9s cubic-bezier(.2,.8,.2,1) both,fx-zoom 6s ease-in-out .9s infinite}
+  .fx-fig2.fx-in{animation-delay:.15s,3.9s}
+  .fx-fig.fx-in:hover,.fx-fig.fx-in:focus-within{animation-play-state:paused}
+}
+@keyframes fx-pop{0%{opacity:0;scale:.88}60%{opacity:1;scale:1.03}80%{scale:.99}100%{opacity:1;scale:1}}
+@keyframes fx-zoom{0%,100%{scale:1}50%{scale:1.02}}
+@media (max-width:640px){@keyframes fx-pop{0%{opacity:0;scale:.92}60%{opacity:1;scale:1.015}80%{scale:.995}100%{opacity:1;scale:1}}@keyframes fx-zoom{0%,100%{scale:1}50%{scale:1.012}}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sadik Bhattarai","honorificPrefix":"Dr.","jobTitle":"Senior Researcher","worksFor":{"@type":"Organization","name":"JUYOUNG BIO Corp."},"alumniOf":"Jeonbuk National University","url":"https://sadik90.github.io/Profile/","image":"https://sadik90.github.io/Profile/assets/img/profile-share.jpg","sameAs":["https://github.com/Sadik90","https://www.linkedin.com/in/sadikbhattarai","https://www.youtube.com/@peace4735","https://www.instagram.com/protein_engineer/"],"knowsAbout":["Artificial intelligence","Bioinformatics","Molecular dynamics simulation","Peptide design"]}</script>
@@ -698,6 +707,19 @@ html[data-mode=dark] .fx-live{color:#07182e}
       <p><b>What comes next.</b> This is work in progress. The detailed bilayer analysis that tells how the peptide acts on the membrane is still under way, and I'll share the results here when they're ready.</p>
     </div>
   </div>
+  <script>
+  /* Figures pop in when scrolled into view, then gently zoom in and out (Lee asked 2026-12-20). Off for reduced motion. */
+  (function () {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var figs = document.querySelectorAll("#focus .fx-fig");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.remove("fx-wait"); en.target.classList.add("fx-in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.2 });
+    figs.forEach(function (f) { f.classList.add("fx-wait"); io.observe(f); });
+  })();
+  </script>
 </section>
 
 
