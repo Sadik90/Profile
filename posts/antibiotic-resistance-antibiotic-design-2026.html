@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antibiotic resistance and next-generation antibiotic design: where the research stands &middot; Sadik Bhattarai</title>
+<meta name="description" content="A working map of the field I design in: how resistance arises, the five mechanisms and the opening each one leaves, which bacteria WHO asks us to design against, where AI-driven and peptide design have actually reached, and what a candidate must survive before it means anything.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Antibiotic resistance and next-generation antibiotic design: where the research stands">
+<meta property="og:description" content="A working map of the field I design in: how resistance arises, the five mechanisms and the opening each one leaves, which bacteria WHO asks us to design against, where AI-driven and peptide design have actually reached, and what a candidate must survive before it means anything.">
+<link rel="stylesheet" href="assets/post.css">
+<script src="assets/post.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Sadik Bhattarai</a>
+  <nav><a href="index.html">All posts</a><button id="mode-btn" class="mode-btn" type="button">&#127769; Dark</button></nav>
+</header>
+<main class="wrap">
+  <article>
+    <p class="kicker"><a href="index.html?cat=Bioinformatics">Bioinformatics</a> &middot; <a href="index.html?cat=Bioinformatics&amp;section=Antibiotics%20Design">Antibiotics Design</a> &middot; <time datetime="2026-12-21">Dec 21, 2026</time></p>
+    <h1>Antibiotic resistance and next-generation antibiotic design: where the research stands</h1>
+    <p class="lede">A working map of the field I design in: how resistance arises, the five mechanisms and the opening each one leaves, which bacteria WHO asks us to design against, where AI-driven and peptide design have actually reached, and what a candidate must survive before it means anything.</p>
+    <div class="body doc">
+<p>I design antimicrobial peptides and small molecules against resistant bacteria, and most weeks I
+spend more time deciding <em>what</em> to design than designing it. This page is the map I work from:
+what resistance actually is at the level of the cell, which bacteria are worth the effort, where
+computational design has reached, and what a candidate has to survive before a number on a screen
+means anything. I wrote it for myself and for students who ask me where to start. It sits alongside
+the short version on my homepage, <a href="../index.html#amr" target="_blank" rel="noopener">why resistance deserves attention now</a>,
+and the peptide work I have running against MRSA in
+<a href="../index.html#focus" target="_blank" rel="noopener">Current Experiment Focus</a>.</p>
+
+<nav class="doc-toc" aria-label="Contents">
+  <p class="doc-toc-title">On this page</p>
+  <ol><li><a href="#what-it-is">What resistance is, and what it is not</a></li><li><a href="#how-it-arises">How resistance arises</a></li><li><a href="#mechanisms">The five mechanisms, and the opening each leaves</a></li><li><a href="#pathogens">Which bacteria to design against</a></li><li><a href="#classes">The classes we already have</a></li><li><a href="#discovery">How antibiotics were found, and why that stalled</a></li><li><a href="#structure">Structure-based design</a></li><li><a href="#ai">AI-driven design, and what it has actually produced</a></li><li><a href="#peptides">Antimicrobial peptides</a></li><li><a href="#synergy">Combinations, FIC and FICI</a></li><li><a href="#validation">What a candidate has to survive</a></li><li><a href="#framework">An integrated framework, and why it is multi-objective</a></li><li><a href="#gaps">The gaps worth working on</a></li><li><a href="#resources">Databases I keep open</a></li><li><a href="#references">References</a></li></ol>
+</nav>
+
+<h2 id="what-it-is">What resistance is, and what it is not</h2>
+
+<p>Antibiotic resistance is a property of bacteria: the ability to survive a concentration of an
+antibiotic that would normally stop or kill them. It is worth keeping three things apart, because
+they get collapsed in conversation and the collapse hides where the problem actually sits.</p>
+
+<p>Resistance is a property of the organism. Treatment failure is a clinical outcome, and a patient
+can fail treatment for reasons that have nothing to do with resistance: the wrong dose, poor tissue
+penetration, an abscess that no drug reaches, a diagnosis that was never bacterial. Antimicrobial
+resistance, AMR, is the wider term, covering fungi, viruses and parasites as well. When a paper
+reports resistance it is usually reporting a laboratory measurement against a breakpoint, not a
+patient outcome, and the two should not be read as the same claim.</p>
+
+<p>That distinction matters for design. A molecule that lowers a minimum inhibitory concentration
+has addressed the first thing. It has not yet addressed the second.</p>
+
+<h2 id="how-it-arises">How resistance arises</h2>
+
+<p>The mechanism is plain evolution under selection. A bacterial population already carries genetic
+variation. Antibiotic exposure removes the susceptible members. The survivors multiply, and their
+resistance determinants can move to other bacteria. What makes bacteria different from most
+organisms we think about this way is the speed and the sharing: generation times in tens of minutes,
+and genes that cross between species on plasmids, transposons and integrons.</p>
+
+<h3>Intrinsic resistance</h3>
+
+<p>Some species are simply not susceptible, because of how they are built. This is not something
+that happened to them under treatment.</p>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Intrinsic resistance: built-in, not acquired</p><div class="scroll"><table class="cmp"><thead><tr><th>Organism</th><th>What makes it intrinsically resistant</th></tr></thead><tbody><tr><td><em>Pseudomonas aeruginosa</em></td><td>Low outer-membrane permeability together with constitutive efflux systems</td></tr><tr><td><em>Enterococcus</em> species</td><td>Naturally reduced susceptibility to cephalosporins and to aminoglycosides at normal doses</td></tr><tr><td><em>Mycoplasma</em> species</td><td>No peptidoglycan cell wall, so cell-wall drugs have nothing to act on</td></tr><tr><td><em>Klebsiella pneumoniae</em></td><td>A chromosomal SHV-type &beta;-lactamase, which covers ampicillin</td></tr></tbody></table></div></div>
+
+<h3>Acquired resistance</h3>
+
+<p>Acquired resistance comes either from chromosomal mutation or from picking up a gene. The classic
+example is <em>mecA</em>, which encodes an alternative penicillin-binding protein, PBP2a, and makes
+<em>Staphylococcus aureus</em> methicillin-resistant. Mobile elements do most of the moving:
+plasmids, transposons, integrons and the gene cassettes they carry.</p>
+
+<h3>Multidrug resistance</h3>
+
+<p>MDR, by the widely used consensus definition, means acquired non-susceptibility to at least one
+agent in three or more antimicrobial categories. XDR means non-susceptibility to at least one agent
+in all but two or fewer categories, and PDR means non-susceptibility to every agent in every
+category. These terms only mean something when the organism-specific category list is stated, so
+state it.</p>
+
+<h2 id="mechanisms">The five mechanisms, and the opening each leaves</h2>
+
+<p>Nearly everything bacteria do to survive an antibiotic falls into five groups. I find it useful to
+read each one as a design brief rather than as a problem, because each mechanism tells you what a
+molecule would have to do differently.</p>
+
+<h3>1. Destroying or modifying the drug</h3>
+
+<p>Enzymes that hydrolyse or chemically alter the antibiotic. The &beta;-lactamases are the largest
+and best-studied family, and the carbapenemases are the ones that keep clinicians awake.</p>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Drug-inactivating enzymes</p><div class="scroll"><table class="cmp"><thead><tr><th>Enzyme</th><th>Drugs affected</th><th>What it does</th></tr></thead><tbody><tr><td>&beta;-lactamases</td><td>Penicillins, cephalosporins</td><td>Hydrolyse the &beta;-lactam ring</td></tr><tr><td>ESBLs</td><td>Extended-spectrum cephalosporins</td><td>Broader-spectrum &beta;-lactam hydrolysis</td></tr><tr><td>KPC</td><td>Carbapenems</td><td>Serine carbapenemase</td></tr><tr><td>NDM</td><td>Carbapenems</td><td>Metallo-&beta;-lactamase, zinc-dependent</td></tr><tr><td>Acetyltransferases (AAC)</td><td>Aminoglycosides</td><td>Acetylation of the drug</td></tr><tr><td>Phosphotransferases (APH)</td><td>Aminoglycosides</td><td>Phosphorylation of the drug</td></tr></tbody></table></div></div>
+
+<p><strong>The opening:</strong> inhibit the enzyme, or design a scaffold it cannot act on.
+Avibactam, relebactam and vaborbactam are the proof that the first route works for serine enzymes.
+Metallo-&beta;-lactamases such as NDM are still largely uncovered, and that is a real gap.</p>
+
+<h3>2. Changing the target</h3>
+
+<p>If the drug binds a protein, alter the protein. PBP2a in MRSA, the altered D-Ala-D-Lac
+peptidoglycan terminus in vancomycin-resistant enterococci, mutations in DNA gyrase and
+topoisomerase IV for the fluoroquinolones, methylation of the 23S rRNA binding site for the
+macrolides.</p>
+
+<p><strong>The opening:</strong> bind somewhere else, or bind a region the organism cannot afford to
+change. Ceftaroline binds PBP2a at an allosteric site, which is the cleanest demonstration that this
+is possible rather than merely hopeful.</p>
+
+<h3>3. Pumping the drug out</h3>
+
+<p>Efflux pumps lower the intracellular concentration. In Gram-negatives the RND tripartite systems
+span both membranes and export a wide range of unrelated compounds, which is why efflux is a leading
+route to multidrug resistance rather than resistance to one class.</p>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Efflux systems that matter in practice</p><div class="scroll"><table class="cmp"><thead><tr><th>System</th><th>Organism</th><th>Family</th></tr></thead><tbody><tr><td>AcrAB-TolC</td><td><em>Escherichia coli</em></td><td>RND</td></tr><tr><td>MexAB-OprM</td><td><em>P. aeruginosa</em></td><td>RND</td></tr><tr><td>AdeABC</td><td><em>Acinetobacter baumannii</em></td><td>RND</td></tr><tr><td>NorA</td><td><em>S. aureus</em></td><td>MFS</td></tr><tr><td>Mef(A)</td><td><em>Streptococcus</em> species</td><td>MFS</td></tr></tbody></table></div></div>
+
+<p><strong>The opening:</strong> efflux pump inhibitors, to restore susceptibility to drugs we
+already have. Worth being honest here: no EPI has reached the clinic, mostly because the compounds
+that block bacterial pumps well also tend to hit mammalian transporters. Selectivity, not potency,
+is the unsolved part.</p>
+
+<h3>4. Keeping the drug out</h3>
+
+<p>The Gram-negative envelope is the single biggest reason antibacterial discovery is harder than
+other drug discovery. Inner membrane, periplasm, peptidoglycan, then an outer membrane whose outer
+leaflet is lipopolysaccharide. Hydrophilic drugs come in through porins, and losing or altering a
+porin (OprD in <em>P. aeruginosa</em>, OmpK35/36 in <em>Klebsiella</em>) cuts entry. Hydrophobic
+drugs are largely excluded by the LPS layer, so the molecule has to be polar enough to use the
+porins and still reach its target before efflux removes it.</p>
+
+<p><strong>The opening:</strong> permeabilising agents and membrane-active peptides used as
+partners, and accumulation rules built into design rather than checked afterwards. This is where my
+own peptide work sits.</p>
+
+<h3>5. Working around the target</h3>
+
+<p>Bypass and overexpression: an alternative enzyme, more copies of the target, a rerouted pathway.
+Trimethoprim and sulfonamide resistance via alternative <em>dfr</em> and <em>sul</em> genes is the
+textbook case.</p>
+
+<p><strong>The opening:</strong> multi-target molecules and combinations that close the detour. A
+single-target inhibitor invites a single-step bypass.</p>
+
+<h2 id="pathogens">Which bacteria to design against</h2>
+
+<p>WHO's 2024 Bacterial Priority Pathogens List is the most defensible starting point for choosing a
+target organism, because it was built from burden, transmissibility, treatability, prevention options
+and the state of the pipeline rather than from how interesting the organism is. It covers 24
+pathogens across 15 families, grouped as critical, high and medium.</p>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Critical priority (WHO BPPL 2024)</p><div class="scroll"><table class="cmp"><thead><tr><th>Pathogen</th><th>Resistance</th></tr></thead><tbody><tr><td><em>Acinetobacter baumannii</em></td><td>Carbapenem-resistant</td></tr><tr><td>Enterobacterales</td><td>Carbapenem-resistant (CRE)</td></tr><tr><td>Enterobacterales</td><td>Third-generation cephalosporin-resistant</td></tr><tr><td><em>Mycobacterium tuberculosis</em></td><td>Rifampicin-resistant</td></tr></tbody></table></div></div>
+
+<div class="doc-tbl"><p class="doc-tbl-title">High priority</p><div class="scroll"><table class="cmp"><thead><tr><th>Pathogen</th><th>Resistance</th></tr></thead><tbody><tr><td><em>Pseudomonas aeruginosa</em></td><td>Carbapenem-resistant</td></tr><tr><td><em>Staphylococcus aureus</em></td><td>Methicillin-resistant</td></tr><tr><td><em>Enterococcus faecium</em></td><td>Vancomycin-resistant</td></tr><tr><td><em>Salmonella</em> Typhi</td><td>Fluoroquinolone-resistant</td></tr><tr><td>Non-typhoidal <em>Salmonella</em></td><td>Fluoroquinolone-resistant</td></tr><tr><td><em>Shigella</em> species</td><td>Fluoroquinolone-resistant</td></tr><tr><td><em>Neisseria gonorrhoeae</em></td><td>Third-generation cephalosporin- and/or fluoroquinolone-resistant</td></tr></tbody></table></div></div>
+
+<p>Medium priority covers macrolide-resistant group A streptococci, penicillin-resistant group B
+streptococci, macrolide-resistant <em>Streptococcus pneumoniae</em> and ampicillin-resistant
+<em>Haemophilus influenzae</em>.</p>
+
+<p>Two practical notes. First, the Gram-positive targets are the ones where a membrane-active peptide
+has the best chance, which is why MRSA is where I started. Second, if a project claims relevance to
+resistance, it should be able to name which line of this list it serves. A molecule with a good MIC
+against a laboratory <em>E. coli</em> K-12 strain has not yet engaged any of them.</p>
+
+<h2 id="classes">The classes we already have</h2>
+
+<p>Knowing the existing classes is not history. It is the resistance landscape a new molecule will be
+dropped into, and the main source of cross-resistance.</p>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Antibiotic classes and what they hit</p><div class="scroll"><table class="cmp"><thead><tr><th>Class</th><th>Target</th><th>Action</th></tr></thead><tbody><tr><td>&beta;-lactams</td><td>Penicillin-binding proteins</td><td>Block cell-wall cross-linking</td></tr><tr><td>Glycopeptides</td><td>D-Ala-D-Ala precursor terminus</td><td>Block cell-wall assembly</td></tr><tr><td>Aminoglycosides</td><td>30S ribosomal subunit</td><td>Cause mistranslation</td></tr><tr><td>Tetracyclines</td><td>30S ribosomal subunit</td><td>Block tRNA binding</td></tr><tr><td>Macrolides, lincosamides</td><td>50S ribosomal subunit</td><td>Block the exit tunnel</td></tr><tr><td>Oxazolidinones</td><td>50S ribosomal subunit</td><td>Block initiation</td></tr><tr><td>Fluoroquinolones</td><td>DNA gyrase, topoisomerase IV</td><td>Trap the cleavage complex</td></tr><tr><td>Rifamycins</td><td>RNA polymerase &beta; subunit</td><td>Block transcription</td></tr><tr><td>Sulfonamides, trimethoprim</td><td>Folate pathway (DHPS, DHFR)</td><td>Starve the cell of thymidine</td></tr><tr><td>Polymyxins</td><td>Lipid A of LPS</td><td>Disrupt the outer membrane</td></tr><tr><td>Lipopeptides (daptomycin)</td><td>Gram-positive membrane</td><td>Depolarise the membrane</td></tr></tbody></table></div><p class="doc-tbl-note">Almost every one of these met resistance within a few years of use. The timeline on my homepage shows how little time each class had.</p></div>
+
+<h2 id="discovery">How antibiotics were found, and why that stalled</h2>
+
+<p>The classical routes are natural product screening, soil actinomycetes above all, then synthetic
+libraries, target-based screening, phenotypic screening, structure-based design and scaffold
+modification. They worked spectacularly and then stopped working, for two reasons that are worth
+separating.</p>
+
+<p>The first is rediscovery. Soil screening keeps returning the same scaffolds, so the hit rate for
+genuinely new chemistry fell to near zero while the cost of screening did not. The second is the
+Gram-negative entry problem described above: target-based screening produces potent enzyme
+inhibitors that never reach the enzyme in a living cell, and a decade of pharmaceutical
+target-based programmes produced very few clinical candidates for that reason.</p>
+
+<p>The current pipeline reflects it. WHO's 2025 analysis, with a cut-off of 15 February 2025, counted
+90 antibacterial agents in clinical development, down from 97 in 2023, with 232 products in
+preclinical development. Of the 90, WHO judged 15 innovative and 5 active against a critical priority
+pathogen. Five. That is the number I would put in front of anyone deciding whether this field needs
+new methods.</p>
+
+<h2 id="structure">Structure-based design</h2>
+
+<p>Structure-based design starts from the three-dimensional target: crystallography, cryo-EM and NMR
+for the structure, then docking, molecular dynamics, free-energy calculations and pharmacophore
+models to work on it. AlphaFold and its successors removed the structure bottleneck for many
+bacterial proteins, which has quietly shifted the hard part from "what does the target look like" to
+"can anything that binds it also get in".</p>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Targets worth designing against</p><div class="scroll"><table class="cmp"><thead><tr><th>Target</th><th>Function</th></tr></thead><tbody><tr><td>DNA gyrase, topoisomerase IV</td><td>DNA supercoiling and segregation</td></tr><tr><td>PBP2, PBP3</td><td>Cell-wall cross-linking</td></tr><tr><td>MurA-MurF</td><td>Peptidoglycan precursor synthesis</td></tr><tr><td>LpxC</td><td>Lipid A biosynthesis, Gram-negative only</td></tr><tr><td>FabI</td><td>Fatty-acid elongation</td></tr><tr><td>DHFR, DHPS</td><td>Folate metabolism</td></tr><tr><td>50S and 30S ribosomal subunits</td><td>Protein synthesis</td></tr><tr><td>&beta;-lactamases</td><td>Drug inactivation (inhibitor target)</td></tr><tr><td>LptA and the Lpt pathway</td><td>LPS transport to the outer membrane</td></tr></tbody></table></div></div>
+
+<p>I would add one discipline to any structure-based project: decide the permeability and efflux
+criteria before the docking, not after. Affinity is the easy part to optimise and the easy part to
+waste.</p>
+
+<h2 id="ai">AI-driven design, and what it has actually produced</h2>
+
+<p>This is the part of the field I work in, so I want to be careful to separate what is established
+from what is promising.</p>
+
+<h3>Prediction</h3>
+
+<p>Predictive models are now routine and genuinely useful for triage. Random forests and gradient
+boosting on molecular fingerprints remain hard to beat on small datasets; graph neural networks,
+convolutional networks, transformers and protein language models take over as data grows. The useful
+tasks are narrower than the literature suggests.</p>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Prediction tasks, and how far each is usable</p><div class="scroll"><table class="cmp"><thead><tr><th>Task</th><th>Output</th><th>My reading</th></tr></thead><tbody><tr><td>Antibacterial activity</td><td>Active / inactive</td><td>Works well enough to triage large libraries</td></tr><tr><td>MIC</td><td>Quantitative MIC</td><td>Usable within an organism and assay; transfers badly across both</td></tr><tr><td>Haemolysis</td><td>Haemolytic / not</td><td>Reasonable for peptides, and the most decision-relevant</td></tr><tr><td>Mammalian cytotoxicity</td><td>Toxic / not</td><td>Weaker; cell-line dependent</td></tr><tr><td>Mechanism of action</td><td>Likely mode</td><td>Suggestive only; needs proteomics or imaging to stand up</td></tr><tr><td>Synergy</td><td>Interaction class</td><td>Data-starved, which is the bottleneck, not the architecture</td></tr><tr><td>Resistance emergence</td><td>Risk of resistance</td><td>Early; few datasets exist to train or test on</td></tr></tbody></table></div></div>
+
+<h3>Generation</h3>
+
+<p>Variational autoencoders, GANs, diffusion models, autoregressive transformers over SMILES or
+peptide sequences, masked language models and reinforcement learning for multi-objective
+optimisation. Generation has never been the constraint. Generating a million plausible molecules is
+cheap; deciding which 20 to synthesise is the work, and it is a filtering and ranking problem.</p>
+
+<h3>The 2025 result that changed the argument</h3>
+
+<p>The study I point people to is the Collins group's generative <em>de novo</em> antibiotic design
+paper in <em>Cell</em>, published 14 August 2025. It matters because it ran the full loop, from
+generation to mouse infection, rather than stopping at a predicted score.</p>
+
+<p>They screened roughly 45.9 million chemical fragments <em>in silico</em>, then used fragment-based
+generation (a chemically constrained genetic algorithm and a VAE) and unconstrained generation to
+build candidates. Of 24 synthesised compounds, seven showed selective antibacterial activity. Two
+became leads. NG1 is active against <em>Neisseria gonorrhoeae</em>, including multidrug-resistant
+isolates, at an MIC of 0.5 &micro;g/mL; proteomics pointed to LptA, the LPS transport protein, as its
+target, which would be a mechanism no marketed antibiotic uses. DN1 is active against MRSA at an MIC
+of 4 &micro;g/mL, kills faster than vancomycin, dissipates membrane potential, and showed a
+resistance frequency below about 10<sup>-8</sup>. In mice, five intravaginal doses of NG1 cut
+gonococcal burden by roughly 3 log CFU, approaching ceftriaxone, and topical DN1 cut MRSA burden in a
+neutropenic skin infection about tenfold, comparable to fusidic acid.</p>
+
+<p>What I take from it: generative design can produce novel, mechanistically distinct antibacterials
+that work in an animal. What I do not take from it: that the hit rate is solved. Seven of 24
+synthesised is a good number, but it sits behind tens of millions of generated and filtered
+structures, and the mouse models are topical and mucosal, not systemic. Systemic efficacy and
+pharmacokinetics remain the gap between this result and a drug.</p>
+
+<h2 id="peptides">Antimicrobial peptides</h2>
+
+<p>Antimicrobial peptides are short sequences, typically 12 to 50 residues, cationic and amphipathic,
+and most of the natural ones belong to innate immunity: LL-37, the human defensins, magainin,
+cecropins, nisin, the temporins. They interest me because their primary mechanism, membrane
+disruption, is physical rather than a single binding site, so resistance has to come from remodelling
+the envelope rather than from a point mutation.</p>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Structural classes</p><div class="scroll"><table class="cmp"><thead><tr><th>Class</th><th>Character</th></tr></thead><tbody><tr><td>&alpha;-helical</td><td>Amphipathic helix on contact with membrane; magainin, LL-37</td></tr><tr><td>&beta;-sheet</td><td>Disulfide-stabilised; defensins, protegrins</td></tr><tr><td>Extended</td><td>Enriched in proline, arginine or tryptophan; indolicidin</td></tr><tr><td>Cyclic</td><td>Head-to-tail or lipid-anchored macrocycles; polymyxins</td></tr></tbody></table></div></div>
+
+<p>The honest account of their advantages and their problems has to be given together, because
+the field has a habit of publishing only the first half.</p>
+
+<p>In their favour: a mechanism unlike the conventional classes, rapid killing, activity against MDR
+isolates, activity on biofilms in some cases, a sequence space that can be optimised rationally, and
+good partner behaviour with conventional antibiotics. Against them: proteolytic degradation in
+serum, haemolysis, mammalian cytotoxicity, salt and serum sensitivity, poor systemic
+pharmacokinetics, manufacturing cost, and the fact that resistance to them is possible and has been
+selected in the laboratory.</p>
+
+<p>That list is why AMP design is a multi-objective problem and not a potency problem. The property
+that most often kills a candidate is not its MIC.</p>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Sequence properties I optimise, and why</p><div class="scroll"><table class="cmp"><thead><tr><th>Property</th><th>Why it decides the outcome</th></tr></thead><tbody><tr><td>Net charge</td><td>Drives the first electrostatic contact with anionic bacterial membranes</td></tr><tr><td>Hydrophobicity</td><td>Drives insertion; too much is the usual cause of haemolysis</td></tr><tr><td>Hydrophobic moment</td><td>How cleanly the helix separates its two faces</td></tr><tr><td>Length</td><td>Sets whether a stable amphipathic structure can form at all</td></tr><tr><td>Aromatic and Trp content</td><td>Anchors the peptide at the interfacial region</td></tr><tr><td>Helicity</td><td>Activity in many families, but also toxicity</td></tr><tr><td>Protease stability</td><td>Whether anything survives serum</td></tr><tr><td>Aggregation</td><td>Formulation, and false negatives in assays</td></tr></tbody></table></div><p class="doc-tbl-note">Charge and hydrophobicity trade against each other: the changes that raise activity are usually the ones that raise haemolysis. The selectivity index, not the MIC, is the number to optimise.</p></div>
+
+<p>Chemical modification buys some of this back: C-terminal amidation, D-amino-acid substitution,
+cyclisation, lipidation, PEGylation, non-natural residues and backbone changes such as peptoids.
+Each one has to be measured rather than assumed, because every one of them can cost activity while
+buying stability.</p>
+
+<h2 id="synergy">Combinations, FIC and FICI</h2>
+
+<p>Pairing a membrane-active peptide with a conventional antibiotic is attractive for a concrete
+reason: if the peptide permeabilises the outer membrane, a drug that was excluded can now reach its
+target. Several of the plausible mechanisms are the mirror image of the resistance mechanisms above:
+better penetration, reduced efflux, complementary intracellular and membrane targets, biofilm
+disruption, and lower effective doses of both agents.</p>
+
+<p>Synergy is not the default, though. A combination can equally be additive, indifferent or
+antagonistic, and antagonism is reported often enough that it has to be measured rather than
+expected.</p>
+
+<p>The standard measure from a checkerboard assay is the fractional inhibitory concentration index.
+For two agents A and B:</p>
+
+<p class="doc-eq">FIC(A) = MIC of A in combination &divide; MIC of A alone<br>
+FIC(B) = MIC of B in combination &divide; MIC of B alone<br>
+FICI = FIC(A) + FIC(B)</p>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Reading an FICI</p><div class="scroll"><table class="cmp"><thead><tr><th>FICI</th><th>Interpretation</th></tr></thead><tbody><tr><td>&le; 0.5</td><td>Synergy</td></tr><tr><td>&gt; 0.5 to &lt; 4</td><td>No interaction (indifference)</td></tr><tr><td>&ge; 4</td><td>Antagonism</td></tr></tbody></table></div><p class="doc-tbl-note">This two-band convention is the one most journals now use. An older four-band convention splits the middle into additive (&gt; 0.5 to 1) and indifferent (&gt; 1 to 4). The two disagree about everything between 0.5 and 1, so state which convention you used; a result reported as &ldquo;additive&rdquo; under one is &ldquo;no interaction&rdquo; under the other.</p></div>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Methods behind a synergy claim</p><div class="scroll"><table class="cmp"><thead><tr><th>Method</th><th>What it establishes</th></tr></thead><tbody><tr><td>Checkerboard</td><td>Concentration-dependent interaction, and the FICI</td></tr><tr><td>Time-kill</td><td>Whether the combination actually kills faster, over time</td></tr><tr><td>MIC and MBC</td><td>Inhibition versus killing</td></tr><tr><td>Biofilm assays</td><td>Activity against the sessile state, which is not the planktonic one</td></tr><tr><td>Membrane permeability (NPN, DiSC3(5), propidium iodide)</td><td>Whether the proposed mechanism is real</td></tr><tr><td>Serial passage</td><td>Whether resistance emerges, and how fast</td></tr><tr><td>Cytotoxicity and haemolysis</td><td>Whether the combination is selective</td></tr></tbody></table></div></div>
+
+<p>One measurement note that costs people results: OD600 measures turbidity, not life. Dead cells and
+debris scatter light. Any claim about killing needs CFU counts, a viability dye or a metabolic
+readout alongside it, and a checkerboard read only by OD600 will call a bacteriostatic combination
+bactericidal.</p>
+
+<h2 id="validation">What a candidate has to survive</h2>
+
+<p>A designed antibacterial has to clear six stages. I list them in order because the common failure
+is to report stage 2 and imply stage 6.</p>
+
+<ol class="doc-stages">
+  <li><strong>Computational.</strong> Chemical or sequence validity, structural plausibility, novelty
+  against known scaffolds, diversity, physicochemical properties, predicted activity, predicted
+  toxicity, predicted resistance liability.</li>
+  <li><strong>In vitro activity.</strong> MIC and MBC against clinical isolates, not only laboratory
+  strains; growth inhibition; time-kill; reference antibiotics and proper controls on every plate.</li>
+  <li><strong>Mechanism.</strong> Membrane integrity and potential, cell-wall effects, target
+  engagement, proteomics or imaging, efflux dependence, biofilm activity.</li>
+  <li><strong>Safety.</strong> Haemolysis, mammalian cytotoxicity across more than one cell type,
+  serum and protease stability, and a selectivity index computed from them.</li>
+  <li><strong>Resistance.</strong> Serial passage, frequency of spontaneous resistance,
+  cross-resistance against existing classes, and sequencing of whatever comes up.</li>
+  <li><strong>Preclinical.</strong> Pharmacokinetics, pharmacodynamics, tissue distribution,
+  toxicology, and an animal infection model that matches the intended clinical use.</li>
+</ol>
+
+<p>A promising MIC establishes none of this. It establishes that stage 2 is worth doing.</p>
+
+<h2 id="framework">An integrated framework, and why it is multi-objective</h2>
+
+<p>The platform I would build, and am building pieces of, is a loop rather than a pipeline. Four
+layers, and the loop closes through experiment.</p>
+
+<p><strong>Representation.</strong> Molecular fingerprints and graphs, SMILES embeddings, ESM or
+ProtT5 embeddings for peptides and targets, physicochemical descriptors, and structural features
+where structures exist.</p>
+
+<p><strong>Prediction.</strong> Activity, MIC regression, haemolysis, cytotoxicity, protease
+stability, synergy and resistance risk, each trained and validated separately, because a single
+multi-task model hides which head is failing.</p>
+
+<p><strong>Generation.</strong> VAEs, diffusion, autoregressive protein language models and
+reinforcement learning, constrained by the prediction layer rather than scored by it afterwards.</p>
+
+<p><strong>Validation.</strong> Scaffold or sequence-similarity splits rather than random splits,
+external test sets, and prospective wet-lab testing. Random splits on peptide data leak homologues
+between train and test and will tell you a model is excellent when it has memorised a family.</p>
+
+<p>The objective function is the part most often got wrong. Maximising antibacterial potency alone
+produces highly cationic, highly hydrophobic peptides that lyse red blood cells. The objective should
+carry potency, selectivity, novelty, solubility, stability, low haemolysis, low cytotoxicity, low
+resistance risk and manufacturability together. A candidate with an excellent MIC and 40% haemolysis
+at the same concentration is not a successful design; it is a well-optimised detergent.</p>
+
+<h2 id="gaps">The gaps worth working on</h2>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Where the field is stuck, and what would move it</p><div class="scroll"><table class="cmp"><thead><tr><th>Gap</th><th>What would move it</th></tr></thead><tbody><tr><td>Few genuinely novel scaffolds</td><td>Generative design with novelty as a constraint, not a metric</td></tr><tr><td>MDR Gram-negative infections</td><td>Accumulation rules built into design; new targets such as the Lpt pathway</td></tr><tr><td>Efflux</td><td>Selective efflux inhibitors that spare mammalian transporters</td></tr><tr><td>Metallo-&beta;-lactamases (NDM)</td><td>Inhibitors for the zinc-dependent class, where almost nothing exists</td></tr><tr><td>Biofilm tolerance</td><td>Anti-biofilm combinations, and assays that measure the sessile state</td></tr><tr><td>Fast resistance emergence</td><td>Evolution-aware design, and resistance-risk data to train on</td></tr><tr><td>Peptide degradation</td><td>Stability engineering measured against activity, not assumed</td></tr><tr><td>Peptide toxicity</td><td>Selectivity as the optimisation target</td></tr><tr><td>Thin synergy datasets</td><td>Public peptide-antibiotic checkerboard and time-kill databases</td></tr><tr><td>Prediction that does not transfer</td><td>Prospective validation, and similarity-aware splits</td></tr><tr><td>Little clinical translation</td><td>PK/PD and formulation work, which the field under-invests in</td></tr></tbody></table></div></div>
+
+<p>WHO has also said more precisely what it wants, which is worth reading before choosing an
+indication. On 11 March 2026 it published three new target product profiles: for severe
+multidrug-resistant Gram-negative infections, including carbapenem-resistant Enterobacterales,
+<em>A. baumannii</em> and <em>P. aeruginosa</em>; for severe Gram-positive infections in
+immunosuppressed and critically ill patients, centred on vancomycin-resistant <em>E. faecium</em>;
+and for bacterial meningitis, both community-acquired and healthcare-associated. A project aimed at
+one of those has a clinical home. One aimed at activity in general does not.</p>
+
+<h3>Five projects I think are worth doing</h3>
+
+<p><strong>AI-designed AMPs against MDR pathogens.</strong> Curated AMP database, protein language
+model embeddings, generative design, activity and haemolysis prediction, then synthesis and testing.
+The deliverable that matters is the measured selectivity index, not the generated library.</p>
+
+<p><strong>Peptide-antibiotic synergy prediction.</strong> Inputs: peptide sequence and
+physicochemical properties, antibiotic structure and class, organism, resistance phenotype, both
+individual MICs. Output: interaction class. The hard part is the training data, so the first
+contribution is probably the dataset, assembled from published checkerboards with the FICI convention
+recorded per study.</p>
+
+<p><strong>Resistance-aware generative design.</strong> Generate against targets while scoring the
+likely resistance route: can a point mutation in the binding site survive, is the target bypassable,
+does the scaffold share a resistance liability with an existing class.</p>
+
+<p><strong>Anti-biofilm peptide-antibiotic combinations.</strong> Biofilm biomass, metabolic activity,
+viable burden, membrane integrity, interaction index and cytotoxicity, measured on the same
+combinations. Biofilm tolerance is physiological, not genetic, and combinations are the obvious
+lever.</p>
+
+<p><strong>Topical antimicrobial peptides.</strong> The pragmatic one. Topical use sidesteps the
+systemic pharmacokinetics that sink most peptides, and skin and wound infections include MRSA. The
+work is potency, protease stability, skin compatibility, formulation, retention and cost of goods.
+This is where a peptide is most likely to become a product within a decade.</p>
+
+<h2 id="resources">Databases I keep open</h2>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Resistance and surveillance</p><div class="scroll"><table class="cmp"><thead><tr><th>Resource</th><th>Use</th></tr></thead><tbody><tr><td>CARD</td><td>Curated resistance genes, ontology and the RGI tool</td></tr><tr><td>AMRFinderPlus</td><td>Resistance gene and point-mutation detection from genomes</td></tr><tr><td>ResFinder</td><td>Acquired resistance genes and chromosomal mutations</td></tr><tr><td>NCBI Pathogen Detection</td><td>Isolate genomes and genomic epidemiology</td></tr><tr><td>BV-BRC</td><td>Bacterial genomics and comparative analysis (successor to PATRIC)</td></tr><tr><td>WHO BPPL</td><td>Which organisms to prioritise</td></tr><tr><td>WHO GLASS</td><td>Global surveillance figures</td></tr></tbody></table></div></div>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Peptides</p><div class="scroll"><table class="cmp"><thead><tr><th>Resource</th><th>Use</th></tr></thead><tbody><tr><td>DBAASP</td><td>Activity values with assay conditions, the most useful for modelling</td></tr><tr><td>DRAMP</td><td>Broad AMP collection, including clinical-stage peptides</td></tr><tr><td>APD3</td><td>Curated natural AMP sequences and classification</td></tr><tr><td>CAMP</td><td>AMP sequences with prediction tools</td></tr><tr><td>UniProt</td><td>Sequence and functional annotation</td></tr></tbody></table></div></div>
+
+<div class="doc-tbl"><p class="doc-tbl-title">Chemistry and structure</p><div class="scroll"><table class="cmp"><thead><tr><th>Resource</th><th>Use</th></tr></thead><tbody><tr><td>PubChem</td><td>Structures and properties</td></tr><tr><td>ChEMBL</td><td>Bioactivity, including antibacterial assays</td></tr><tr><td>ZINC</td><td>Purchasable screening compounds</td></tr><tr><td>DrugBank</td><td>Approved drug information</td></tr><tr><td>PDB</td><td>Experimental structures</td></tr><tr><td>AlphaFold DB</td><td>Predicted structures</td></tr><tr><td>BindingDB</td><td>Measured binding data</td></tr></tbody></table></div></div>
+
+<h2 id="references">References</h2>
+
+<ol class="doc-refs">
+  <li><a href="https://www.who.int/publications/i/item/9789240093461" target="_blank" rel="noopener">WHO Bacterial Priority Pathogens List, 2024</a>. 24 pathogens across 15 families.</li>
+  <li><a href="https://www.who.int/publications/i/item/9789240113091" target="_blank" rel="noopener">WHO. Analysis of antibacterial agents in clinical and preclinical development: overview and analysis 2025</a>.
+      Cut-off 15 February 2025.</li>
+  <li><a href="https://www.who.int/news/item/11-03-2026-who-releases-new-target-product-profiles-for-urgently-needed-antibiotics" target="_blank" rel="noopener">WHO. New target product profiles for urgently needed antibiotics</a>, 11 March 2026.</li>
+  <li>Krishnan, A., Anahtar, M. N., Valeri, J. A., <em>et al.</em>, Wong, F. &amp; Collins, J. J.
+      <a href="https://doi.org/10.1016/j.cell.2025.07.033" target="_blank" rel="noopener">A generative deep learning approach to de novo antibiotic design</a>.
+      <em>Cell</em> 188(21), 5962&ndash;5979 (2025).</li>
+  <li><a href="https://www.who.int/news/item/13-10-2025-who-warns-of-widespread-resistance-to-common-antibiotics-worldwide" target="_blank" rel="noopener">WHO. WHO warns of widespread resistance to common antibiotics worldwide</a>, 13 October 2025.</li>
+  <li><a href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance" target="_blank" rel="noopener">WHO fact sheet: Antimicrobial resistance</a>.</li>
+  <li><a href="https://www.cidrap.umn.edu/antimicrobial-stewardship/reports-identify-weakness-global-pipeline-new-antibiotics-diagnostics" target="_blank" rel="noopener">CIDRAP. Reports identify weakness in global pipeline for new antibiotics, diagnostics</a>,
+      reporting the 2025 WHO pipeline figures.</li>
+</ol>
+
+<p class="doc-note">Checked on 21 December 2026 against the sources above. Mechanistic and
+chemical statements that carry no citation are standard textbook microbiology; the judgements about
+where the field is stuck are mine.</p>
+    </div>
+    <div class="tags"><span>Antibiotic resistance</span><span>Antimicrobial peptides</span><span>AI drug design</span><span>Research notes</span></div>
+  </article>
+  <a class="back" href="../index.html#trending">&larr; Back to homepage</a>
+</main>
+<footer>&copy; <span id="year"></span> Sadik Bhattarai</footer>
+</body>
+</html>
