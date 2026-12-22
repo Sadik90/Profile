@@ -552,6 +552,14 @@ html[data-mode=dark] .fx-live{color:#07182e}
 @keyframes fx-pop{0%{opacity:0;scale:.88}60%{opacity:1;scale:1.03}80%{scale:.99}100%{opacity:1;scale:1}}
 @keyframes fx-zoom{0%,100%{scale:1}50%{scale:1.02}}
 @media (max-width:640px){@keyframes fx-pop{0%{opacity:0;scale:.92}60%{opacity:1;scale:1.015}80%{scale:.995}100%{opacity:1;scale:1}}@keyframes fx-zoom{0%,100%{scale:1}50%{scale:1.012}}}
+
+/* PhD thesis card in #work */
+.feature.thesis{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);box-shadow:var(--shadow);margin-bottom:40px;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+.feature.thesis .shot img{max-height:420px;width:auto;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.feature.thesis h3{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.25}
+.feature.thesis .th-ko{margin-top:10px;font-weight:700;word-break:keep-all}
+.feature.thesis .btn{margin-top:18px}
+@media (max-width:760px){.feature.thesis{grid-template-columns:1fr}.feature.thesis .shot img{max-height:340px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sadik Bhattarai","honorificPrefix":"Dr.","jobTitle":"Senior Researcher","worksFor":{"@type":"Organization","name":"JUYOUNG BIO Corp."},"alumniOf":"Jeonbuk National University","url":"https://sadik90.github.io/Profile/","image":"https://sadik90.github.io/Profile/assets/img/profile-share.jpg","sameAs":["https://github.com/Sadik90","https://www.linkedin.com/in/sadikbhattarai","https://www.youtube.com/@peace4735","https://www.instagram.com/protein_engineer/"],"knowsAbout":["Artificial intelligence","Bioinformatics","Molecular dynamics simulation","Peptide design"]}</script>
@@ -806,6 +814,10 @@ html[data-mode=dark] .fx-live{color:#07182e}
       <p class="eyebrow">Research</p>
       <h2>Journals, preprints &amp; manuscripts</h2>
       <p>Each published paper has its own page with an exploded view and a mind map of the problem, the method and the results.</p>
+    </div>
+    <div class="feature thesis" id="thesis">
+      <figure class="shot"><a href="assets/img/phd-thesis-cover-1600.webp" data-zoom><img src="assets/img/phd-thesis-cover-720.webp" width="507" height="720" alt="Title page of the PhD thesis AI-Driven Strategies for Prediction and Design of Anti-Cancer Peptides Targeting HIF-Signaling Pathway by Sadik Bhattarai, Jeonbuk National University Graduate School, 2026" loading="lazy" decoding="async"></a><figcaption>Thesis title page, 21 August 2026</figcaption></figure>
+      <div><p class="eyebrow">PhD thesis · 2026</p><h3>AI-Driven Strategies for Prediction and Design of Anti-Cancer Peptides Targeting HIF-Signaling Pathway</h3><p class="th-ko" lang="ko">HIF 신호 경로를 표적으로 하는 항암 펩타이드의 예측 및 설계를 위한 AI 기반 전략</p><p class="muted" style="margin-top:12px">Sadik Bhattarai · Jeonbuk National University Graduate School · Electronics and Information Engineering · 21 August 2026</p><p class="muted">Advisor: Prof. Jin-Gyun Chung</p><a class="btn btn-ghost" href="https://dl.jbnu.ac.kr/eds/brief/discoveryResult?commandType=advanced&amp;st=KWRD&amp;si=&amp;expander=relatedsubjects&amp;q=AI-Driven+Strategies+for+Prediction+and+Design+of+Anti-Cancer+Peptides+Targeting+HIF-Signaling+Pathway&amp;x=15&amp;y=23" target="_blank" rel="noopener">Find it in the JBNU library <span class="arrow" aria-hidden="true">→</span></a></div>
     </div>
     <div class="pub-tools">
       <input id="pub-search" type="search" placeholder="Search title, venue, author or year" aria-label="Search publications">
