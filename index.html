@@ -581,6 +581,37 @@ html[data-mode=dark] .hr-card.hr-sansar{--hr:#ff8a5c;--hr-bg:#341a12}
 .kr-tag{display:inline-block;margin-left:10px;padding:3px 8px;border-radius:999px;background:var(--accent);color:var(--surface);font:700 10px/1.2 var(--mono);letter-spacing:.08em;vertical-align:1px}
 .list li.key-role{color:var(--ink);background:var(--soft);border-left:4px solid var(--accent);padding-left:12px;border-radius:0 8px 8px 0}
 .trust span.key-aff{opacity:1;color:var(--accent);font-weight:700}
+/* Advisory & collaboration cards in the front section (2026-12-23, Lee's ask): same look and motion as the award cards */
+.hero-advisory{margin:0 0 28px}
+.adv-title{margin:0 0 10px;font:700 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.adv-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){.adv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.adv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.adv-grid .hero-award{display:flex;margin:0;--ha:#c9a227;--ha-ink:#7a5f0a;--ha-bg:var(--surface);background:linear-gradient(135deg,var(--ha-bg),var(--surface) 80%);border:1px solid color-mix(in srgb,var(--ha) 50%,var(--line));border-left:5px solid var(--ha);animation:ha-pop-in .7s cubic-bezier(.34,1.56,.64,1) both,ha-pulse 6s ease-in-out 1.5s infinite}
+.adv-grid .hero-award:hover{transform:none;border-color:var(--ha);border-left-color:var(--ha);animation-play-state:paused}
+.adv-grid .ha-kicker{color:var(--ha-ink)}
+.adv-grid .ha-icon{width:46px;height:46px;border-radius:10px;background:color-mix(in srgb,var(--ha) 18%,var(--surface))}
+.adv-grid .hero-award strong{font-size:.98rem}
+.adv-grid .ha-org{font-size:.84rem}
+.adv-card.av-orange{--ha:#e8590c;--ha-ink:#a63b06;--ha-bg:#fff0e6}
+.adv-card.av-indigo{--ha:#4f6bed;--ha-ink:#2f43a8;--ha-bg:#eaeeff}
+.adv-card.av-cyan{--ha:#0ea5c6;--ha-ink:#086b82;--ha-bg:#e3f6fb}
+.adv-card.av-green{--ha:#2f9e44;--ha-ink:#1e6b2d;--ha-bg:#e7f6ea}
+.adv-card.av-amber{--ha:#e0a100;--ha-ink:#855f00;--ha-bg:#fff6d9}
+.adv-card.av-pink{--ha:#d6336c;--ha-ink:#a0184c;--ha-bg:#ffe8f0}
+html[data-mode=dark] .adv-card.av-orange{--ha:#ff8f4d;--ha-ink:#ffb88f;--ha-bg:#36190b}
+html[data-mode=dark] .adv-card.av-indigo{--ha:#8ea2ff;--ha-ink:#bcc8ff;--ha-bg:#1a2050}
+html[data-mode=dark] .adv-card.av-cyan{--ha:#45cbe6;--ha-ink:#93e2f2;--ha-bg:#0b2b36}
+html[data-mode=dark] .adv-card.av-green{--ha:#5fd17a;--ha-ink:#9fe8b0;--ha-bg:#10301a}
+html[data-mode=dark] .adv-card.av-amber{--ha:#f5c542;--ha-ink:#f8da84;--ha-bg:#2e2508}
+html[data-mode=dark] .adv-card.av-pink{--ha:#f472a6;--ha-ink:#ffadcd;--ha-bg:#36142a}
+.adv-grid>.hero-award:nth-child(1){animation-delay:.55s,1.5s}
+.adv-grid>.hero-award:nth-child(2){animation-delay:.67s,2.5s}
+.adv-grid>.hero-award:nth-child(3){animation-delay:.79s,3.5s}
+.adv-grid>.hero-award:nth-child(4){animation-delay:.91s,4.5s}
+.adv-grid>.hero-award:nth-child(5){animation-delay:1.03s,5.5s}
+.adv-grid>.hero-award:nth-child(6){animation-delay:1.15s,6.5s}
+@media (prefers-reduced-motion:reduce){.adv-grid .hero-award{animation:none!important;opacity:1;scale:1}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sadik Bhattarai","honorificPrefix":"Dr.","jobTitle":"Senior Researcher","worksFor":{"@type":"Organization","name":"JUYOUNG BIO Corp."},"affiliation":{"@type":"Organization","name":"SANSAR (Sarbodaya Nepal Study and Research)"},"alumniOf":"Jeonbuk National University","url":"https://sadik90.github.io/Profile/","image":"https://sadik90.github.io/Profile/assets/img/profile-share.jpg","sameAs":["https://github.com/Sadik90","https://www.linkedin.com/in/sadikbhattarai","https://www.youtube.com/@peace4735","https://www.instagram.com/protein_engineer/"],"knowsAbout":["Artificial intelligence","Bioinformatics","Molecular dynamics simulation","Peptide design"]}</script>
@@ -619,6 +650,18 @@ html[data-mode=dark] .hr-card.hr-sansar{--hr:#ff8a5c;--hr-bg:#341a12}
         <a class="hero-award ha-coral" href="assets/img/jeonju-friends-2026-1600.webp" data-zoom aria-label="Jeonju Mayor Award Winner 2026, view certificate"><img src="assets/img/jeonju-friends-2026-720.webp" width="720" height="862" alt="" decoding="async"><span class="ha-text"><strong>Jeonju Mayor Award Winner 2026</strong></span></a>
         <!-- Added 2026-12-20 on Lee's message; Lee chose "Erasmus+"; no certificate sent -->
         <div class="hero-award ha-honor ha-rose"><span class="ha-icon" aria-hidden="true">💚</span><span class="ha-text"><strong>Youth Pass Erasmus+ Approved Mental Health Ambassador</strong></span></div>
+      </div>
+      <!-- Added 2026-12-23 on Lee's message: advisory roles as cards in the award-card style -->
+      <div class="hero-advisory" role="region" aria-labelledby="adv-title">
+        <p class="adv-title" id="adv-title">Advisory &amp; collaboration</p>
+        <div class="adv-grid">
+        <div class="hero-award adv-card av-orange"><span class="ha-icon" aria-hidden="true">🏔️</span><span class="ha-text"><span class="ha-kicker">Senior Advisor</span><strong>SANSAR (Sarbodaya Nepal Study and Research)</strong><span class="ha-org">Nepal</span></span></div>
+        <div class="hero-award adv-card av-indigo"><span class="ha-icon" aria-hidden="true">🔭</span><span class="ha-text"><span class="ha-kicker">Advisory Board</span><strong>Vision &amp; Indochina Intelligence Lab</strong></span></div>
+        <div class="hero-award adv-card av-cyan"><span class="ha-icon" aria-hidden="true">🤖</span><span class="ha-text"><span class="ha-kicker">Advisory Board · June 2026 – Present</span><strong>THE EEC AI Innovation Lab</strong><span class="ha-org">Faculty of Science at Sriracha, Kasetsart University, Sriracha Campus</span></span></div>
+        <div class="hero-award adv-card av-green"><span class="ha-icon" aria-hidden="true">🎓</span><span class="ha-text"><span class="ha-kicker">Senior Advisor</span><strong>Everest Engineering and Management College</strong><span class="ha-org">Lalitpur, Nepal</span></span></div>
+        <div class="hero-award adv-card av-amber"><span class="ha-icon" aria-hidden="true">🧭</span><span class="ha-text"><span class="ha-kicker">Career Guidance Advisor</span><strong>Wisdom English Academy</strong><span class="ha-org">Kalanki, Kathmandu, Nepal</span></span></div>
+        <div class="hero-award adv-card av-pink"><span class="ha-icon" aria-hidden="true">🌏</span><span class="ha-text"><span class="ha-kicker">Foreign Student Guidance Expert</span><strong>JBICA</strong><span class="ha-org">Jeonju, South Korea</span></span></div>
+        </div>
       </div>
     <section class="hero-highlight" aria-labelledby="hw-title">
       <a class="hw-card" href="posts/stool-bacteria-gut-infections-2026.html">
