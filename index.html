@@ -613,6 +613,56 @@ html[data-mode=dark] .adv-card.av-pink{--ha:#f472a6;--ha-ink:#ffadcd;--ha-bg:#36
 .adv-grid>.hero-award:nth-child(6){animation-delay:1.15s,6.5s}
 @media (prefers-reduced-motion:reduce){.adv-grid .hero-award{animation:none!important;opacity:1;scale:1}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* MRSA peptide section (#mrsa), added 2026-12-24 */
+.mrsa{--mrsa-teal:#1A8F7A;--mrsa-plum:#8B5CA8;--mrsa-coral:#C2410C;--mrsa-soft:color-mix(in srgb,var(--accent) 9%,var(--bg));background:linear-gradient(180deg,var(--bg),var(--mrsa-soft) 55%,var(--bg))}
+html[data-mode=dark] .mrsa{--mrsa-teal:#5FD3BC;--mrsa-plum:#C79BE0;--mrsa-coral:#F2A65A}
+
+/* peptide strip */
+.mrsa-pep{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);margin-bottom:44px}
+.mrsa-pep-facts{display:grid;gap:10px;margin:0}
+.mrsa-pep-facts div{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline}
+.mrsa-pep-facts dt{font:600 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mrsa-pep-facts dd{margin:0;font-weight:600;font-size:.95rem}
+.mrsa-pep-h{font-size:1.3rem;font-weight:750;margin-bottom:12px}
+.mrsa-pep p{color:var(--muted);font-size:.95rem}
+.mrsa-pep-note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--accent);font-size:.9rem}
+@media (max-width:900px){.mrsa-pep{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* two systems */
+.mrsa-sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:48px}
+.mrsa-sys>div{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.mrsa-sys .mrsa-tag{font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.mrsa-sys h3{margin-top:12px;font-size:1.18rem;font-weight:750}
+.mrsa-sys p{margin-top:10px;color:var(--muted);font-size:.94rem}
+.mrsa-sys ul{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.mrsa-sys li{margin:5px 0}
+.mrsa-sys li b{color:var(--ink);font-weight:650}
+@media (max-width:720px){.mrsa-sys{grid-template-columns:minmax(0,1fr)}}
+
+/* figures */
+.mrsa-figs{display:grid;gap:34px}
+.mrsa-mfig{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.mrsa-mfig-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 14px}
+.mrsa-mfig-n{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--ink);color:var(--bg);font:700 13px/1 var(--mono)}
+.mrsa-mfig-head h3{font-size:1.12rem;font-weight:750}
+.mrsa-mfig-head .mrsa-mfig-sub{flex:1 1 100%;color:var(--muted);font-size:.92rem}
+.mrsa-mfig>a{display:block}
+.mrsa-mfig img{width:100%;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.mrsa-mfig figcaption{margin-top:14px;font-size:.9rem;color:var(--muted);line-height:1.6}
+.mrsa-mfig figcaption b{color:var(--ink);font-weight:650}
+.mrsa-takeaway{display:flex;gap:12px;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:4px solid var(--mrsa-teal);font-size:.94rem}
+.mrsa-takeaway b{display:block;font:700 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mrsa-teal)}
+
+/* read of the result */
+.mrsa-read{margin-top:48px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:start}
+.mrsa-read h3{font-size:1.5rem;font-weight:800;margin-bottom:16px}
+.mrsa-read p{color:var(--muted);margin-bottom:14px}
+.mrsa-read .mrsa-mine{color:var(--ink);font-weight:600;border-left:4px solid var(--mrsa-teal);padding-left:14px}
+.mrsa-caveat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.mrsa-caveat h4{font:700 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mrsa-coral)}
+.mrsa-caveat ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.mrsa-caveat li{margin:7px 0}
+@media (max-width:900px){.mrsa-read{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sadik Bhattarai","honorificPrefix":"Dr.","jobTitle":"Senior Researcher","worksFor":{"@type":"Organization","name":"JUYOUNG BIO Corp."},"affiliation":{"@type":"Organization","name":"SANSAR (Sarbodaya Nepal Study and Research)"},"alumniOf":"Jeonbuk National University","url":"https://sadik90.github.io/Profile/","image":"https://sadik90.github.io/Profile/assets/img/profile-share.jpg","sameAs":["https://github.com/Sadik90","https://www.linkedin.com/in/sadikbhattarai","https://www.youtube.com/@peace4735","https://www.instagram.com/protein_engineer/"],"knowsAbout":["Artificial intelligence","Bioinformatics","Molecular dynamics simulation","Peptide design"]}</script>
 </head>
@@ -756,6 +806,112 @@ html[data-mode=dark] .adv-card.av-pink{--ha:#f472a6;--ha-ink:#ffadcd;--ha-bg:#36
     </div>
     <p class="amr-more"><a href="posts/antibiotic-resistance-antibiotic-design-2026.html">Read the full research notes &rarr;</a> &mdash; the mechanisms, the pathogens to design against, where AI-driven and peptide design have reached, and what a candidate has to survive.</p>
     <ol class="amr-src" aria-label="Sources"><li id="amr-src-glass">WHO, 13 Oct 2025: WHO warns of widespread resistance to common antibiotics worldwide. <a href="https://www.who.int/news/item/13-10-2025-who-warns-of-widespread-resistance-to-common-antibiotics-worldwide" target="_blank" rel="noopener">www.who.int</a></li><li id="amr-src-fact">WHO fact sheet: Antimicrobial resistance. <a href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance" target="_blank" rel="noopener">www.who.int</a></li><li id="amr-src-gram">GRAM study in The Lancet (Sept 2024), reported by CIDRAP. <a href="https://www.cidrap.umn.edu/antimicrobial-stewardship/study-forecasts-more-39-million-deaths-antimicrobial-resistance-2050" target="_blank" rel="noopener">www.cidrap.umn.edu</a></li><li id="amr-src-pipe">WHO, 2 Oct 2025: new reports on tests and treatments in development for bacterial infections. <a href="https://www.who.int/news/item/02-10-2025-who-releases-new-reports-on-new-tests-and-treatments-in-development-for-bacterial-infections" target="_blank" rel="noopener">www.who.int</a></li><li id="amr-src-hung">Clatworthy, Pierson &amp; Hung. Targeting virulence: a new paradigm for antimicrobial therapy. Nature Chemical Biology 3, 541–548 (2007). <a href="https://doi.org/10.1038/nchembio.2007.24" target="_blank" rel="noopener">doi.org</a></li></ol>
+  </div>
+</section>
+
+
+<!-- MRSA peptide design section, added 2026-12-24 on Lee's message -->
+<section class="section mrsa" id="mrsa" aria-labelledby="mrsa-title">
+  <div class="wrap">
+
+    <div class="sec-head">
+      <p class="eyebrow">My work · Peptide design</p>
+      <h2 id="mrsa-title">Designing an antimicrobial peptide against MRSA</h2>
+      <p>MRSA shrugs off methicillin and most of what came after it. Antimicrobial peptides attack something harder to change: the bacterial membrane itself. The question is whether a peptide can tell that membrane apart from one of ours. Here is how I test that before anything reaches the bench.</p>
+    </div>
+
+    <div class="mrsa-pep">
+      <div>
+        <p class="eyebrow">The candidate</p>
+        <h3 class="mrsa-pep-h">A short amphipathic peptide</h3>
+        <p>The design is twelve residues long and splits into two faces. One face carries the positive charge; the other is water-repelling. That split is the whole idea: the charged face is drawn to the negatively charged surface of a bacterial membrane, and the greasy face buries itself once the peptide is there. Our own cell membranes carry far less negative charge on the outside, so they should attract it much less.</p>
+        <p class="mrsa-pep-note">The sequence is held back while the work is unpublished. Everything below is about how this design behaves, not what it is made of.</p>
+      </div>
+      <dl class="mrsa-pep-facts">
+        <div><dt>Length</dt><dd>12 residues</dd></div>
+        <div><dt>Design</dt><dd>Two-faced: charged and water-repelling</dd></div>
+        <div><dt>Sequence</dt><dd>Not disclosed</dd></div>
+        <div><dt>Method</dt><dd>All-atom molecular dynamics</dd></div>
+        <div><dt>Compared</dt><dd>Bacterial vs. mammalian membrane</dd></div>
+      </dl>
+    </div>
+
+    <div class="mrsa-sys">
+      <div style="--c:var(--mrsa-plum)">
+        <span class="mrsa-tag">Target membrane</span>
+        <h3>POPG : cardiolipin</h3>
+        <p>Stands in for the <i>Staphylococcus aureus</i> membrane, which is built largely from phosphatidylglycerol and cardiolipin. Both carry negative charge, so the surface the peptide meets is strongly anionic.</p>
+        <ul>
+          <li><b>Simulated for</b> 500 ns</li>
+          <li><b>What it answers</b> does the peptide bind and stay, and does it disturb the surface</li>
+        </ul>
+      </div>
+      <div style="--c:var(--mrsa-teal)">
+        <span class="mrsa-tag">Safety control</span>
+        <h3>POPC</h3>
+        <p>Stands in for the outer leaflet of a human cell membrane, which is mostly zwitterionic phosphatidylcholine: no net charge for the peptide to grip.</p>
+        <ul>
+          <li><b>Simulated for</b> 100 ns</li>
+          <li><b>What it answers</b> does the peptide behave differently where it should do no harm</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mrsa-figs">
+
+      <figure class="mrsa-mfig">
+        <div class="mrsa-mfig-head">
+          <span class="mrsa-mfig-n">1</span>
+          <h3>Where the peptide goes</h3>
+          <p class="mrsa-mfig-sub">Snapshots of each simulation at quarter intervals, rendered in PyMOL.</p>
+        </div>
+        <a href="assets/img/mrsa-snapshots-740.webp" data-zoom><img src="assets/img/mrsa-snapshots-740.webp" width="740" height="432" alt="Two rows of membrane snapshots. The top row, POPG with cardiolipin, shows five frames from 0 to 500 nanoseconds; the black peptide helix starts above the bilayer and sits on the headgroup surface from 125 nanoseconds onward. The bottom row, POPC, shows five frames from 0 to 100 nanoseconds with the peptide at the surface." loading="lazy" decoding="async"></a>
+        <figcaption><b>Top row, bacterial mimic (POPG with cardiolipin).</b> The peptide starts in water above the bilayer, reaches the surface within the first quarter of the run and stays in the headgroup layer for the rest of the 500 ns. <b>Bottom row, POPC.</b> The peptide also reaches the surface, but over a shorter 100 ns run. Purple marks POPG headgroups, teal marks cardiolipin, green marks POPC, and the peptide is in black.</figcaption>
+        <p class="mrsa-takeaway"><span><b>What it shows</b>Binding is not the step that separates the two membranes. The peptide finds both surfaces; what happens afterwards is where they part.</span></p>
+      </figure>
+
+      <figure class="mrsa-mfig">
+        <div class="mrsa-mfig-head">
+          <span class="mrsa-mfig-n">2</span>
+          <h3>What it does to the surface</h3>
+          <p class="mrsa-mfig-sub">Change in phosphate height, mapped around the peptide. Contours mark where the peptide sits.</p>
+        </div>
+        <a href="assets/img/mrsa-phosphate-941.webp" data-zoom><img src="assets/img/mrsa-phosphate-941.webp" width="941" height="385" alt="Two heat maps of phosphate height change in angstroms, plotted against distance from the peptide in nanometres. In the POPG with cardiolipin map, a deep purple depression of about 1.5 angstroms sits directly under the peptide contours at the origin. In the POPC map, the depression is shallower and offset below and to the left of the peptide contours, with a raised orange region above." loading="lazy" decoding="async"></a>
+        <figcaption>Purple means the phosphate headgroups sit lower than usual, orange means higher. In the <b>bacterial mimic</b>, the deepest dip, around 1.5 Å, lies directly beneath the peptide and is tightly confined to it. In <b>POPC</b>, the dip is shallower, sits off to one side of the peptide rather than under it, and the surface nearby is pushed up instead.</figcaption>
+        <p class="mrsa-takeaway"><span><b>What it shows</b>On the bacterial membrane the peptide presses a well into the surface it is sitting on. That local thinning is the first step of the damage these peptides do. On the mammalian mimic it rides the surface instead of pressing into it.</span></p>
+      </figure>
+
+      <figure class="mrsa-mfig">
+        <div class="mrsa-mfig-head">
+          <span class="mrsa-mfig-n">3</span>
+          <h3>Whether it holds its shape</h3>
+          <p class="mrsa-mfig-sub">Secondary structure of each residue over time, from DSSP.</p>
+        </div>
+        <a href="assets/img/mrsa-dssp-934.webp" data-zoom><img src="assets/img/mrsa-dssp-934.webp" width="934" height="401" alt="Two secondary structure timelines, one row per residue position from 1 to 12. In POPG with cardiolipin over 500 nanoseconds, positions 3 to 10 stay teal, marked bend, for almost the whole run. In POPC over 100 nanoseconds, the bend is broken by frequent coil gaps, and from about 70 nanoseconds purple PPII appears near the start of the chain." loading="lazy" decoding="async"></a>
+        <figcaption>Each row is one residue, each colour one structural state. In the <b>bacterial mimic</b>, positions 3 to 10 hold a steady bend for nearly the whole 500 ns, with position 10 joining them after about 100 ns. In <b>POPC</b>, the same stretch flickers in and out of coil, and from roughly 70 ns the first few positions drop into polyproline II instead.</figcaption>
+        <p class="mrsa-takeaway"><span><b>What it shows</b>The peptide keeps one settled shape on the bacterial surface and loses it on the mammalian one. A peptide that cannot hold its fold cannot keep its charged and greasy faces apart, which is what it needs to do damage.</span></p>
+      </figure>
+
+    </div>
+
+    <div class="mrsa-read">
+      <div>
+        <h3>What this tells me</h3>
+        <p>The three figures agree on the same split. The peptide binds either membrane, but only on the bacterial mimic does it press into the surface and hold a single shape across half a microsecond. On the mammalian mimic it sits lightly and comes apart structurally within 100 ns.</p>
+        <p>That is the selectivity you want from an antimicrobial peptide: hard on the bacterium, quiet on the host. Simulation is where I look for it first, because it is far cheaper to drop a candidate here than after synthesis.</p>
+        <p class="mrsa-mine">This is one strand of my work on AI-designed antimicrobial peptides, where the design step proposes candidates and simulation like this decides which ones are worth making.</p>
+      </div>
+      <div class="mrsa-caveat">
+        <h4>Read with these in mind</h4>
+        <ul>
+          <li>These are simulations of model membranes, not tests on MRSA. They rank candidates; they do not prove activity.</li>
+          <li>The two runs are different lengths, 500 ns and 100 ns, so the comparison is about behaviour, not about matched timescales.</li>
+          <li>Both systems follow one peptide. Pore formation and the rest of the killing mechanism need more copies and longer runs.</li>
+          <li>POPG with cardiolipin is a stand-in for the staphylococcal membrane, which also carries lysyl-PG and other components not modelled here.</li>
+        </ul>
+      </div>
+    </div>
+
   </div>
 </section>
 
