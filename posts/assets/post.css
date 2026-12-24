@@ -112,3 +112,35 @@ html[data-mode="dark"] .cat-tools select { background: var(--bg); }
   .doc-tbl { padding: 1rem; border-radius: 1.1rem; }
   .doc-tbl table.cmp { min-width: 26rem; }
 }
+
+/* "Has AI designed an approved drug yet?" post (.aiap). Added 2026-12-24;
+   scoped to .aiap so other posts are untouched. */
+.aiap { --aiap-green: #1A8F7A; --aiap-amber: #B45309; --aiap-grey: #64748B; --aiap-soft: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+html[data-mode="dark"] .aiap { --aiap-green: #5FD3BC; --aiap-amber: #F2A65A; --aiap-grey: #94A3B8; }
+.aiap-answer { display: flex; gap: 1.1rem; align-items: flex-start; margin: 0 0 2.5rem; padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-left: 5px solid var(--aiap-amber); border-radius: 1.5rem; background: var(--panel); }
+.aiap-answer-mark { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; flex: none; border-radius: 0.9rem; background: var(--aiap-soft); font: 800 1.5rem/1 var(--font); color: var(--aiap-amber); }
+.aiap-answer h3 { font-family: var(--font); font-size: 1.22rem; font-weight: 750; letter-spacing: -0.01em; line-height: 1.3; margin: 0; }
+.aiap-answer p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.96rem; }
+.aiap-ladder { margin: 1.2rem 0 2.5rem; padding: 0; list-style: none; }
+.aiap .body .aiap-ladder { padding-left: 0; }
+.aiap-ladder li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.3rem; align-items: start; padding: 1.2rem 0; border-top: 1px solid var(--line); }
+.aiap-ladder li:last-child { border-bottom: 1px solid var(--line); }
+.aiap-rung { font: 700 11px/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c, var(--aiap-grey)); }
+.aiap-rung span { display: block; margin-top: 0.5rem; height: 6px; border-radius: 9999px; background: var(--c, var(--aiap-grey)); opacity: 0.75; }
+.aiap-ladder h3 { font-family: var(--font); font-size: 1.08rem; font-weight: 700; line-height: 1.3; margin: 0; }
+.aiap-ladder p { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.94rem; }
+.aiap-ladder .aiap-empty h3 { color: var(--aiap-amber); }
+.aiap-flag { display: inline-block; margin-left: 0.5rem; padding: 0.15rem 0.55rem; border-radius: 9999px; background: var(--aiap-soft); border: 1px solid var(--line); font: 600 10px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); vertical-align: 2px; }
+.aiap-cases { margin: 1.6rem 0 2.5rem; padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: 1.5rem; background: var(--panel); }
+.aiap-cases h4 { font: 700 11px/1.6 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.aiap-cases dl { margin: 0.9rem 0 0; display: grid; gap: 0.9rem; }
+.aiap-cases dt { font-weight: 700; font-size: 1rem; }
+.aiap-cases dd { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.aiap-closing { margin: 2.5rem 0 0; padding: 1.5rem; border: 1px solid var(--line); border-left: 5px solid var(--aiap-green); border-radius: 1.5rem; background: var(--panel); }
+.aiap-closing p { margin: 0; color: var(--ink); font-size: 1.02rem; font-weight: 600; }
+.aiap-closing p + p { margin-top: 0.75rem; font-weight: 400; color: var(--muted); font-size: 0.96rem; }
+@media (max-width: 640px) {
+  .aiap-ladder li { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .aiap-rung span { max-width: 7.5rem; }
+  .aiap-answer { padding: 1.2rem; }
+}
