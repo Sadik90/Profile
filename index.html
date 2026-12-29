@@ -663,6 +663,29 @@ html[data-mode=dark] .mrsa{--mrsa-teal:#5FD3BC;--mrsa-plum:#C79BE0;--mrsa-coral:
 .mrsa-caveat ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
 .mrsa-caveat li{margin:7px 0}
 @media (max-width:900px){.mrsa-read{grid-template-columns:minmax(0,1fr)}}
+/* My Writing and Post section (#writing), added 2026-12-29 */
+.wr-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:28px;align-items:start}
+.wr-intro{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);position:sticky;top:96px}
+.wr-intro h3{margin-top:8px;font-size:1.35rem;font-weight:750}
+.wr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:10px;margin:18px 0 22px}
+.wr-stats div{background:var(--soft);border-radius:14px;padding:12px 10px;text-align:center}
+.wr-stats b{display:block;font-size:1.5rem;font-weight:800;line-height:1.1}
+.wr-stats span{display:block;margin-top:4px;font:600 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wr-acts{display:flex;flex-direction:column;gap:10px}
+.wr-acts .btn{justify-content:center}
+.wr-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wr-item{--wc:var(--accent);display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--wc);border-radius:16px;padding:14px 16px;color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+.wr-item:hover,.wr-item:focus-visible{transform:translateY(-2px);border-color:var(--wc)}
+.wr-poem{--wc:#8B5CA8}.wr-article{--wc:#1A8F7A}.wr-guide{--wc:#C2410C}.wr-script{--wc:#2563EB}
+html[data-mode=dark] .wr-poem{--wc:#C79BE0}html[data-mode=dark] .wr-article{--wc:#5FD3BC}html[data-mode=dark] .wr-guide{--wc:#F2A65A}html[data-mode=dark] .wr-script{--wc:#7FA8FF}
+.wr-ico{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--soft);font-size:1.25rem}
+.wr-txt{flex:1;min-width:0}
+.wr-kind{display:block;font:600 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--wc)}
+.wr-txt b{display:block;margin-top:2px;font-size:1rem;font-weight:700;overflow-wrap:anywhere}
+.wr-go{color:var(--muted);font-size:.95rem}
+@media (max-width:980px){.wr-panel{grid-template-columns:minmax(0,1fr)}.wr-intro{position:static}}
+@media (max-width:640px){.wr-list{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.wr-item{transition:none}.wr-item:hover{transform:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sadik Bhattarai","honorificPrefix":"Dr.","jobTitle":"Senior Researcher","worksFor":{"@type":"Organization","name":"JUYOUNG BIO Corp."},"affiliation":{"@type":"Organization","name":"SANSAR (Sarbodaya Nepal Study and Research)"},"alumniOf":"Jeonbuk National University","url":"https://sadik90.github.io/Profile/","image":"https://sadik90.github.io/Profile/assets/img/profile-share.jpg","sameAs":["https://github.com/Sadik90","https://www.linkedin.com/in/sadikbhattarai","https://www.youtube.com/@peace4735","https://www.instagram.com/protein_engineer/"],"knowsAbout":["Artificial intelligence","Bioinformatics","Molecular dynamics simulation","Peptide design"]}</script>
 </head>
@@ -1127,6 +1150,29 @@ html[data-mode=dark] .mrsa{--mrsa-teal:#5FD3BC;--mrsa-plum:#C79BE0;--mrsa-coral:
   </div>
 </section>
 
+<!-- My Writing and Post section, added 2026-12-29 on Lee's message -->
+<section class="section alt writing" id="writing" aria-labelledby="writing-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Writing · Booksie</p>
+      <h2 id="writing-title">My Writing and Post</h2>
+      <p>Away from code and simulations, I write poems, short articles, guides and scripts. They are collected in my portfolio on Booksie, a free home for writers.</p>
+    </div>
+    <div class="wr-panel">
+      <div class="wr-intro">
+        <p class="eyebrow">Booksie portfolio</p>
+        <h3>Sadik Bhattarai</h3>
+        <div class="wr-stats"><div><b>10</b><span>Works</span></div><div><b>3</b><span>Poems</span></div><div><b>3</b><span>Articles</span></div><div><b>3</b><span>Guides</span></div><div><b>1</b><span>Script</span></div></div>
+        <div class="wr-acts">
+          <a class="btn btn-primary" href="https://www.booksie.com/portfolio-view/sadik-bhattarai-309943" target="_blank" rel="noopener">Read my writing on Booksie <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="posts/index.html">My Trending Tweets posts <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="wr-list"><a class="wr-item wr-guide" href="https://www.booksie.com/663418-mini-century-quotes" target="_blank" rel="noopener"><span class="wr-ico" aria-hidden="true">📘</span><span class="wr-txt"><span class="wr-kind">Guide · Other</span><b>Mini Century Quotes</b></span><span class="wr-go" aria-hidden="true">↗</span></a><a class="wr-item wr-poem" href="https://www.booksie.com/663441-chanting-for-technical-enthusiast" target="_blank" rel="noopener"><span class="wr-ico" aria-hidden="true">✒️</span><span class="wr-txt"><span class="wr-kind">Poem · Poetry</span><b>Chanting for Technical Enthusiast</b></span><span class="wr-go" aria-hidden="true">↗</span></a><a class="wr-item wr-article" href="https://www.booksie.com/663485-letter-to-her" target="_blank" rel="noopener"><span class="wr-ico" aria-hidden="true">📰</span><span class="wr-txt"><span class="wr-kind">Article · Editorial and Opinion</span><b>Letter to her</b></span><span class="wr-go" aria-hidden="true">↗</span></a><a class="wr-item wr-article" href="https://www.booksie.com/663487-white-teeth-disclipine" target="_blank" rel="noopener"><span class="wr-ico" aria-hidden="true">📰</span><span class="wr-txt"><span class="wr-kind">Article · Editorial and Opinion</span><b>White Teeth - Disclipine</b></span><span class="wr-go" aria-hidden="true">↗</span></a><a class="wr-item wr-guide" href="https://www.booksie.com/663488-freestyle" target="_blank" rel="noopener"><span class="wr-ico" aria-hidden="true">📘</span><span class="wr-txt"><span class="wr-kind">Guide · Song Lyrics</span><b>Freestyle</b></span><span class="wr-go" aria-hidden="true">↗</span></a><a class="wr-item wr-poem" href="https://www.booksie.com/664620-anthology" target="_blank" rel="noopener"><span class="wr-ico" aria-hidden="true">✒️</span><span class="wr-txt"><span class="wr-kind">Poem · Young Adult</span><b>Anthology</b></span><span class="wr-go" aria-hidden="true">↗</span></a><a class="wr-item wr-poem" href="https://www.booksie.com/664621-444" target="_blank" rel="noopener"><span class="wr-ico" aria-hidden="true">✒️</span><span class="wr-txt"><span class="wr-kind">Poem · Young Adult</span><b>4:44</b></span><span class="wr-go" aria-hidden="true">↗</span></a><a class="wr-item wr-script" href="https://www.booksie.com/683724-freestyle" target="_blank" rel="noopener"><span class="wr-ico" aria-hidden="true">🎬</span><span class="wr-txt"><span class="wr-kind">Script · Travel</span><b>Freestyle</b></span><span class="wr-go" aria-hidden="true">↗</span></a><a class="wr-item wr-article" href="https://www.booksie.com/703339-striking-a-balance" target="_blank" rel="noopener"><span class="wr-ico" aria-hidden="true">📰</span><span class="wr-txt"><span class="wr-kind">Article · Other</span><b>Striking a Balance</b></span><span class="wr-go" aria-hidden="true">↗</span></a><a class="wr-item wr-guide" href="https://www.booksie.com/765174-30-day-meditation-easy-guide" target="_blank" rel="noopener"><span class="wr-ico" aria-hidden="true">📘</span><span class="wr-txt"><span class="wr-kind">Guide · Health and Fitness</span><b>30 day Meditation Easy guide</b></span><span class="wr-go" aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="roles">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Community leadership</p><h2>Roles &amp; ambassadorships</h2></div>
@@ -1242,7 +1288,7 @@ html[data-mode=dark] .mrsa{--mrsa-teal:#5FD3BC;--mrsa-plum:#C79BE0;--mrsa-coral:
   <div class="wrap">
     <div class="foot">
       <div><b>Sadik Bhattarai</b><p>AI, bioinformatics and molecular simulation for peptide and drug discovery. Based in Jeonju, South Korea.</p></div>
-      <ul><li><a href="#services">Services</a></li><li><a href="#book">Book a service</a></li><li><a href="#work">Research</a></li><li><a href="posts/index.html">Trending Tweets</a></li><li><a href="cover-letter.html">Cover letter</a></li><li><a href="#references">References</a></li><li><a href="#contact">Collaborate</a></li></ul>
+      <ul><li><a href="#services">Services</a></li><li><a href="#book">Book a service</a></li><li><a href="#work">Research</a></li><li><a href="posts/index.html">Trending Tweets</a></li><li><a href="#writing">My Writing</a></li><li><a href="cover-letter.html">Cover letter</a></li><li><a href="#references">References</a></li><li><a href="#contact">Collaborate</a></li></ul>
       <ul><li><a href="https://github.com/Sadik90" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/sadikbhattarai" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/@peace4735" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/protein_engineer/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://podcasters.spotify.com/pod/show/sadik-bhattarai/" target="_blank" rel="noopener">Podcast</a></li></ul>
     </div>
     <p class="foot-base">© <span id="year">2026</span> Sadik Bhattarai · AI &amp; Bioinformatics · South Korea</p>
