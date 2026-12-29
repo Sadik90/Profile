@@ -664,6 +664,16 @@ html[data-mode=dark] .mrsa{--mrsa-teal:#5FD3BC;--mrsa-plum:#C79BE0;--mrsa-coral:
 .mrsa-caveat li{margin:7px 0}
 @media (max-width:900px){.mrsa-read{grid-template-columns:minmax(0,1fr)}}
 /* My Writing and Post section (#writing), added 2026-12-29 */
+.wr-cover{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);margin-bottom:28px}
+.wr-cover-img{display:block;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(11,37,69,.45);transform:rotate(-1.5deg);transition:transform .25s ease}
+.wr-cover-img:hover,.wr-cover-img:focus-visible{transform:rotate(0) scale(1.02)}
+.wr-cover-img img{display:block;width:100%;height:auto}
+.wr-cover-txt h3{margin-top:10px;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.15;word-break:keep-all}
+.wr-cover-en{margin-top:6px;font-size:1.05rem;font-weight:600}
+.wr-cover-by{margin-top:2px;color:var(--muted);font:600 13px/1.6 var(--mono)}
+.wr-cover-txt>p:not(.eyebrow):not(.wr-cover-en):not(.wr-cover-by){margin:16px 0 22px;color:var(--muted);max-width:46ch}
+@media (max-width:760px){.wr-cover{grid-template-columns:minmax(0,1fr);gap:24px;padding:22px}.wr-cover-img{max-width:280px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.wr-cover-img{transition:none;transform:none}}
 .wr-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:28px;align-items:start}
 .wr-intro{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);position:sticky;top:96px}
 .wr-intro h3{margin-top:8px;font-size:1.35rem;font-weight:750}
@@ -1156,7 +1166,18 @@ html[data-mode=dark] .wr-poem{--wc:#C79BE0}html[data-mode=dark] .wr-article{--wc
     <div class="sec-head">
       <p class="eyebrow">Writing · Booksie</p>
       <h2 id="writing-title">My Writing and Post</h2>
-      <p>Away from code and simulations, I write poems, short articles, guides and scripts. They are collected in my portfolio on Booksie, a free home for writers.</p>
+      <p>Away from code and simulations, I write poems, short articles, guides and scripts. They are collected in my portfolio on Booksie, a free home for writers, and on my Naver blog, nomadicscholar.</p>
+    </div>
+    <div class="wr-cover">
+      <a class="wr-cover-img" href="assets/img/naver-blog-cover-480.webp" data-zoom><img src="assets/img/naver-blog-cover-480.webp" width="478" height="660" alt="Book cover from Naver's 2026 My Blog Report: 전주, 활동 그리고 사람 by nomadicscholar, with a photo of a Jeonbuk appointment certificate and a group photo from the Jeonju Friends launch ceremony" loading="lazy" decoding="async"></a>
+      <div class="wr-cover-txt">
+        <p class="eyebrow">Naver blog · 2026 My Blog Report</p>
+        <h3 lang="ko">전주, 활동 그리고 사람</h3>
+        <p class="wr-cover-en">Jeonju, activities and people</p>
+        <p class="wr-cover-by">by nomadicscholar</p>
+        <p>My blog's year in one cover, from Naver's 2026 My Blog Report. All my posts are on the blog.</p>
+        <a class="btn btn-primary" href="https://blog.naver.com/nomadic_scholar" target="_blank" rel="noopener">Read my Naver blog <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="wr-panel">
       <div class="wr-intro">
