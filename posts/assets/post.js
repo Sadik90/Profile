@@ -18,3 +18,13 @@
     if (y) y.textContent = new Date().getFullYear();
   });
 })();
+
+/* Language menu (posts/assets/lang.js), loaded on every page that uses this file. */
+(function () {
+  var me = document.currentScript && document.currentScript.src;
+  if (!me || window.__sbLang) return;
+  var s = document.createElement("script");
+  s.src = me.replace(/post\.js(\?.*)?$/, "lang.js?v=1");
+  s.defer = true;
+  document.head.appendChild(s);
+})();
