@@ -24,7 +24,7 @@
   var me = document.currentScript && document.currentScript.src;
   if (!me || window.__sbLang) return;
   var s = document.createElement("script");
-  s.src = me.replace(/post\.js(\?.*)?$/, "lang.js?v=2");
+  s.src = me.replace(/post\.js(\?.*)?$/, "lang.js?v=3");
   s.defer = true;
   document.head.appendChild(s);
 })();

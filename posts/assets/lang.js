@@ -117,7 +117,7 @@
 
   /* Things Google should never touch: the name, code, email pieces, the menu itself. */
   function protect() {
-    var sel = ".brand b, .site-header .brand, .top .brand, code, pre, kbd, .sb-lang, [data-u], .ref-mail, script, style";
+    var sel = ".brand b, .site-header .brand, .top .brand, .logo, code, pre, kbd, .sb-lang, [data-u], .ref-mail, #email-text, .contact-lines i, .contact-lines a, .stats b, script, style";
     var els = document.querySelectorAll(sel);
     for (var i = 0; i < els.length; i++) els[i].classList.add("notranslate");
   }
