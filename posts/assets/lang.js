@@ -10,8 +10,8 @@
   var LANGS = [
     { code: "en", g: "en", name: "English", short: "EN" },
     { code: "ko", g: "ko", name: "한국어", short: "KO" },
-    { code: "zh", g: "zh-CN", name: "中文", short: "中文" },
-    { code: "ja", g: "ja", name: "日本語", short: "日本" },
+    { code: "zh", g: "zh-CN", name: "中文", short: "ZH" },
+    { code: "ja", g: "ja", name: "日本語", short: "JA" },
     { code: "es", g: "es", name: "Español", short: "ES" },
     { code: "ne", g: "ne", name: "नेपाली", short: "NE" }
   ];
