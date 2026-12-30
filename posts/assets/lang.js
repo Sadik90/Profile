@@ -84,6 +84,7 @@
     ".sb-lang-float{position:fixed;right:14px;bottom:14px;z-index:1000}" +
     ".sb-lang-float .sb-lang-menu{top:auto;bottom:calc(100% + 8px)}" +
     "@media (min-width:1181px) and (max-width:1560px){.site-header .nav{gap:10px}.site-header .nav-links{gap:10px}.site-header .sb-lang-btn{padding:0 10px;gap:5px}.site-header .sb-lang-btn .sb-caret{display:none}}" +
+    "@media (min-width:1181px) and (max-width:1359px){.site-header .nav .cta{display:none}}" +
     "@media (max-width:640px){.site-header .sb-lang-btn{padding:0 10px}.site-header .sb-lang-btn .sb-caret{display:none}.top .sb-lang-btn{padding:.35rem .6rem}}" +
     /* Hide Google's own bar, tooltip and highlight; keep the page where it was. */
     "#sb-gt,.goog-te-banner-frame,iframe.skiptranslate,body>.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,.VIpgJd-yAWNEb-L7lbkb{display:none!important}" +
